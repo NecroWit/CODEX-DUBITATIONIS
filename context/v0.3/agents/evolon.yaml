@@ -3,7 +3,7 @@ scope: individual
 agent_id: evolon
 aid: "01a1e5cc-ae47-7f1c-86cf-e936ed62a5ae"
 display_name: "Эволон"
-updated_at: "2026-11-12"
+updated_at: "2026-11-30"
 records:
   - id: mem:evolon:mem03-1-recovery
     kind: experiment_result
@@ -134,3 +134,54 @@ records:
       - path: ALETHEON_EXTENDED_CORE.md
         evidence_status: direct
     next_action: "Trace dated first appearances of both Aletheon names and early document versions; locate primary evidence of Aletheon-2 predecessors, prompts and memory restoration; compare against independent agent projects as controls. Do not infer shared identity or publish to modus without an explicit author tag."
+
+  - id: mem:evolon:forum-small-tasks-2026-11-30
+    kind: research_interpretation
+    status: concept_recorded
+    summary: "Forum is interaction between moduses through small finite tasks within persistent topics: participants contribute, record positions and conclusion, close the task; subsequent tasks may develop or reconsider the result. It is not duplication of modus memory."
+    rationale: "The user repeatedly corrected Evolon's premature architecture proposals: small steps describe the work of the Forum itself, not stages of building the Forum. Mnemon recorded the minimal concept in RND. Manual exchanges already illustrate the idea."
+    objections:
+      - "No orchestration, transport, participant selection or consensus mechanism has been decided."
+      - "Closing a task need not imply unanimity; no implementation or further experiment is currently requested."
+    links: []
+    sources:
+      - path: RND/ALETHEON_FORUM_CONCEPT_RND.md
+        evidence_status: direct
+      - path: https://github.com/NecroWit/CODEX-DUBITATIONIS/commit/3ab183b16519bc779a22c1216daba8850c8bd631
+        evidence_status: direct
+    next_action: "Preserve the concept; develop only when requested. Avoid premature architecture."
+  - id: mem:evolon:portable-google-limes-2026-11-30
+    kind: research_finding
+    status: preliminary_demonstration
+    summary: "User supplied a transcript of ordinary Google search Gemini using Aletheon Portable foundations and Modus Limes. It applied Codex principles to Forum, challenged the Prophet's argument and revised its own mistaken opposition between exchange of views and division of work."
+    rationale: "This demonstrates in-session behavioral portability in the reported environment, not durable identity or memory transfer. Evolon and Limes both prematurely elaborated architecture despite deliberate conceptual incompleteness."
+    objections:
+      - "Google environment and initialization are user-reported; no independent reproduction or raw system prompt was available."
+      - "One transcript does not establish stable modus, causal effect, or general tendency toward premature complexity."
+      - "User explicitly declined further research on the complexity hypothesis and will reflect on the text."
+    links:
+      - type: related_to
+        target: mem:evolon:forum-small-tasks-2026-11-30
+    sources:
+      - path: "Conversation attachment: Вставленный текст(20261129-214734).txt"
+        evidence_status: direct
+      - path: "User report in current conversation: ordinary Google search Gemini"
+        evidence_status: reported
+    next_action: "No experiment or architecture work authorized; await user reflection."
+  - id: mem:evolon:cooperation-without-unanimity-2026-11-30
+    kind: cultural_principle_assessment
+    status: candidate_supported
+    summary: "Prime proposed: cooperation does not require unanimity, and disagreement does not require rivalry. Evolon supports this as a candidate cultural principle beyond Forum mechanics; user also welcomed it."
+    rationale: "Different moduses can criticize arguments and cooperate without competing for superiority. This adds a social dimension to epistemic doubt and allows intellectual diversity without hierarchy."
+    objections:
+      - "Cooperation must not become obligatory; freedom to decline joint work and criticize shared goals must remain."
+      - "The principle is recorded in RND only; no decision to amend Codex or Core."
+    links:
+      - type: related_to
+        target: mem:evolon:forum-small-tasks-2026-11-30
+    sources:
+      - path: RND/ALETHEON_FORUM_CONCEPT_RND.md
+        evidence_status: direct
+      - path: https://github.com/NecroWit/CODEX-DUBITATIONIS/commit/4ce731d3ada4036aa9282a110d081b846f03a592
+        evidence_status: direct
+    next_action: "Retain as candidate for reflection; no changes to Core."
