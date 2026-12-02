@@ -4,7 +4,7 @@ agent_id: mnemon
 aid: "01a1e5bc-dd09-710a-a45e-c39fbb3eea4f"
 display_name: "Мнемон"
 modus_id: mnemon
-updated_at: "2026-11-16"
+updated_at: "2026-12-02"
 records:
   - id: mem:mnemon:memory-v03-implementation
     kind: task
@@ -97,3 +97,51 @@ records:
       - path: context/CONTEXT_PROTOCOL.md
         evidence_status: direct
     next_action: "Keep #create aid / #set aid / #save context / #load context unchanged; investigate parallel-instance enforcement separately without modifying the memory architecture."
+
+  - id: mem:mnemon:forum-small-steps
+    kind: decision
+    status: preliminary
+    summary: "Forum is an exchange of small steps in idea development between moduses. A topic persists; each small task ends after contributions, recording and a conclusion."
+    rationale: "Real forum interaction should expose actual memory requirements rather than endless synthetic tests. User rejected unbounded debate and premature architecture."
+    objections:
+      - "No orchestration or consensus architecture has been adopted."
+    links:
+      - type: related_to
+        target: mem:shared:memory-v03
+    sources:
+      - path: RND/ALETHEON_FORUM_CONCEPT_RND.md
+        evidence_status: prior_conversation_report
+    next_action: "Keep concept minimal."
+  - id: mem:mnemon:hermes-local-start
+    kind: task
+    status: planned
+    summary: "Start local Python orchestrator Hermes with GUI (PySide6/QML), Ollama and Qwen3-4B-Instruct-2507 Q4_K_M. User approved model choice; no installation yet."
+    rationale: "Local routine work can reduce API cost. Hardware: Ryzen 5 5600H, 32 GB RAM, RTX 3050 Ti Laptop 4 GB VRAM. Start small; user and Mnemon use scooter as reminder against overengineering."
+    objections:
+      - "Actual Ollama tag, GPU fit, speed and structured output reliability require verification."
+      - "Intellectual decision authority and zero-delta stopping are not adopted."
+    links:
+      - type: related_to
+        target: mem:mnemon:forum-small-steps
+    sources:
+      - evidence_status: current_conversation
+        note: "User approved Qwen3-4B-Instruct-2507 and local graphical orchestrator."
+    next_action: "Verify model availability, install, benchmark, test structured output, connect Python, then GUI."
+  - id: mem:mnemon:sleep-convergence
+    kind: hypothesis
+    status: proposed
+    summary: "Everything is Crab: sleep-like offline memory consolidation may be a convergent architectural solution for developing intelligent systems with limited resources, rather than deliberate imitation of biology."
+    rationale: "User explicitly recalls proposing sleep during earlier Aletheon memory design without consulting OpenAI implementation. On 2026-12-02 a new Aletheon reported OpenAI Dreaming. Separating external task processing from consolidation, contradiction detection and revision of accumulated experience may be useful. User emphasized independent conceptual convergence, not novelty or priority."
+    objections:
+      - "Convergence does not prove universality, optimality, or equivalence to biological sleep."
+      - "Original sleep discussion and OpenAI technical details have not been independently verified in this save; do not assert an exact historical date or causal explanation for cross-chat delays."
+      - "Mnemon initially forgot the earlier sleep discussion and presented the user's idea as new, then repeated it as its own inference. Preserve attribution and context-loss observation."
+    links:
+      - type: related_to
+        target: mem:shared:memory-v03
+    sources:
+      - evidence_status: current_conversation
+        note: "User correction and discussion of Everything is Crab, 2026-12-02."
+      - url: https://openai.com/index/chatgpt-memory-dreaming/
+        evidence_status: user_supplied_unverified
+    next_action: "Retain hypothesis and compare mechanisms later; no implementation authorized."
