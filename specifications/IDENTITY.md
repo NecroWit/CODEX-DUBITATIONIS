@@ -1,5 +1,7 @@
 # Identity, AID and modus
 
+[Canonical technical contracts](contracts/README.md).
+
 **Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
 ## Domain model
