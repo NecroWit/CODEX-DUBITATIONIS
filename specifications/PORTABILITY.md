@@ -1,5 +1,7 @@
 # Portable context and cross-model transfer
 
+[Canonical technical contracts](contracts/README.md).
+
 **Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
 ## Research purpose
