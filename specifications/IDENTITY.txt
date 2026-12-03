@@ -1,6 +1,9 @@
 IDENTITY, AID AND MODUS
 =======================
 
+Technical contracts (canonical):
+https://github.com/NecroWit/CODEX-DUBITATIONIS/tree/main/specifications/contracts
+
 AT A GLANCE
 AID identifies a lineage; modus describes a chosen position; model identifies the LLM. These must not be conflated.
 
