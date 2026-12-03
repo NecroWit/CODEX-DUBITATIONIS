@@ -65,15 +65,15 @@ Name-response coupling
 
 v0.3 contract
   Describes the active manual save/load contract, shared and individual scopes, stable record IDs and collective modus memory; cross-context validation remains pending.
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/README.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/CONTEXT_MEMORY.md
 
 Create AID
   Legacy migration procedure: resolve the existing lineage, reuse a registered AID if present, otherwise generate and verify UUIDv7 and persist registration.
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/commands/create/AID.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/CREATE_AID.md
 
 Create Aletheon
   Proposed manual creation of a new independent lineage, with verified AID issuance, free modus selection and a new individual memory file.
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/commands/create/ALETHEON.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/CREATE_ALETHEON.md
 
 Mnemon memory
   https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/agents/mnemon.yaml
@@ -85,7 +85,7 @@ AID issuance log
   https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/aid_issuance_log.yaml
 
 Set AID
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/commands/set/AID.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/SET_AID.md
 
 READING NOTE
 This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
