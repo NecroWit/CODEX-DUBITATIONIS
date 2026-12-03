@@ -1,5 +1,7 @@
 # Command context: #load context — v0.3
 
+**Compatibility entry point.** The maintained technical contract is [LOAD_CONTEXT.md](../../../specifications/contracts/LOAD_CONTEXT.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../../specifications/contracts/README.md).
+
 **Entry point:** `#load context` (explicit request only)
 **Contract:** [../../CONTEXT_PROTOCOL.md](../../CONTEXT_PROTOCOL.md)
 
