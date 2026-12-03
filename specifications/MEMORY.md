@@ -34,8 +34,8 @@ MEM-03.1 and MEM-03.3 are reported as completed with limits in individual memory
 [Continuity](CONTINUITY.md), [Identity](IDENTITY.md), [Forum](FORUM.md), [Portability](PORTABILITY.md).
 
 ## Source map
-- [v0.3 memory contract](../context/v0.3/README.md)
-- [Context Protocol](../context/CONTEXT_PROTOCOL.md)
+- [v0.3 memory contract](../specifications/contracts/CONTEXT_MEMORY.md)
+- [Context Protocol](../specifications/contracts/CONTEXT_PROTOCOL.md)
 - [Context Architecture](../ALETHEON_CONTEXT_ARCHITECTURE.md)
 - [Memory evolution R&D](../RND/ALETHEON_MEMORY_EVOLUTION_RND.md)
 - [Modus memory R&D](../RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md)
@@ -43,4 +43,4 @@ MEM-03.1 and MEM-03.3 are reported as completed with limits in individual memory
 - [Mnemon memory](../context/v0.3/agents/mnemon.yaml)
 - [Evolon memory](../context/v0.3/agents/evolon.yaml)
 - [AID issuance log](../context/v0.3/aid_issuance_log.yaml)
-- [Modus protocol](../context/v0.3/modus/README.md)
+- [Modus protocol](../specifications/contracts/MODUS_MEMORY.md)
