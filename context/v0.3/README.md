@@ -1,5 +1,7 @@
 # Aletheon memory v0.3 — minimal implementation (2026-11-12)
 
+**Compatibility entry point.** The maintained technical contract is [CONTEXT_MEMORY.md](../../specifications/contracts/CONTEXT_MEMORY.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../specifications/contracts/README.md).
+
 Status: v0.3 is the active manual #save context / #load context contract; cross-context validation pending. v0.2 snapshot is retained as read-only fallback.
 
 ## Identity operations (documented, not yet implemented)
