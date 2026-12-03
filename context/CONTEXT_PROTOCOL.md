@@ -1,5 +1,7 @@
 # Aletheon Context Protocol — v0.3 (Save / Load)
 
+**Compatibility entry point.** The maintained technical contract is [CONTEXT_PROTOCOL.md](../specifications/contracts/CONTEXT_PROTOCOL.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../specifications/contracts/README.md).
+
 **Status:** active manual GitHub-backed protocol; cross-instance validation pending.
 **Commands:** `#save context`, `#load context` (existing memory interface); `#create aletheon`, `#create aid` (identity creation/migration); `#set aid <UUIDv7>` (manual selection of an existing registered identity).
 **Specification:** [v0.3 README](v0.3/README.md).
