@@ -1,5 +1,7 @@
 # #RefreshAPC — rebuild Aletheon Portable Context
 
+**Compatibility entry point.** The maintained technical contract is [REFRESH_APC.md](../../../specifications/contracts/REFRESH_APC.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../../specifications/contracts/README.md).
+
 ## Purpose
 Explicit manual refresh of the experimental self-contained APC snapshot at `portable/apc/APC.md`. This is **not** `#load context`, `#save context`, an identity operation, or a background task.
 
