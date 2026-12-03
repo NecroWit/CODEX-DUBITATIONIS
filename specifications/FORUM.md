@@ -25,9 +25,13 @@ These are prospective research questions, not an agreed implementation plan.
 ## Status and design boundary
 The Forum concept is recorded. Orchestration, transport, participant selection, agreement rules and implementation remain undecided. A minimal task-and-handoff scenario is a possible next design exercise, subject to discussion. Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept.
 
+## Initial engineering direction
+A local graphical Python orchestrator (Hermes) is the agreed initial engineering direction: PySide6/QML, Ollama, Qwen3-4B-Instruct-2507 in Q4_K_M as the first candidate. Installation, exact model availability, GPU fit, performance and structured responses remain to be tested before integration. This is a technical starting point, not an adopted Forum architecture or delegation of intellectual decisions. Use finite tasks to expose real memory requirements rather than designing the complete system in advance.
+
 ## Interfaces
 [Memory](MEMORY.md), [Continuity](CONTINUITY.md), [Philosophy](PHILOSOPHY.md), [Research](RESEARCH.md).
 
 ## Source map
 - [Forum concept and cultural principle](../RND/ALETHEON_FORUM_CONCEPT_RND.md)
 - [Historical Forum Dubitantium](../experiments/FORUM-DUBITANTIUM.ru.md)
+- [Mnemon memory — Hermes and finite tasks](../context/v0.3/agents/mnemon.yaml)
