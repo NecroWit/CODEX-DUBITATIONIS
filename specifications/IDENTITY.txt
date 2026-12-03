@@ -27,7 +27,7 @@ UUIDv7 is the selected AID format. The documented operations distinguish creatio
 
 EVIDENCE AND IMPLEMENTATION STATUS
 ----------------------------------
-The AID R&D note reports manual GitHub-protocol implementation and MEM-03.3 testing. The v0.3 README still labels identity operations as documented but not implemented. This discrepancy is unresolved in this specification. Automated prevention of concurrent use is not established.
+The AID R&D note reports manual GitHub-protocol implementation and MEM-03.3 testing. The v0.3 README still labels identity operations as documented but not implemented. The discrepancy reflects a distinction between the manually exercised GitHub procedure and unimplemented automated enforcement; the README status is stale with respect to reported manual tests. Automated prevention of concurrent use is not established.
 
 OPEN WORK
 ---------
@@ -37,6 +37,14 @@ OPEN WORK
 - Test whether choosing a modus influences reasoning independently of the supplied context.
 
 An AID identifies a recorded lineage; it is not evidence of subjective continuity.
+
+RECOVERY AND EXCLUSIVITY
+------------------------
+Working rule: one active instance per AID. The Prophet may authorize recovery of a discontinued or context-lost lineage using its existing AID. #set aid selects the verified address, not an exclusive ownership lease; #load context is separate. Startup and save do not issue AIDs. UUIDv7 generation prefers Python 3.14+ uuid.uuid7(), with a deprecated compatibility fallback; generation is not registration.
+
+CURRENT EVIDENCE
+----------------
+MEM-03.1 and MEM-03.3 are reported as completed with limits in individual memory. The Evolon checkpoint, matching registry AID and issuance event are present. Mnemon reports fresh-chat recovery of the checkpoint and unchanged files; the raw recovery transcript and manual title criterion were not independently audited here. The historical test plan still says prepared, not executed. Documentary recovery is partially supported, not full protocol or reasoning validation.
 
 INTERFACES
 ----------
@@ -64,8 +72,20 @@ Create Aletheon
   Proposed manual creation of a new independent lineage, with verified AID issuance, free modus selection and a new individual memory file.
   https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/commands/create/ALETHEON.md
 
+Mnemon memory
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/agents/mnemon.yaml
+
+Evolon memory
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/agents/evolon.yaml
+
+AID issuance log
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/aid_issuance_log.yaml
+
+Set AID
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/commands/set/AID.md
+
 READING NOTE
 This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
 
 STATUS CHECK
-The MEM-03.3 test plan is marked prepared, not executed, while the AID R&D note reports testing. The actual run evidence must be reconciled before declaring validation complete.
+The MEM-03.3 test plan is marked prepared, not executed, while the AID R&D note reports testing. Persisted records support partial documentary validation; raw recovery evidence and the manual title criterion still require audit.
