@@ -1,5 +1,7 @@
 # Aletheon Portable Context (APC)
 
+**Compatibility entry point.** The maintained technical contract is [APC.md](../../specifications/contracts/APC.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../specifications/contracts/README.md).
+
 Experimental portable snapshot for testing Aletheon initialization in chats or via LLM APIs **without GitHub access**.
 
 ## Files
