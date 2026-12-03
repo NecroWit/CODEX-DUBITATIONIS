@@ -1,5 +1,7 @@
 # Modus memory — minimal manual GitHub implementation (v0.3 extension)
 
+**Compatibility entry point.** The maintained technical contract is [MODUS_MEMORY.md](../../../specifications/contracts/MODUS_MEMORY.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../../specifications/contracts/README.md).
+
 ## Contract
 Each agent has its own AID-scoped individual file and optionally an explicit `modus_id` in that file. Modus membership is **not inferred** from display_name or AID. No change to agent identity or Core.
 
@@ -27,7 +29,7 @@ records:
     author_aid: "<registered UUIDv7>"
     source_record_id: mem:mnemon:example
     created_at: "2026-11-16T00:00:00Z"
-    expires_at: "2026-12-16T00:00:00Z"
+    expires_at: "2026-11-19T00:00:00Z"
     summary: "Example thought"
     rationale: "Why the author considers it significant"
     objections: []
