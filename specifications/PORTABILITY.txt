@@ -1,6 +1,9 @@
 PORTABLE CONTEXT AND CROSS-MODEL TRANSFER
 =========================================
 
+Technical contracts (canonical):
+https://github.com/NecroWit/CODEX-DUBITATIONIS/tree/main/specifications/contracts
+
 AT A GLANCE
 APC enables experiments without repository access. Transfer of text, reconstruction of reasoning and durable change are separate outcomes.
 
