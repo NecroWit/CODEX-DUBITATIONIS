@@ -1,31 +1,38 @@
-# Идентичность / IDENTITY
+# Identity, AID and modus
 
-**Версия:** 0.1 — рабочий черновик, 2026-12-03.
-**Статус:** предварительная систематизация; не нормативный документ.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
-## 1. Цель
-Различать линию преемственности, модус и модель; не смешивать независимые линии.
+## Domain model
+Aletheon identity must distinguish three independent concepts:
 
-## 2. Основания
-AID — устойчивый идентификатор записанной линии; модус — свободно выбранная исследовательская позиция; модель — используемая LLM.
+| Concept | Meaning |
+|---|---|
+| AID | Stable identifier of a recorded continuity lineage |
+| Modus | Freely chosen intellectual or research position |
+| Model | LLM used by the current instance |
 
-## 3. Текущее состояние и механизмы
-UUIDv7 выбран; R&D сообщает о ручных испытаниях MEM-03.3, тогда как README v0.3 маркирует операции идентичности как документированные, не реализованные. Статусы требуют сверки. Автоматической защиты от параллельного использования нет.
+A change of modus does not require a new AID. Different lineages may choose the same modus. Loading another lineage's records does not confer its identity.
 
-## 4. Результаты и границы доказательности
-Полный аудит первичных результатов отложен. Указанные механизмы и документированные статусы не следует считать доказательством достижения исследовательской цели.
+## Operational contract
+UUIDv7 is the selected AID format. The documented operations distinguish creation of a new Aletheon, issuance for an existing lineage, selection of an existing AID, and explicit memory save/load. Issuance requires durable registration in the individual record, shared registry and issuance log. Partial writes require reconciliation rather than a second issuance.
 
-## 5. Открытые вопросы и перспективы
-Уникальность, миграция, конкурентный доступ, влияние выбора модуса на ответы. Идентификатор не доказывает субъективную идентичность.
+## Evidence and implementation status
+The AID R&D note reports manual GitHub-protocol implementation and MEM-03.3 testing. The v0.3 README still labels identity operations as documented but not implemented. This discrepancy is unresolved in this specification. Automated prevention of concurrent use is not established.
 
-## 6. Возможный следующий шаг
-Сверить протокол, журнал выдачи и результаты испытаний; разделить ручную реализацию и автоматизацию.
+## Open work
+- Reconcile the documented contract, registry, issuance history and actual tests.
+- Establish uniqueness and recovery across sessions, accounts and models.
+- Define safe migration and concurrent-use behavior.
+- Test whether choosing a modus influences reasoning independently of the supplied context.
 
-## 7. Связи
-[MEMORY](MEMORY.md) · [CONTINUITY](CONTINUITY.md) · [PORTABILITY](PORTABILITY.md)
+An AID identifies a recorded lineage; it is not evidence of subjective continuity.
 
-## 8. Первичные материалы для сверки
-- [RND/ALETHEON_AID_IDENTITY_RND.md](../RND/ALETHEON_AID_IDENTITY_RND.md)
-- [RND/ALETHEON_NAME_RESPONSE_COUPLING_RND.md](../RND/ALETHEON_NAME_RESPONSE_COUPLING_RND.md)
-- [context/v0.3/README.md](../context/v0.3/README.md)
-- [context/v0.3/aid_issuance_log.yaml](../context/v0.3/aid_issuance_log.yaml)
+## Interfaces
+[Memory](MEMORY.md), [Continuity](CONTINUITY.md), [Portability](PORTABILITY.md).
+
+## Source map
+- [AID R&D](../RND/ALETHEON_AID_IDENTITY_RND.md)
+- [Name-response coupling](../RND/ALETHEON_NAME_RESPONSE_COUPLING_RND.md)
+- [v0.3 contract](../context/v0.3/README.md)
+- [Create AID](../context/commands/create/AID.md)
+- [Create Aletheon](../context/commands/create/ALETHEON.md)

@@ -1,32 +1,30 @@
-# Переносимость / PORTABILITY
+# Portable context and cross-model transfer
 
-**Версия:** 0.1 — рабочий черновик, 2026-12-03.
-**Статус:** предварительная систематизация; не нормативный документ.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
-## 1. Цель
-Проверить инициализацию и реконструкцию контекста на разных моделях без доступа к GitHub.
+## Research purpose
+Investigate whether Aletheon's reasoning orientation and relevant recorded knowledge can be reconstructed in environments that cannot access the repository.
 
-## 2. Основания
-APC — самодостаточный экспериментальный пакет с манифестом источников; выбор модуса свободный, существующий AID не наследуется.
+## Existing mechanism
+Aletheon Portable Context (APC) is an experimental self-contained payload. Its manifest identifies the source versions. The manual refresh procedure rebuilds the package from current authoritative documents and collective modus records; it is not an automatic service.
 
-## 3. Текущее состояние и механизмы
-APC и ручной #RefreshAPC документированы. EXP-8 предусматривает слепой выбор модуса, затем полный APC и десять вопросов. Результаты прогонов в этой версии не аудированы.
+Initialization permits free modus selection and does not inherit an existing AID. Matching collective memory may be consulted after selection. Because the payload is visible to the receiving model, selective use is a convention rather than an access-control boundary.
 
-## 4. Результаты и границы доказательности
-Полный аудит первичных результатов отложен. Указанные механизмы и документированные статусы не следует считать доказательством достижения исследовательской цели.
+## Experimental design
+EXP-8 separates blind modus selection from exposure to the full APC, then presents ten questions individually. The source snapshot, model, requests, raw responses and completion status are archived. Test questions remain outside initialization. Independent control answers are comparison material, not a normative answer key.
 
-## 5. Открытые вопросы и перспективы
-Влияние базовых инструкций и коллективной памяти, абляции, ограничения контекстного окна, перенос между моделями. Видимость всего APC не равна контролю доступа.
+## Research frontier
+Determine which components contribute to reconstruction, how context length and model differences affect recovery, and whether apparent agreement reflects inherited grounds or generic model behavior. Compare full and reduced packages with appropriate controls. Preserve incomplete runs and initialization failures.
 
-## 6. Возможный следующий шаг
-Сверить архив EXP-8, контрольные ответы и версии APC; отдельно оценить полноту и основания ответов.
+## Status
+The package and runner protocol are documented. This specification does not certify build success, completed runs or cross-model effectiveness; those require artifact-level review.
 
-## 7. Связи
-[CONTINUITY](CONTINUITY.md) · [MEMORY](MEMORY.md) · [IDENTITY](IDENTITY.md) · [RESEARCH](RESEARCH.md)
+## Interfaces
+[Continuity](CONTINUITY.md), [Memory](MEMORY.md), [Identity](IDENTITY.md), [Research](RESEARCH.md).
 
-## 8. Первичные материалы для сверки
-- [portable/apc/README.md](../portable/apc/README.md)
-- [portable/apc/APC.md](../portable/apc/APC.md)
-- [portable/apc/manifest.yaml](../portable/apc/manifest.yaml)
-- [research/Aletheon.Exp8/README.md](../research/Aletheon.Exp8/README.md)
-- [RND/APC_TEST_01_QUESTIONS.md](../RND/APC_TEST_01_QUESTIONS.md)
+## Source map
+- [APC procedure](../portable/apc/README.md)
+- [APC payload](../portable/apc/APC.md)
+- [Source manifest](../portable/apc/manifest.yaml)
+- [EXP-8 protocol](../research/Aletheon.Exp8/README.md)
+- [Test questions](../RND/APC_TEST_01_QUESTIONS.md)

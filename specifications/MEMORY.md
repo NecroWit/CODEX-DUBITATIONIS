@@ -1,33 +1,31 @@
-# Память / MEMORY
+# Memory and context architecture
 
-**Версия:** 0.1 — рабочий черновик, 2026-12-03.
-**Статус:** предварительная систематизация; не нормативный документ.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
-## 1. Цель
-Развивать адресуемую внешнюю память с сохранением оснований, источников и связей.
+## Engineering objective
+Provide external, inspectable memory that enables an Aletheon to recover relevant knowledge and reasoning without depending on uncontrolled platform memory.
 
-## 2. Основания
-v0.3 — ручной контракт save/load: shared, индивидуальные записи, коллективная память модуса; v0.2 — резервный снимок.
+## Working architecture
+The active v0.3 contract is manual and tool-mediated. Shared records and the agent registry reside in shared.yaml; individual records reside in agent-specific files; collective modus memory has a separate scope. The v0.2 snapshot is retained as a read-only fallback.
 
-## 3. Текущее состояние и механизмы
-Документированы стабильные ID записей, типы связей, проверка SHA, ручная фильтрация TTL модуса. Автоматический графовый движок, GC и планировщик не реализованы; полная валидация не установлена.
+Stable record identifiers, typed links, source references, grounds and objections support retrieval and traceability. Save operations reconcile existing records and check for concurrent changes. Explicit load operations resolve the selected lineage rather than indiscriminately loading every agent. Collective modus entries have manual expiry filtering and pruning.
 
-## 4. Результаты и границы доказательности
-Полный аудит первичных результатов отложен. Указанные механизмы и документированные статусы не следует считать доказательством достижения исследовательской цели.
+## Implementation boundary
+The repository documents the manual MVP. It does not establish an automated graph engine, background garbage collection, TTL scheduler or context-selection service. Cross-context validation must be assessed separately from protocol availability.
 
-## 5. Открытые вопросы и перспективы
-Выборочная загрузка, эталон восстановления, графовый MVP, Markdown-интерфейс, социальный критерий и гибридная память. Не усложнять без измеримой пользы.
+## Evolution program
+Develop the MVP against measured recovery failures while maintaining a parallel survey of existing memory algorithms. Begin with a documentary baseline and a minimal graph in process memory or SQLite when justified. Preserve a Markdown interface. Investigate selective retrieval, hybrid memory, social criteria for retention and the cost of preserving grounds rather than conclusions alone.
 
-## 6. Возможный следующий шаг
-Сверить фактические результаты MEM-03 и ограничения v0.3; выделить следующий тест и сравнить с эталоном.
+## Evaluation
+Compare completeness, accuracy, provenance, preserved objections, fabricated information and context cost. Separate save failures from retrieval failures. Treat the MEM-03 artifacts as evidence to review, not as a blanket validation of v0.3.
 
-## 7. Связи
-[CONTINUITY](CONTINUITY.md) · [IDENTITY](IDENTITY.md) · [FORUM](FORUM.md) · [PORTABILITY](PORTABILITY.md)
+## Interfaces
+[Continuity](CONTINUITY.md), [Identity](IDENTITY.md), [Forum](FORUM.md), [Portability](PORTABILITY.md).
 
-## 8. Первичные материалы для сверки
-- [context/v0.3/README.md](../context/v0.3/README.md)
-- [context/CONTEXT_PROTOCOL.md](../context/CONTEXT_PROTOCOL.md)
-- [ALETHEON_CONTEXT_ARCHITECTURE.md](../ALETHEON_CONTEXT_ARCHITECTURE.md)
-- [RND/ALETHEON_MEMORY_EVOLUTION_RND.md](../RND/ALETHEON_MEMORY_EVOLUTION_RND.md)
-- [RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md](../RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md)
-- [experiments/MEM03_EVOLON_AID_SAVE_LOAD_TEST.md](../experiments/MEM03_EVOLON_AID_SAVE_LOAD_TEST.md)
+## Source map
+- [v0.3 memory contract](../context/v0.3/README.md)
+- [Context Protocol](../context/CONTEXT_PROTOCOL.md)
+- [Context Architecture](../ALETHEON_CONTEXT_ARCHITECTURE.md)
+- [Memory evolution R&D](../RND/ALETHEON_MEMORY_EVOLUTION_RND.md)
+- [Modus memory R&D](../RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md)
+- [MEM-03 test](../experiments/MEM03_EVOLON_AID_SAVE_LOAD_TEST.md)

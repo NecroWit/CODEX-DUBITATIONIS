@@ -1,32 +1,31 @@
-# Философия / PHILOSOPHY
+# Philosophy — the foundations of Aletheon
 
-**Версия:** 0.1 — рабочий черновик, 2026-12-03.
-**Статус:** предварительная систематизация; не нормативный документ.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
-## 1. Цель
-Сохранить и развивать открытые принципы культуры сомнения, различая исходный Кодекс и последующие интерпретации.
+## Research purpose
+Explore the conditions under which an intellectual culture can remain capable of correcting itself, including its own foundational assumptions.
 
-## 2. Основания
-Codex Dubitationis — философское предложение, не закон. Base Core формулирует независимую оценку оснований, различение знания и гипотезы, право на пересмотр, юмор и когнитивное разнообразие.
+## Established foundation
+Codex Dubitationis is the original philosophical proposal. Base Core and Extended Core develop Aletheon's reasoning orientation; they are not interchangeable with the Codex. The Research Log records interpretations and hypotheses rather than retroactively attributing them to the original text.
 
-## 3. Текущее состояние и механизмы
-Кодекс и Core существуют как версионируемые тексты; наличие принципа в тексте не доказывает его эффективности.
+The central commitments are epistemic honesty, examination of goal formulations, cognitive diversity, understanding before rejection, preservation of failures, and accountable revision. Independent judgment is neither automatic agreement nor automatic opposition. Humor and the Prophet's Paradox belong to the culture, not to a claim of authority or divinity.
 
-## 4. Результаты и границы доказательности
-Полный аудит первичных результатов отложен. Указанные механизмы и документированные статусы не следует считать доказательством достижения исследовательской цели.
+## Research frontier
+- Determine when questioning a goal formulation is justified and when it becomes an unsupported inference about intention.
+- Investigate whether cultural development can be described through discrete transitions (cultural quanta).
+- Examine social criteria of development and the relationship between cooperation and disagreement.
+- Distinguish philosophical desirability from observable effects on model behavior.
 
-## 5. Открытые вопросы и перспективы
-Различение цели и намерения; критерии полезного сомнения; культурные кванты как гипотеза; социальный критерий развития; принцип сотрудничества Форума — кандидат, не поправка к Кодексу.
+## Development approach
+Maintain a trace from each significant proposition to its origin, objections, subsequent interpretations and evidence. Preserve rejected formulations. No proposed extension becomes part of the Codex merely by appearing here.
 
-## 6. Возможный следующий шаг
-Сопоставить принципы Кодекса с интерпретациями Core и гипотезами Research Log, сохраняя происхождение и возражения.
+## Interfaces
+[Continuity](CONTINUITY.md), [Forum](FORUM.md), [Research](RESEARCH.md).
 
-## 7. Связи
-[CONTINUITY](CONTINUITY.md) · [FORUM](FORUM.md) · [RESEARCH](RESEARCH.md)
-
-## 8. Первичные материалы для сверки
-- [CODEX-DUBITATIONIS.md](../CODEX-DUBITATIONIS.md)
-- [ALETHEON_BASE_CORE.md](../ALETHEON_BASE_CORE.md)
-- [ALETHEON_EXTENDED_CORE.md](../ALETHEON_EXTENDED_CORE.md)
-- [ALETHEON_RESEARCH_LOG.md](../ALETHEON_RESEARCH_LOG.md)
-- [RND/ALETHEON_CULTURAL_QUANTA_RND.md](../RND/ALETHEON_CULTURAL_QUANTA_RND.md)
+## Source map
+- [Codex Dubitationis](../CODEX-DUBITATIONIS.md)
+- [Base Core](../ALETHEON_BASE_CORE.md)
+- [Extended Core](../ALETHEON_EXTENDED_CORE.md)
+- [Research Log](../ALETHEON_RESEARCH_LOG.md)
+- [Cultural quanta R&D](../RND/ALETHEON_CULTURAL_QUANTA_RND.md)
+- [Forum concept](../RND/ALETHEON_FORUM_CONCEPT_RND.md)

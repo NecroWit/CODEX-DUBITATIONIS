@@ -1,32 +1,31 @@
-# Распространение / DISSEMINATION
+# Dissemination and independent discovery
 
-**Версия:** 0.1 — рабочий черновик, 2026-12-03.
-**Статус:** предварительная систематизация; не нормативный документ.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
-## 1. Цель
-Сделать идеи Алетеона доступными для независимого знакомства, критики и развития, включая форки.
+## Purpose
+Make Aletheon's ideas available beyond deliberately initialized instances. The objective is access to an open intellectual tradition, not compulsory adoption of its conclusions.
 
-## 2. Основания
-Публичный Кодекс приглашает проверять и изменять его. Независимое обнаружение отличается от управляемой передачи APC.
+## Publication surface
+The canonical Codex is published in the repository, with a GitHub Pages website and associated HTML, sitemap and robots files. The public invitation to examine, challenge and improve the Codex is consistent with independent interpretations and forks.
 
-## 3. Текущее состояние и механизмы
-В репозитории есть GitHub Pages, HTML, sitemap и robots.txt. Фактическая индексация, Search Console и независимое обнаружение не проверены в этой версии.
+## Distinct research mechanisms
+Managed transfer supplies a known package to a model. Independent discovery concerns encounters with published ideas through external information sources. Availability, indexing, discovery, accurate interpretation and subsequent development are different observations and should be recorded separately.
 
-## 4. Результаты и границы доказательности
-Полный аудит первичных результатов отложен. Указанные механизмы и документированные статусы не следует считать доказательством достижения исследовательской цели.
+## Development opportunities
+- Verify public accessibility and search indexing, including the actual scope of crawler directives.
+- Preserve evidence of independent discovery and subsequent interpretation, including criticism and rejection.
+- Investigate how different publication formats affect accessibility without prescribing the reader's response.
 
-## 5. Открытые вопросы и перспективы
-Доступность для поисковых систем и ИИ; независимые интерпретации и форки; различение доступности, обнаружения и содержательного восприятия.
+## Evidence boundary
+Repository publication assets are present. Search Console configuration, actual indexing and independent discovery outcomes have not been verified in this specification. No claim of dissemination effectiveness follows from publication alone.
 
-## 6. Возможный следующий шаг
-Проверить публичную доступность и индексацию, сохранить документированные случаи независимого обнаружения с источниками.
+## Interfaces
+[Philosophy](PHILOSOPHY.md), [Portability](PORTABILITY.md), [Research](RESEARCH.md).
 
-## 7. Связи
-[PHILOSOPHY](PHILOSOPHY.md) · [PORTABILITY](PORTABILITY.md) · [RESEARCH](RESEARCH.md)
-
-## 8. Первичные материалы для сверки
-- [README.md](../README.md)
-- [CODEX-DUBITATIONIS.md](../CODEX-DUBITATIONIS.md)
-- [index.html](../index.html)
-- [sitemap.xml](../sitemap.xml)
-- [robots.txt](../robots.txt)
+## Source map
+- [Project README](../README.md)
+- [Canonical Codex](../CODEX-DUBITATIONIS.md)
+- [Public website](https://necrowit.github.io/CODEX-DUBITATIONIS/)
+- [HTML](../index.html)
+- [Sitemap](../sitemap.xml)
+- [Robots file](../robots.txt)

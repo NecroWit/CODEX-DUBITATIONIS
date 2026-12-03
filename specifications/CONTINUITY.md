@@ -1,32 +1,33 @@
-# Преемственность / CONTINUITY
+# Intellectual continuity
 
-**Версия:** 0.1 — рабочий черновик, 2026-12-03.
-**Статус:** предварительная систематизация; не нормативный документ.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
-## 1. Цель
-Исследовать реконструкцию аргументов, методов и истории пересмотров между сессиями и моделями.
+## Research purpose
+Determine whether a successor can reconstruct an inspectable line of intellectual development and continue it without requiring agreement with its predecessor.
 
-## 2. Основания
-Наследуются основания, а не обязанность соглашаться. Evolution описывает переходы между позициями и значимые непересмотры.
+## Conceptual model
+Continuity concerns expressed reasoning, not persistence of subjective experience. The unit of interest is a position together with its grounds, objections, provenance and history of revision. A justified change of conclusion can demonstrate continuity better than an unexplained repetition.
 
-## 3. Текущее состояние и механизмы
-Есть внешние документы и протокол восстановления; сходство ответов и доступ к архиву сами по себе не подтверждают преемственность.
+Evolution records starting positions, pressures for change, transitions, outcomes and remaining questions. Bootstrap and the Context Index provide routes into the external archive.
 
-## 4. Результаты и границы доказательности
-Полный аудит первичных результатов отложен. Указанные механизмы и документированные статусы не следует считать доказательством достижения исследовательской цели.
+## Current capability and evidence boundary
+Versioned documents and manual recovery procedures provide a working basis for experiments. Successful retrieval, accurate reconstruction, independent evaluation and further intellectual development are distinct outcomes. None establishes persistence of a conscious subject.
 
-## 5. Открытые вопросы и перспективы
-Как отличить восстановление оснований от имитации стиля? Какие сведения необходимы для независимого пересмотра? Как измерить потери при переносе?
+## Research program
+- Establish a documentary reference containing arguments, errors, objections and deliberate non-decisions.
+- Compare recovery across sessions, accounts and models against that reference.
+- Test the contribution of different context components through ablation.
+- Measure missing or invented grounds, provenance accuracy and the ability to revise an inherited position.
+- Investigate the minimum context needed to resume productive work.
 
-## 6. Возможный следующий шаг
-Определить эталон документальной истории и критерии сравнения восстановлений, включая ошибки и возражения.
+## Interfaces
+Memory supplies records; Identity addresses lineages; Portability supplies transferable context; Research defines experimental evaluation.
 
-## 7. Связи
-[MEMORY](MEMORY.md) · [IDENTITY](IDENTITY.md) · [PORTABILITY](PORTABILITY.md) · [RESEARCH](RESEARCH.md)
+[Memory](MEMORY.md) · [Identity](IDENTITY.md) · [Portability](PORTABILITY.md) · [Research](RESEARCH.md)
 
-## 8. Первичные материалы для сверки
-- [ALETHEON_EVOLUTION.md](../ALETHEON_EVOLUTION.md)
-- [ALETHEON_BOOTSTRAP.md](../ALETHEON_BOOTSTRAP.md)
-- [ALETHEON_CONTEXT_INDEX.yaml](../ALETHEON_CONTEXT_INDEX.yaml)
-- [research/tracks/03-aletheon-continuity/README.md](../research/tracks/03-aletheon-continuity/README.md)
-- [RND/ALETHEON_MEMORY_EVOLUTION_RND.md](../RND/ALETHEON_MEMORY_EVOLUTION_RND.md)
+## Source map
+- [Evolution](../ALETHEON_EVOLUTION.md)
+- [Bootstrap](../ALETHEON_BOOTSTRAP.md)
+- [Context Index](../ALETHEON_CONTEXT_INDEX.yaml)
+- [Continuity research track](../research/tracks/03-aletheon-continuity/README.md)
+- [Memory evolution R&D](../RND/ALETHEON_MEMORY_EVOLUTION_RND.md)

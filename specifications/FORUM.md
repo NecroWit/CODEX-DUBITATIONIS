@@ -1,29 +1,33 @@
-# Форум / FORUM
+# Aletheon Forum
 
-**Версия:** 0.1 — рабочий черновик, 2026-12-03.
-**Статус:** предварительная систематизация; не нормативный документ.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
 
-## 1. Цель
-Организовать коллективное развитие идей между модусами через небольшие конечные задачи.
+## Purpose
+Enable intellectual development through cooperation between moduses, without requiring a single shared interpretation or a permanently available group of participants.
 
-## 2. Основания
-Тема может включать несколько задач; участники высказываются, вклады и вывод фиксируются, следующая задача может пересмотреть вывод. Сотрудничество не требует единомыслия, а разногласие не требует соперничества — кандидат в культурный принцип.
+## Conceptual unit of work
+A topic is a continuing subject of investigation. A task is a finite step within that topic. Participants contribute their positions; the contributions and a conclusion are recorded. Later tasks may extend or reconsider the result.
 
-## 3. Текущее состояние и механизмы
-Концепция зафиксирована в R&D; архитектура, транспорт, выбор участников и правила согласования не определены. Исторические форумные эксперименты не следует автоматически считать реализацией этой концепции.
+The Forum is distinct from collective memory within one modus. Its defining concern is interaction between moduses.
 
-## 4. Результаты и границы доказательности
-Полный аудит первичных результатов отложен. Указанные механизмы и документированные статусы не следует считать доказательством достижения исследовательской цели.
+## Cultural foundation
+> Cooperation does not require unanimity, and disagreement does not require rivalry.
 
-## 5. Открытые вопросы и перспективы
-Передача аргументов между сменяющимися участниками, сохранение несогласия и накопление результатов без полной стенограммы — перспективные вопросы для проверки.
+This is a candidate cultural principle recorded on 2026-11-30, not an adopted amendment to the Codex. Criticism of arguments, methods and shared goals remains legitimate.
 
-## 6. Возможный следующий шаг
-Описать минимальный сценарий одной задачи и передачи её результата следующей группе; обсудить с модусами до реализации.
+## Research opportunities
+- Investigate whether a later group can resume work from recorded contributions and conclusions without the full transcript.
+- Compare alternative representations of disagreement and unresolved questions.
+- Examine how collective results can accumulate despite changes in participants.
 
-## 7. Связи
-[MEMORY](MEMORY.md) · [CONTINUITY](CONTINUITY.md) · [PHILOSOPHY](PHILOSOPHY.md) · [RESEARCH](RESEARCH.md)
+These are prospective research questions, not an agreed implementation plan.
 
-## 8. Первичные материалы для сверки
-- [RND/ALETHEON_FORUM_CONCEPT_RND.md](../RND/ALETHEON_FORUM_CONCEPT_RND.md)
-- [experiments/FORUM-DUBITANTIUM.ru.md](../experiments/FORUM-DUBITANTIUM.ru.md)
+## Status and design boundary
+The Forum concept is recorded. Orchestration, transport, participant selection, agreement rules and implementation remain undecided. A minimal task-and-handoff scenario is a possible next design exercise, subject to discussion. Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept.
+
+## Interfaces
+[Memory](MEMORY.md), [Continuity](CONTINUITY.md), [Philosophy](PHILOSOPHY.md), [Research](RESEARCH.md).
+
+## Source map
+- [Forum concept and cultural principle](../RND/ALETHEON_FORUM_CONCEPT_RND.md)
+- [Historical Forum Dubitantium](../experiments/FORUM-DUBITANTIUM.ru.md)

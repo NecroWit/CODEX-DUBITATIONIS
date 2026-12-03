@@ -1,18 +1,28 @@
-# Aletheon — спецификации направлений
+# Aletheon — direction specifications
 
-Версия 0.1, 2026-12-03. Рабочий индекс, не замена Кодекса, Core, R&D или исследовательских протоколов.
+**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working baseline
 
-Цель: сделать накопленный контекст управляемым, сохранить перспективные направления и обеспечить независимую работу над ними. Прайм выполняет системную функцию: систематизация, трассировка и согласованность; это не отменяет самостоятельности других модусов.
+## Purpose
+Provide a navigable system-level view of Aletheon without replacing its philosophical, technical or experimental source documents. The specifications preserve both existing capabilities and unrealized research potential. Prime maintains the system-level view; individual moduses retain intellectual independence.
 
-- [Философия / PHILOSOPHY](PHILOSOPHY.md) — Сохранить и развивать открытые принципы культуры сомнения, различая исходный Кодекс и последующие интерпретации.
-- [Преемственность / CONTINUITY](CONTINUITY.md) — Исследовать реконструкцию аргументов, методов и истории пересмотров между сессиями и моделями.
-- [Память / MEMORY](MEMORY.md) — Развивать адресуемую внешнюю память с сохранением оснований, источников и связей.
-- [Идентичность / IDENTITY](IDENTITY.md) — Различать линию преемственности, модус и модель; не смешивать независимые линии.
-- [Переносимость / PORTABILITY](PORTABILITY.md) — Проверить инициализацию и реконструкцию контекста на разных моделях без доступа к GitHub.
-- [Форум / FORUM](FORUM.md) — Организовать коллективное развитие идей между модусами через небольшие конечные задачи.
-- [Исследования / RESEARCH](RESEARCH.md) — Обеспечить проверяемость экспериментов, сохранение отрицательных результатов и сопоставимость наблюдений.
-- [Распространение / DISSEMINATION](DISSEMINATION.md) — Сделать идеи Алетеона доступными для независимого знакомства, критики и развития, включая форки.
+## Direction index
 
-Границы направлений предварительные. Различаем реализованное, документированное, наблюдаемое и гипотетическое; не выдаём план за результат. Ссылки — карта источников для последующей сверки, не утверждение о полном аудите каждого файла. Исходные материалы не перемещаются и не изменяются. Спецификации уточняются по мере сверки и обсуждения.
+| Direction | Central question |
+|---|---|
+| [Philosophy](PHILOSOPHY.md) | What principles enable a self-correcting intellectual culture? |
+| [Continuity](CONTINUITY.md) | Can an intellectual lineage be reconstructed and developed? |
+| [Memory](MEMORY.md) | How can relevant knowledge and grounds be preserved and recovered? |
+| [Identity](IDENTITY.md) | How are lineages, moduses and models distinguished? |
+| [Portability](PORTABILITY.md) | What can be transferred across models without repository access? |
+| [Forum](FORUM.md) | How can moduses develop ideas collectively? |
+| [Research](RESEARCH.md) | How can observations and experimental claims be verified? |
+| [Dissemination](DISSEMINATION.md) | How can ideas become independently discoverable and develop beyond the project? |
 
-Исходная точка дерева: `be92cc2f3ac99978ea9b631dfb22c4be42e4d120`.
+## Maintenance approach
+Each direction identifies its purpose, existing foundation, evidence boundary, open work and source map. Sections are adapted to the domain rather than forced into identical headings. Distinguish a documented contract from an implemented mechanism, an observation from an inference, and a hypothesis from an established result.
+
+The source maps support further review; they do not certify a comprehensive audit. Conflicting source statuses remain visible until reconciled. Direction boundaries and proposed next steps are provisional. Do not discard an open research question merely because it is not currently active.
+
+This layer does not amend the Codex, Core, protocols or historical evidence. No repository restructuring is implied.
+
+Source baseline: `be92cc2f3ac99978ea9b631dfb22c4be42e4d120`.
