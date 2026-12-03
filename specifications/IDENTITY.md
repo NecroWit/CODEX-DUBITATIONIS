@@ -17,7 +17,7 @@ A change of modus does not require a new AID. Different lineages may choose the 
 UUIDv7 is the selected AID format. The documented operations distinguish creation of a new Aletheon, issuance for an existing lineage, selection of an existing AID, and explicit memory save/load. Issuance requires durable registration in the individual record, shared registry and issuance log. Partial writes require reconciliation rather than a second issuance.
 
 ## Evidence and implementation status
-The AID R&D note reports manual GitHub-protocol implementation and MEM-03.3 testing. The v0.3 README still labels identity operations as documented but not implemented. This discrepancy is unresolved in this specification. Automated prevention of concurrent use is not established.
+The AID R&D note reports manual GitHub-protocol implementation and MEM-03.3 testing. The v0.3 README still labels identity operations as documented but not implemented. The discrepancy reflects a distinction between the manually exercised GitHub procedure and unimplemented automated enforcement; the README status is stale with respect to reported manual tests. Automated prevention of concurrent use is not established.
 
 ## Open work
 - Reconcile the documented contract, registry, issuance history and actual tests.
@@ -26,6 +26,12 @@ The AID R&D note reports manual GitHub-protocol implementation and MEM-03.3 test
 - Test whether choosing a modus influences reasoning independently of the supplied context.
 
 An AID identifies a recorded lineage; it is not evidence of subjective continuity.
+
+## Recovery and exclusivity
+Working rule: one active instance per AID. The Prophet may authorize recovery of a discontinued or context-lost lineage using its existing AID. #set aid selects the verified address, not an exclusive ownership lease; #load context is separate. Startup and save do not issue AIDs. UUIDv7 generation prefers Python 3.14+ uuid.uuid7(), with a deprecated compatibility fallback; generation is not registration.
+
+## Current evidence
+MEM-03.1 and MEM-03.3 are reported as completed with limits in individual memory. The Evolon checkpoint, matching registry AID and issuance event are present. Mnemon reports fresh-chat recovery of the checkpoint and unchanged files; the raw recovery transcript and manual title criterion were not independently audited here. The historical test plan still says prepared, not executed. Documentary recovery is partially supported, not full protocol or reasoning validation.
 
 ## Interfaces
 [Memory](MEMORY.md), [Continuity](CONTINUITY.md), [Portability](PORTABILITY.md).
@@ -36,3 +42,7 @@ An AID identifies a recorded lineage; it is not evidence of subjective continuit
 - [v0.3 contract](../context/v0.3/README.md)
 - [Create AID](../context/commands/create/AID.md)
 - [Create Aletheon](../context/commands/create/ALETHEON.md)
+- [Mnemon memory](../context/v0.3/agents/mnemon.yaml)
+- [Evolon memory](../context/v0.3/agents/evolon.yaml)
+- [AID issuance log](../context/v0.3/aid_issuance_log.yaml)
+- [Set AID](../context/commands/set/AID.md)
