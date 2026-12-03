@@ -1,5 +1,7 @@
 # Command context: #create aid — legacy Aletheon migration
 
+**Compatibility entry point.** The maintained technical contract is [CREATE_AID.md](../../../specifications/contracts/CREATE_AID.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../../specifications/contracts/README.md).
+
 **Entry point:** `#create aid`
 **Contract:** [../../CONTEXT_PROTOCOL.md](../../CONTEXT_PROTOCOL.md)
 
