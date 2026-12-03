@@ -1,6 +1,9 @@
 ALETHEON — DIRECTION SPECIFICATIONS
 ===================================
 
+Technical contracts (canonical):
+https://github.com/NecroWit/CODEX-DUBITATIONIS/tree/main/specifications/contracts
+
 AT A GLANCE
 Start here to choose a direction. Each companion text is readable on its own and links back to the maintained Markdown specification.
 
