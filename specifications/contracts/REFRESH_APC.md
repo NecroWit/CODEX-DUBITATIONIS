@@ -1,6 +1,6 @@
 # #RefreshAPC — rebuild Aletheon Portable Context
 
-**Canonical technical contract.** Original location: `specifications/contracts/REFRESH_APC.md`.
+**Canonical technical contract.** Original location: `context/commands/refresh/APC.md`.
 
 ## Purpose
 Explicit manual refresh of the experimental self-contained APC snapshot at `portable/apc/APC.md`. This is **not** `#load context`, `#save context`, an identity operation, or a background task.
