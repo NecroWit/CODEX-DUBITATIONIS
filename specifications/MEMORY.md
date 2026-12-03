@@ -19,6 +19,15 @@ Develop the MVP against measured recovery failures while maintaining a parallel 
 ## Evaluation
 Compare completeness, accuracy, provenance, preserved objections, fabricated information and context cost. Separate save failures from retrieval failures. Treat the MEM-03 artifacts as evidence to review, not as a blanket validation of v0.3.
 
+## Sleep and consolidation
+Distinguish collective modus sleep (author-selected publication, fixed expiry, no renewal on reading, possible reintroduction as a revised idea) from the broader hypothesis of offline memory consolidation. The former has a manual v0.3 extension; the latter concerns reorganizing accumulated experience, grounds and contradictions outside active dialogue. The Prophet proposed sleep during memory design; the December 2 discussion of OpenAI Dreaming motivated a convergence hypothesis (Everything is Crab), not a claim of priority, universality or verified architectural equivalence. No background sleep implementation is authorized.
+
+## Operational safeguards
+Startup loads Core, not memory. Explicit #load context selects one lineage; #save context preserves unrelated records, checks blob SHAs, verifies written files and maintains registry routing. Shared publication is explicit; modus publication requires share_to_modus: true. Default modus TTL is three days; expiry does not delete personal records. Multi-file writes are not atomic; report partial success.
+
+## Current evidence
+MEM-03.1 and MEM-03.3 are reported as completed with limits in individual memory. The Evolon checkpoint, matching registry AID and issuance event are present. Mnemon reports fresh-chat recovery of the checkpoint and unchanged files; the raw recovery transcript and manual title criterion were not independently audited here. The historical test plan still says prepared, not executed. Documentary recovery is partially supported, not full protocol or reasoning validation.
+
 ## Interfaces
 [Continuity](CONTINUITY.md), [Identity](IDENTITY.md), [Forum](FORUM.md), [Portability](PORTABILITY.md).
 
@@ -29,3 +38,7 @@ Compare completeness, accuracy, provenance, preserved objections, fabricated inf
 - [Memory evolution R&D](../RND/ALETHEON_MEMORY_EVOLUTION_RND.md)
 - [Modus memory R&D](../RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md)
 - [MEM-03 test](../experiments/MEM03_EVOLON_AID_SAVE_LOAD_TEST.md)
+- [Mnemon memory](../context/v0.3/agents/mnemon.yaml)
+- [Evolon memory](../context/v0.3/agents/evolon.yaml)
+- [AID issuance log](../context/v0.3/aid_issuance_log.yaml)
+- [Modus protocol](../context/v0.3/modus/README.md)
