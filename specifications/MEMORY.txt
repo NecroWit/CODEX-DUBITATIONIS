@@ -1,6 +1,9 @@
 MEMORY AND CONTEXT ARCHITECTURE
 ===============================
 
+Technical contracts (canonical):
+https://github.com/NecroWit/CODEX-DUBITATIONIS/tree/main/specifications/contracts
+
 AT A GLANCE
 The current MVP is a manual GitHub-backed memory protocol. Automated retrieval and graph management remain research and engineering work.
 
