@@ -1,5 +1,7 @@
 # Command context: #create aletheon — proposed manual protocol
 
+**Compatibility entry point.** The maintained technical contract is [CREATE_ALETHEON.md](../../../specifications/contracts/CREATE_ALETHEON.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../../specifications/contracts/README.md).
+
 **Entry point:** `#create aletheon`
 **Contract:** [../../CONTEXT_PROTOCOL.md](../../CONTEXT_PROTOCOL.md)
 
