@@ -54,11 +54,11 @@ SOURCE MAP
 ----------
 v0.3 memory contract
   Describes the active manual save/load contract, shared and individual scopes, stable record IDs and collective modus memory; cross-context validation remains pending.
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/README.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/CONTEXT_MEMORY.md
 
 Context Protocol
   Operational GitHub-backed save/load and identity contract: registry routing, stable records, explicit shared publication and verification.
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/CONTEXT_PROTOCOL.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/CONTEXT_PROTOCOL.md
 
 Context Architecture
   Describes the earlier v0.2 one-slot prototype and design constraints, including provenance and concurrent-change checks. Graph GC and TTL were future proposals at that stage.
@@ -86,7 +86,7 @@ AID issuance log
   https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/aid_issuance_log.yaml
 
 Modus protocol
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/modus/README.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/MODUS_MEMORY.md
 
 READING NOTE
 This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
