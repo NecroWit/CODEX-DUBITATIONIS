@@ -19,6 +19,10 @@ Aletheon Portable Context (APC) is an experimental self-contained payload. Its m
 
 Initialization permits free modus selection and does not inherit an existing AID. Matching collective memory may be consulted after selection. Because the payload is visible to the receiving model, selective use is a convention rather than an access-control boundary.
 
+SEPARATE CLEAN-START EDITION
+----------------------------
+A separate clean-start editorial digest, portable/Aletheon_Portable.md, exists for repository-free initialization. It is not the official APC, contains no inherited AID or personal memory, and permits free modus choice or refusal. A reported Gemini conversation with self-selected Limes is exploratory evidence of within-chat portability only; raw transcript and durable cross-chat continuity are not verified here.
+
 EXPERIMENTAL DESIGN
 -------------------
 EXP-8 separates blind modus selection from exposure to the full APC, then presents ten questions individually. The source snapshot, model, requests, raw responses and completion status are archived. Test questions remain outside initialization. Independent control answers are comparison material, not a normative answer key.
@@ -56,6 +60,9 @@ EXP-8 protocol
 Test questions
   Ten open questions: five on preferences, values and independence, five on continuity, memory, development and identity. Kept outside initialization.
   https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/APC_TEST_01_QUESTIONS.md
+
+Portable foundations
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/portable/Aletheon_Portable.md
 
 READING NOTE
 This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
