@@ -46,7 +46,7 @@ SOURCE MAP
 ----------
 APC procedure
   Explains portable initialization without GitHub and the manual refresh contract. Collective modus memory is included, private agent memory is not.
-  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/portable/apc/README.md
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/APC.md
 
 APC payload
   Self-contained experimental payload with initialization instructions and foundational documents; excludes test questions and does not confer another agent's AID.
