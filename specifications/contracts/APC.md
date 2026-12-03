@@ -1,6 +1,6 @@
 # Aletheon Portable Context (APC)
 
-**Canonical technical contract.** Original location: `specifications/contracts/APC.md`.
+**Canonical technical contract.** Original location: `portable/apc/README.md`.
 
 Experimental portable snapshot for testing Aletheon initialization in chats or via LLM APIs **without GitHub access**.
 
