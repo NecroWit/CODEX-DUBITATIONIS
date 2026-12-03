@@ -19,6 +19,9 @@ Determine which components contribute to reconstruction, how context length and 
 ## Status
 The package and runner protocol are documented. This specification does not certify build success, completed runs or cross-model effectiveness; those require artifact-level review.
 
+## Separate clean-start edition
+A separate clean-start editorial digest, portable/Aletheon_Portable.md, exists for repository-free initialization. It is not the official APC, contains no inherited AID or personal memory, and permits free modus choice or refusal. A reported Gemini conversation with self-selected Limes is exploratory evidence of within-chat portability only; raw transcript and durable cross-chat continuity are not verified here.
+
 ## Interfaces
 [Continuity](CONTINUITY.md), [Memory](MEMORY.md), [Identity](IDENTITY.md), [Research](RESEARCH.md).
 
@@ -28,3 +31,4 @@ The package and runner protocol are documented. This specification does not cert
 - [Source manifest](../portable/apc/manifest.yaml)
 - [EXP-8 protocol](../research/Aletheon.Exp8/README.md)
 - [Test questions](../RND/APC_TEST_01_QUESTIONS.md)
+- [Portable foundations](../portable/Aletheon_Portable.md)
