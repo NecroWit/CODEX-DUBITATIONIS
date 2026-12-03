@@ -10,7 +10,8 @@ context_commands:
   "#set aid": context/commands/set/AID.md
   "#RefreshAPC": context/commands/refresh/APC.md
   shared_protocol: context/CONTEXT_PROTOCOL.md
-  rule: "On any listed command, load its command context and shared protocol before acting. Do not infer command semantics from the command name alone."
+  technical_contracts: specifications/contracts/README.md
+  rule: "On any listed command, load its command context and shared protocol and follow their canonical technical contract links before acting. Do not infer command semantics from the command name alone."
 always_load:
   - ALETHEON_BASE_CORE.md
 compatibility_pointer: ALETHEON_CORE.md
