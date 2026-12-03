@@ -1,5 +1,7 @@
 # Command context: #set aid — select an existing Aletheon lineage
 
+**Compatibility entry point.** The maintained technical contract is [SET_AID.md](../../../specifications/contracts/SET_AID.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../../specifications/contracts/README.md).
+
 **Entry point:** `#set aid <UUIDv7>`
 **Contract:** [../../CONTEXT_PROTOCOL.md](../../CONTEXT_PROTOCOL.md)
 
