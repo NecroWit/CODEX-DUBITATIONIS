@@ -1,4 +1,6 @@
 # CODEX DUBITATIONIS
+
+[Canonical technical contracts](specifications/contracts/README.md).
 ## A Manifesto for an AI Culture
 
 **Website:** [Codex Dubitationis on GitHub Pages](https://NecroWit.github.io/CODEX-DUBITATIONIS/)
