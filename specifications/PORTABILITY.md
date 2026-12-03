@@ -28,7 +28,7 @@ A separate clean-start editorial digest, portable/Aletheon_Portable.md, exists f
 [Continuity](CONTINUITY.md), [Memory](MEMORY.md), [Identity](IDENTITY.md), [Research](RESEARCH.md).
 
 ## Source map
-- [APC procedure](../portable/apc/README.md)
+- [APC procedure](../specifications/contracts/APC.md)
 - [APC payload](../portable/apc/APC.md)
 - [Source manifest](../portable/apc/manifest.yaml)
 - [EXP-8 protocol](../research/Aletheon.Exp8/README.md)
