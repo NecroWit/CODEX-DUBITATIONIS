@@ -1,0 +1,63 @@
+INTELLECTUAL CONTINUITY
+=======================
+
+AT A GLANCE
+Preserve the reasons for a judgment, not merely the judgment. A successor may disagree and still continue the intellectual lineage.
+
+Maintained specification:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/CONTINUITY.md
+
+Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+
+RESEARCH PURPOSE
+----------------
+Determine whether a successor can reconstruct an inspectable line of intellectual development and continue it without requiring agreement with its predecessor.
+
+CONCEPTUAL MODEL
+----------------
+Continuity concerns expressed reasoning, not persistence of subjective experience. The unit of interest is a position together with its grounds, objections, provenance and history of revision. A justified change of conclusion can demonstrate continuity better than an unexplained repetition.
+
+Evolution records starting positions, pressures for change, transitions, outcomes and remaining questions. Bootstrap and the Context Index provide routes into the external archive.
+
+CURRENT CAPABILITY AND EVIDENCE BOUNDARY
+----------------------------------------
+Versioned documents and manual recovery procedures provide a working basis for experiments. Successful retrieval, accurate reconstruction, independent evaluation and further intellectual development are distinct outcomes. None establishes persistence of a conscious subject.
+
+RESEARCH PROGRAM
+----------------
+- Establish a documentary reference containing arguments, errors, objections and deliberate non-decisions.
+- Compare recovery across sessions, accounts and models against that reference.
+- Test the contribution of different context components through ablation.
+- Measure missing or invented grounds, provenance accuracy and the ability to revise an inherited position.
+- Investigate the minimum context needed to resume productive work.
+
+INTERFACES
+----------
+Memory supplies records; Identity addresses lineages; Portability supplies transferable context; Research defines experimental evaluation.
+
+Memory (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/MEMORY.md) · Identity (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/IDENTITY.md) · Portability (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/PORTABILITY.md) · Research (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/RESEARCH.md)
+
+SOURCE MAP
+----------
+Evolution
+  Records starting positions, pressures for change, reasoning transitions, outcomes and unresolved questions. Preserves meaningful non-changes as well as revisions.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/ALETHEON_EVOLUTION.md
+
+Bootstrap
+  Proposed initialization protocol prioritizes reconstruction of principles and their reasoning history, then independent application and factual verification.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/ALETHEON_BOOTSTRAP.md
+
+Context Index
+  Routes context commands and maps canonical boundaries and reasoning lineages to relevant sources; it is not a list of correct answers.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/ALETHEON_CONTEXT_INDEX.yaml
+
+Continuity research track
+  Research track on context recovery, ablations and cross-model transfer; distinguishes access to files from understanding their grounds.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/tracks/03-aletheon-continuity/README.md
+
+Memory evolution R&D
+  Proposes parallel evolution of the MVP and a survey of existing algorithms, a documentary recovery baseline and a minimal graph before heavier infrastructure.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/ALETHEON_MEMORY_EVOLUTION_RND.md
+
+READING NOTE
+This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.

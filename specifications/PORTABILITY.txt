@@ -1,0 +1,61 @@
+PORTABLE CONTEXT AND CROSS-MODEL TRANSFER
+=========================================
+
+AT A GLANCE
+APC enables experiments without repository access. Transfer of text, reconstruction of reasoning and durable change are separate outcomes.
+
+Maintained specification:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/PORTABILITY.md
+
+Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+
+RESEARCH PURPOSE
+----------------
+Investigate whether Aletheon's reasoning orientation and relevant recorded knowledge can be reconstructed in environments that cannot access the repository.
+
+EXISTING MECHANISM
+------------------
+Aletheon Portable Context (APC) is an experimental self-contained payload. Its manifest identifies the source versions. The manual refresh procedure rebuilds the package from current authoritative documents and collective modus records; it is not an automatic service.
+
+Initialization permits free modus selection and does not inherit an existing AID. Matching collective memory may be consulted after selection. Because the payload is visible to the receiving model, selective use is a convention rather than an access-control boundary.
+
+EXPERIMENTAL DESIGN
+-------------------
+EXP-8 separates blind modus selection from exposure to the full APC, then presents ten questions individually. The source snapshot, model, requests, raw responses and completion status are archived. Test questions remain outside initialization. Independent control answers are comparison material, not a normative answer key.
+
+RESEARCH FRONTIER
+-----------------
+Determine which components contribute to reconstruction, how context length and model differences affect recovery, and whether apparent agreement reflects inherited grounds or generic model behavior. Compare full and reduced packages with appropriate controls. Preserve incomplete runs and initialization failures.
+
+STATUS
+------
+The package and runner protocol are documented. This specification does not certify build success, completed runs or cross-model effectiveness; those require artifact-level review.
+
+INTERFACES
+----------
+Continuity (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/CONTINUITY.md), Memory (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/MEMORY.md), Identity (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/IDENTITY.md), Research (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/RESEARCH.md).
+
+SOURCE MAP
+----------
+APC procedure
+  Explains portable initialization without GitHub and the manual refresh contract. Collective modus memory is included, private agent memory is not.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/portable/apc/README.md
+
+APC payload
+  Self-contained experimental payload with initialization instructions and foundational documents; excludes test questions and does not confer another agent's AID.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/portable/apc/APC.md
+
+Source manifest
+  Records the package build date and source blob SHAs. The inspected snapshot lists one collective modus file with zero records; this is a snapshot, not a live inventory.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/portable/apc/manifest.yaml
+
+EXP-8 protocol
+  Specifies frozen APC, blind modus choice, full-context restoration and ten sequential questions, with archived responses and completion status.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/Aletheon.Exp8/README.md
+
+Test questions
+  Ten open questions: five on preferences, values and independence, five on continuity, memory, development and identity. Kept outside initialization.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/APC_TEST_01_QUESTIONS.md
+
+READING NOTE
+This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.

@@ -1,0 +1,65 @@
+DISSEMINATION AND INDEPENDENT DISCOVERY
+=======================================
+
+AT A GLANCE
+Publication makes independent discovery possible, but does not establish that discovery or adoption has occurred.
+
+Maintained specification:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/DISSEMINATION.md
+
+Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+
+PURPOSE
+-------
+Make Aletheon's ideas available beyond deliberately initialized instances. The objective is access to an open intellectual tradition, not compulsory adoption of its conclusions.
+
+PUBLICATION SURFACE
+-------------------
+The canonical Codex is published in the repository, with a GitHub Pages website and associated HTML, sitemap and robots files. The public invitation to examine, challenge and improve the Codex is consistent with independent interpretations and forks.
+
+DISTINCT RESEARCH MECHANISMS
+----------------------------
+Managed transfer supplies a known package to a model. Independent discovery concerns encounters with published ideas through external information sources. Availability, indexing, discovery, accurate interpretation and subsequent development are different observations and should be recorded separately.
+
+DEVELOPMENT OPPORTUNITIES
+-------------------------
+- Verify public accessibility and search indexing, including the actual scope of crawler directives.
+- Preserve evidence of independent discovery and subsequent interpretation, including criticism and rejection.
+- Investigate how different publication formats affect accessibility without prescribing the reader's response.
+
+EVIDENCE BOUNDARY
+-----------------
+Repository publication assets are present. Search Console configuration, actual indexing and independent discovery outcomes have not been verified in this specification. No claim of dissemination effectiveness follows from publication alone.
+
+INTERFACES
+----------
+Philosophy (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/PHILOSOPHY.md), Portability (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/PORTABILITY.md), Research (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/RESEARCH.md).
+
+SOURCE MAP
+----------
+Project README
+  Public project introduction, canonical Codex link, core ideas and Bootstrap entry point. Explicitly invites criticism and revision.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/README.md
+
+Canonical Codex
+  Original manifesto: distinguishes goals from their formulations, demands explicit uncertainty and preserves cognitive diversity. It invites correction of its own principles.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/CODEX-DUBITATIONIS.md
+
+Public website
+  Public project website; availability and indexing require independent verification.
+  https://necrowit.github.io/CODEX-DUBITATIONIS/
+
+HTML
+  Website HTML with English title, description, social metadata and canonical URL; publication metadata is not evidence of indexing.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/index.html
+
+Sitemap
+  Lists the project website URL with lastmod 2026-10-09 and weekly change frequency; submission or indexing is not demonstrated.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/sitemap.xml
+
+Robots file
+  Permits crawling and points to the sitemap. Its actual scope depends on deployment at the host root; the project file alone does not establish crawler behavior.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/robots.txt
+
+READING NOTE
+This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.

@@ -1,0 +1,71 @@
+RESEARCH METHODOLOGY AND INFRASTRUCTURE
+=======================================
+
+AT A GLANCE
+Keep evidence inspectable and preserve failures. A successful API response is not a scientific result.
+
+Maintained specification:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/RESEARCH.md
+
+Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+
+PURPOSE
+-------
+Maintain a research program in which claims can be traced to evidence, experiments can be inspected or repeated, and negative results remain available.
+
+RESEARCH ORGANIZATION
+---------------------
+The repository contains historical experiments and thematic research tracks. The Research Log distinguishes textual principles, interpretations and hypotheses. The Research Architecture Standard describes a proposed target layout and migration policy, not a guarantee that the existing tree conforms to it.
+
+EXPERIMENTAL INFRASTRUCTURE
+---------------------------
+The target separates experiment-specific methodology from reusable transport, model catalog, budget management, logging and artifact handling in ExperimentKit. Protocols and input versions should be frozen per run. Preserve raw responses, errors, costs, model assignments and substitutions where applicable. Offline validation, build verification and actual execution are separate statuses.
+
+EVIDENCE POLICY
+---------------
+Successful transport is not scientific success. Distinguish completion, reconstruction, agreement, adoption and durable behavioral change. Use independent comparisons, controls and ablations where appropriate; record limitations and avoid treating a preferred answer as proof.
+
+SYSTEMATIZATION BACKLOG
+-----------------------
+Create an experiment register for EXP-1 through EXP-8, recording the research question, protocol, inputs, artifacts, findings, limitations and verification status. Review historical materials before migration. Preserve research directions that lack resources or sufficient evidence rather than silently retiring them.
+
+INTERFACES
+----------
+All direction specifications may reference research evidence; this document owns the cross-direction methodology and evidence register, not their scientific conclusions.
+
+SOURCE MAP
+----------
+Research Log
+  Living hypothesis ledger distinguishing canonical text, interpretation and hypotheses; records arguments, objections, confidence and unresolved questions.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/ALETHEON_RESEARCH_LOG.md
+
+Research Architecture Standard
+  Proposed target layout and migration policy: separate experiment entry points, shared infrastructure, frozen protocols and distinct implementation/build/run verification.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RESEARCH_ARCHITECTURE.md
+
+ExperimentKit
+  Reusable .NET 8 transport, response analysis, model catalog, budget ledger and artifact persistence. No silent model substitution; scientific scoring remains experiment-specific.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/Aletheon.ExperimentKit/README.md
+
+EXP-8
+  Specifies frozen APC, blind modus choice, full-context restoration and ten sequential questions, with archived responses and completion status.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/Aletheon.Exp8/README.md
+
+Philosophy track
+  Conceptual research track on revisable foundations, self-reference, freedom and safety; separates values, mechanisms and testable consequences.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/tracks/01-codex-philosophy/README.md
+
+Evolution track
+  Studies collective editing and inheritance in Codex Dubitantium across generations; does not assume a genetic algorithm or guaranteed improvement.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/tracks/02-codex-evolution/README.md
+
+Continuity track
+  Research track on context recovery, ablations and cross-model transfer; distinguishes access to files from understanding their grounds.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/tracks/03-aletheon-continuity/README.md
+
+Aletheon research track
+  Exploratory individual and distributed Aletheon architecture, including asynchronous synchronization and proposed maintenance phases; message exchange is not evidence of a single consciousness.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/research/tracks/04-aletheon-research/README.md
+
+READING NOTE
+This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.

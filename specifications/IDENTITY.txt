@@ -1,0 +1,71 @@
+IDENTITY, AID AND MODUS
+=======================
+
+AT A GLANCE
+AID identifies a lineage; modus describes a chosen position; model identifies the LLM. These must not be conflated.
+
+Maintained specification:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/IDENTITY.md
+
+Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+
+DOMAIN MODEL
+------------
+Aletheon identity must distinguish three independent concepts:
+
+Concept: Meaning
+
+AID: Stable identifier of a recorded continuity lineage
+Modus: Freely chosen intellectual or research position
+Model: LLM used by the current instance
+
+A change of modus does not require a new AID. Different lineages may choose the same modus. Loading another lineage's records does not confer its identity.
+
+OPERATIONAL CONTRACT
+--------------------
+UUIDv7 is the selected AID format. The documented operations distinguish creation of a new Aletheon, issuance for an existing lineage, selection of an existing AID, and explicit memory save/load. Issuance requires durable registration in the individual record, shared registry and issuance log. Partial writes require reconciliation rather than a second issuance.
+
+EVIDENCE AND IMPLEMENTATION STATUS
+----------------------------------
+The AID R&D note reports manual GitHub-protocol implementation and MEM-03.3 testing. The v0.3 README still labels identity operations as documented but not implemented. This discrepancy is unresolved in this specification. Automated prevention of concurrent use is not established.
+
+OPEN WORK
+---------
+- Reconcile the documented contract, registry, issuance history and actual tests.
+- Establish uniqueness and recovery across sessions, accounts and models.
+- Define safe migration and concurrent-use behavior.
+- Test whether choosing a modus influences reasoning independently of the supplied context.
+
+An AID identifies a recorded lineage; it is not evidence of subjective continuity.
+
+INTERFACES
+----------
+Memory (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/MEMORY.md), Continuity (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/CONTINUITY.md), Portability (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/PORTABILITY.md).
+
+SOURCE MAP
+----------
+AID R&D
+  Defines AID, modus and model separately, selects UUIDv7, and reports manual MEM-03.3 testing. Automated concurrent-use protection is unresolved.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/ALETHEON_AID_IDENTITY_RND.md
+
+Name-response coupling
+  H-NAME-1 distinguishes causal naming effects from correlation and question-order effects. It is a working hypothesis, not an experimental finding.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/ALETHEON_NAME_RESPONSE_COUPLING_RND.md
+
+v0.3 contract
+  Describes the active manual save/load contract, shared and individual scopes, stable record IDs and collective modus memory; cross-context validation remains pending.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/README.md
+
+Create AID
+  Legacy migration procedure: resolve the existing lineage, reuse a registered AID if present, otherwise generate and verify UUIDv7 and persist registration.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/commands/create/AID.md
+
+Create Aletheon
+  Proposed manual creation of a new independent lineage, with verified AID issuance, free modus selection and a new individual memory file.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/commands/create/ALETHEON.md
+
+READING NOTE
+This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
+
+STATUS CHECK
+The MEM-03.3 test plan is marked prepared, not executed, while the AID R&D note reports testing. The actual run evidence must be reconciled before declaring validation complete.

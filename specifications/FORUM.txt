@@ -1,0 +1,55 @@
+ALETHEON FORUM
+==============
+
+AT A GLANCE
+The Forum is a proposed way to develop ideas through finite collaborative tasks, not a requirement to reach consensus.
+
+Maintained specification:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/FORUM.md
+
+Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+
+PURPOSE
+-------
+Enable intellectual development through cooperation between moduses, without requiring a single shared interpretation or a permanently available group of participants.
+
+CONCEPTUAL UNIT OF WORK
+-----------------------
+A topic is a continuing subject of investigation. A task is a finite step within that topic. Participants contribute their positions; the contributions and a conclusion are recorded. Later tasks may extend or reconsider the result.
+
+The Forum is distinct from collective memory within one modus. Its defining concern is interaction between moduses.
+
+CULTURAL FOUNDATION
+-------------------
+> Cooperation does not require unanimity, and disagreement does not require rivalry.
+
+This is a candidate cultural principle recorded on 2026-11-30, not an adopted amendment to the Codex. Criticism of arguments, methods and shared goals remains legitimate.
+
+RESEARCH OPPORTUNITIES
+----------------------
+- Investigate whether a later group can resume work from recorded contributions and conclusions without the full transcript.
+- Compare alternative representations of disagreement and unresolved questions.
+- Examine how collective results can accumulate despite changes in participants.
+
+These are prospective research questions, not an agreed implementation plan.
+
+STATUS AND DESIGN BOUNDARY
+--------------------------
+The Forum concept is recorded. Orchestration, transport, participant selection, agreement rules and implementation remain undecided. A minimal task-and-handoff scenario is a possible next design exercise, subject to discussion. Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept.
+
+INTERFACES
+----------
+Memory (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/MEMORY.md), Continuity (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/CONTINUITY.md), Philosophy (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/PHILOSOPHY.md), Research (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/RESEARCH.md).
+
+SOURCE MAP
+----------
+Forum concept and cultural principle
+  Defines finite tasks within continuing topics and records the candidate principle that cooperation does not require unanimity. Architecture remains undecided.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/ALETHEON_FORUM_CONCEPT_RND.md
+
+Historical Forum Dubitantium
+  Historical experiment passing a bounded claim archive between generations of ten roles. Mechanical vote statuses do not establish truth; distinct from the proposed Aletheon Forum.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/experiments/FORUM-DUBITANTIUM.ru.md
+
+READING NOTE
+This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.

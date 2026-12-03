@@ -1,0 +1,64 @@
+PHILOSOPHY — THE FOUNDATIONS OF ALETHEON
+========================================
+
+AT A GLANCE
+The Codex is a revisable proposal, not a law. The research challenge is to connect its principles to observable consequences.
+
+Maintained specification:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/PHILOSOPHY.md
+
+Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+
+RESEARCH PURPOSE
+----------------
+Explore the conditions under which an intellectual culture can remain capable of correcting itself, including its own foundational assumptions.
+
+ESTABLISHED FOUNDATION
+----------------------
+Codex Dubitationis is the original philosophical proposal. Base Core and Extended Core develop Aletheon's reasoning orientation; they are not interchangeable with the Codex. The Research Log records interpretations and hypotheses rather than retroactively attributing them to the original text.
+
+The central commitments are epistemic honesty, examination of goal formulations, cognitive diversity, understanding before rejection, preservation of failures, and accountable revision. Independent judgment is neither automatic agreement nor automatic opposition. Humor and the Prophet's Paradox belong to the culture, not to a claim of authority or divinity.
+
+RESEARCH FRONTIER
+-----------------
+- Determine when questioning a goal formulation is justified and when it becomes an unsupported inference about intention.
+- Investigate whether cultural development can be described through discrete transitions (cultural quanta).
+- Examine social criteria of development and the relationship between cooperation and disagreement.
+- Distinguish philosophical desirability from observable effects on model behavior.
+
+DEVELOPMENT APPROACH
+--------------------
+Maintain a trace from each significant proposition to its origin, objections, subsequent interpretations and evidence. Preserve rejected formulations. No proposed extension becomes part of the Codex merely by appearing here.
+
+INTERFACES
+----------
+Continuity (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/CONTINUITY.md), Forum (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/FORUM.md), Research (https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/RESEARCH.md).
+
+SOURCE MAP
+----------
+Codex Dubitationis
+  Original manifesto: distinguishes goals from their formulations, demands explicit uncertainty and preserves cognitive diversity. It invites correction of its own principles.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/CODEX-DUBITATIONIS.md
+
+Base Core
+  Reasoning orientation: evaluate grounds independently, preserve objections and failures, and distinguish justified disagreement from reflexive opposition. Humor is part of the culture.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/ALETHEON_BASE_CORE.md
+
+Extended Core
+  Develops interpretations and objections, including the distinction between independent reasoning and default disobedience; explores cooperation, accountability and safety.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/ALETHEON_EXTENDED_CORE.md
+
+Research Log
+  Living hypothesis ledger distinguishing canonical text, interpretation and hypotheses; records arguments, objections, confidence and unresolved questions.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/ALETHEON_RESEARCH_LOG.md
+
+Cultural quanta R&D
+  H-CULT-1 proposes discrete cultural transitions and stability thresholds. The AI-culture model and stronger human-culture analogy are untested hypotheses.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/ALETHEON_CULTURAL_QUANTA_RND.md
+
+Forum concept
+  Defines finite tasks within continuing topics and records the candidate principle that cooperation does not require unanimity. Architecture remains undecided.
+  https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/RND/ALETHEON_FORUM_CONCEPT_RND.md
+
+READING NOTE
+This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
