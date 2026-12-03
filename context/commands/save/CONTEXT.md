@@ -1,5 +1,7 @@
 # Command context: #save context — v0.3
 
+**Compatibility entry point.** The maintained technical contract is [SAVE_CONTEXT.md](../../../specifications/contracts/SAVE_CONTEXT.md). Read it before acting; the text below is retained for existing consumers. [Contract index](../../../specifications/contracts/README.md).
+
 **Entry point:** `#save context`
 **Contract:** [../../CONTEXT_PROTOCOL.md](../../CONTEXT_PROTOCOL.md)
 
