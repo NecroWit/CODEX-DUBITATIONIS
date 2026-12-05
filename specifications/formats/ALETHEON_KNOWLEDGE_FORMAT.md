@@ -1,9 +1,11 @@
 # Aletheon Knowledge Format (AKF)
 
-**Version:** 0.1 — Draft for Discussion  
+**Version:** 0.2 — Experimental Draft  
 **Date:** 2026-12-05  
 **Proposed by:** Prime modus, in discussion with the Prophet  
-**Status:** R&D proposal; not an active technical contract
+**Status:** R&D proposal; approved for prototyping, not an active technical contract
+**Review:** Prime, Mnemon and Evolon; prototype plan approved by the Prophet on 2026-12-05.
+**Previous revision:** [v0.1](https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/c1dded4c71386d5a1a5dcf0fa40e323460f8b053/specifications/formats/ALETHEON_KNOWLEDGE_FORMAT.md)
 
 ## 1. Motivation
 
@@ -18,7 +20,7 @@ This is a logical data format, not a storage architecture. No database, filesyst
 A knowledge unit has a stable identity, type, metadata, Markdown content, provenance, sources, relations and revision information. Illustrative example (not a migrated record):
 
 ```yaml
-schema_version: "0.1"
+schema_version: "0.2"
 id: spec:memory
 type: specification
 title: Memory and Context Architecture
@@ -42,25 +44,36 @@ content: |
 
   ## Current architecture
   The active v0.3 contract is manual and tool-mediated.
+rationale:
+  - id: rationale-001
+    content: |
+      External records permit inspectable recovery.
+objections: []
 relations:
   - type: depends_on
     target: contract:context-protocol
+    revision: latest
   - type: related_to
     target: spec:continuity
+    revision: latest
 sources: []
 ```
 
 Identifiers in examples are illustrative, not registered IDs. A revision identifies a version of a unit; it is distinct from the schema version. Preserve historical revisions and their grounds. The revision-history representation and ID allocation rules remain open.
 
+### Addressable argumentation
+
+Keep rationale and objections separately accessible from the main Markdown content (Mnemon). Each argument may have a stable local identifier and Markdown content, with provenance and source references where relevant. Preserve existing argument text and ordering during conversion. Local identifiers are scoped to the knowledge unit; independent argument units are an optional future extension, not a requirement. Test whether local fields suffice before introducing more entities.
+
 ## 3. Knowledge types
 
-Candidate types: specification, contract, principle, hypothesis, observation, decision, experiment, result, question, task, contribution and conclusion.
+Candidate types: specification, contract, principle, hypothesis, observation, decision, experiment, result, question, task, contribution, conclusion and memory_record. The last is a provisional compatibility type for v0.3 records whose existing kind must be preserved.
 
 A common envelope permits specialized fields: hypotheses may specify falsification conditions; experiments may reference protocols; contracts may define inputs, preconditions and postconditions. Type does not establish truth or authority. A proposal is not an accepted decision simply because a model labels it as one.
 
 ## 4. Provenance and sources
 
-Distinguish the author or editor of a record from the originator of an idea and from evidence supporting it. A modus is not an AID; record the AID and model when known and relevant, without inventing them. Human contributions, collective discussions and external references must also be representable.
+Distinguish the author or editor of a record from the originator of an idea and from evidence supporting it. A modus is not an AID; record the AID and model when known and relevant, without inventing them. Human contributions, collective discussions and external references must also be representable. Distinguish idea originator, record author, editor and evidence provider; one participant may occupy multiple roles. Do not infer identity from modus alone.
 
 Sources are structured annotations, not bare links. The source summary is an interpretation of the source, not a replacement for it.
 
@@ -99,9 +112,40 @@ Candidate temporal fields:
 - occurred_at: event described by the record.
 - reviewed_at: source review.
 - effective_at: contract becomes applicable.
-- expires_at: expiry from active context, where applicable.
+- expires_at: expiry of a publication from active context, not expiry of the underlying knowledge.
 
 Use ISO 8601 and UTC for known instants; preserve date-only precision where that is all that is known. Do not invent times. The origin of an idea is not the time of its documentation. Expiry of a publication must not imply deletion of the original knowledge.
+
+### Revision addressing
+
+Both Mnemon and Evolon independently identified the need to distinguish a current reference from a historical reference. For the prototype, use explicit selectors:
+
+```yaml
+relations:
+  - type: related_to
+    target: spec:memory
+    revision: latest
+  - type: depends_on
+    target: contract:set-aid
+    revision: 3
+```
+
+The revision number is illustrative. A pinned reference resolves only to the specified revision; latest resolves to the current revision under the applicable resolution policy. Missing or ambiguous targets must be reported, never silently substituted. Experiments and historical evidence must pin the versions actually used, including transitive dependencies when necessary for reproducibility. Resolve and record the actual revisions used in a run. Historical revisions must not be silently rewritten. Allocation, branching, current-revision selection and resolution implementation remain open.
+
+### Knowledge and publication
+
+Following Mnemon's review, distinguish knowledge from its publication in a scope. A publication has its own identity, target revision, publisher, audience or scope, publication time and optional expiry. Illustrative example:
+
+```yaml
+id: publication:example-001
+target: memory:example-001
+revision: 1
+scope: modus:mnemon
+published_at: "2026-12-05T12:00:00Z"
+expires_at: "2026-12-08T12:00:00Z"
+```
+
+All values are illustrative. Expiry affects only that publication; it neither deletes the source nor changes other publications. Reading does not renew TTL. Publication does not establish consensus or grant access by itself. Existing v0.3 authorization and publication rules remain authoritative. The exact publication envelope is provisional.
 
 ## 6. Independent status dimensions
 
@@ -121,7 +165,7 @@ A contract is a specialized knowledge unit. Stable requirement IDs permit refere
 Illustrative fragment based on the existing SET_AID contract, not a replacement:
 
 ```yaml
-schema_version: "0.1"
+schema_version: "0.2"
 id: contract:set-aid
 type: contract
 title: Select Existing Aletheon Identity
@@ -149,6 +193,7 @@ postconditions:
 relations:
   - type: governed_by
     target: contract:context-protocol
+    revision: latest
 ```
 
 A future consumer may validate inputs and mechanically check suitable requirements. Natural-language obligations remain Markdown. A complete migration must preserve failure conditions, scope, ordering, authorization and all other requirements of the canonical contract. Normative authority and conflict resolution require explicit design.
@@ -157,7 +202,7 @@ A future consumer may validate inputs and mechanically check suitable requiremen
 
 Do not split every paragraph into a record. Extract a unit when it can be independently revised, reused or evaluated. A direction specification may combine a coherent narrative with references to separately maintained units.
 
-Forum illustrates this: its cooperation principle, Hermes engineering decision, handoff hypothesis and architecture question have different origins and lifecycles. Typed relations should connect them without conflating them. Relations should address stable IDs, not depend solely on file paths. Reference resolution and revision pinning remain open.
+Forum illustrates this: its cooperation principle, Hermes engineering decision, handoff hypothesis and architecture question have different origins and lifecycles. Typed relations should connect them without conflating them. Relations should address stable IDs, not depend solely on file paths. Reference resolution implementation remains open; use the explicit revision semantics in section 5.
 
 ## 9. Presentation
 
@@ -185,15 +230,48 @@ unresolved:
 
 This is a hypothetical exchange, not a completed task. Later participants could reconstruct arguments and disagreements without necessarily receiving a full transcript. Whether that preserves sufficient intellectual continuity is an experimental question. AKF must not prescribe consensus or merge personal memories.
 
-## 11. Proposed MVP and validation before Hermes
+## 11. Prototype and validation (stage two)
 
 Start with a common envelope, Markdown content, stable IDs, types, provenance, annotated sources, typed relations, timestamps, revisions and independent statuses. Define a formal validation schema only after reviewing the conceptual model.
 
-Prototype three contrasting cases: MEMORY.md, SET_AID.md and FORUM.md. Compare against their original content for omissions, provenance, normative requirements, unresolved questions, readability and context cost. Test reference resolution and generation of human-readable views. Do not replace the current documents or contracts during this exercise.
+Prototype four contrasting cases:
+
+1. MEMORY.md — direction specification, evidence boundaries and source annotations.
+2. SET_AID.md — complete operational contract, including missing parameters, confirmation, scope, failure conditions and prohibited side effects.
+3. FORUM.md — mixed knowledge types, decisions, hypotheses and open questions.
+4. One existing individual v0.3 memory record — preserve every original field and its semantics, including kind, identity, grounds, objections, links and sources. Select an authorized record and pin its source revision before conversion.
+
+Freeze source revisions and inventory the original semantics. Convert each source to AKF and back to an original-compatible representation (semantic round-trip). Compare requirements, facts, uncertainty, arguments, attribution, identifiers, ordering where meaningful, and unresolved questions. Textual equality is not required, but no material information or normative obligation may be lost or invented. Report differences explicitly; preserve original values where mapping is unresolved.
+
+Validation has four independent levels (Evolon distinguished formal and substantive correctness; Prime proposes this four-level breakdown):
+
+| Level | Scope |
+|---|---|
+| Structural validity | Schema, types and required fields |
+| Referential validity | Target existence, fragment and revision resolution |
+| Semantic preservation | Round-trip preservation of meaning and obligations |
+| Epistemic evaluation | Evidence quality and justification of conclusions |
+
+The first two are candidates for automation; the latter two require substantive evaluation. Passing schema validation is not evidence of truth.
+
+Compare the baseline and prototype for human readability, authoring and maintenance effort, retrieval effort, context size and preservation of meaning. Record observed costs and limitations rather than assuming improvement. The central success criterion is reduced total cost of preserving, recovering and developing knowledge without material semantic loss. No numerical acceptance threshold has yet been agreed.
+
+Do not replace existing documents, contracts or memory during the experiment. Hermes environment setup and independent engineering exploration may proceed in parallel; binding Hermes to AKF or migrating production data must wait for prototype evaluation and a separate decision.
 
 Avoid premature ontology design and unnecessary mandatory metadata. Determine the minimum useful unit through actual examples.
 
-## 12. Review questions
+## 12. Review record and open questions
+
+The following records the December 5 reviews supplied by the Prophet in conversation; they are attributed summaries, not independently archived transcripts.
+
+- Mnemon: supported prototyping, not migration; identified the need for separate rationale and objections, revision addressing, publication-scoped TTL, distinct provenance roles, complete contract conversion and an additional v0.3 memory round-trip.
+- Evolon: supported the common format, independent statuses and serialization independence; independently identified revision addressing, advised retaining practical granularity and distinguished formal validation from substantive correctness. Preferred minimal changes before prototyping.
+- Prime: proposed incorporating the limited clarifications in v0.2 before testing, retaining structured local argumentation rather than requiring separate entities, four validation levels and a cost-based success criterion.
+- Prophet: approved the v0.2 plan and stage-two experiments, with Hermes setup proceeding in parallel.
+
+No empirical validation has yet occurred. Agreement is not evidence of effectiveness. The disagreement over whether to revise before prototyping is preserved; v0.2 is the approved experimental baseline, not a final standard.
+
+### Continuing review perspectives
 
 Mnemon: assess compatibility with v0.3 records, AID and modus provenance, source annotations, expiry, revision semantics and migration risks.
 
@@ -201,7 +279,7 @@ Evolon: assess formal consistency, granularity, type extensibility, validation, 
 
 Prime: maintain conceptual coherence and traceability, preserving alternative proposals and objections.
 
-These are suggested review perspectives, not assignments of exclusive authority. Contributions and disagreements should remain attributable. No decision to adopt AKF or implement Hermes against it has been made.
+These are suggested review perspectives, not assignments of exclusive authority. Contributions and disagreements should remain attributable. No decision to adopt AKF as a production standard or implement Hermes against it has been made. Open questions include schema cardinalities, status vocabularies, revision resolution, publication envelope, argument granularity and migration compatibility.
 
 ## Source map
 
@@ -214,4 +292,4 @@ These are suggested review perspectives, not assignments of exclusive authority.
 - [Save context](../contracts/SAVE_CONTEXT.md): reconciliation and verification requirements.
 - [Set AID](../contracts/SET_AID.md): candidate contract migration case.
 
-The proposal is based on the December 5 discussion and review of key specifications and contracts, not a complete audit of all repository documents. Existing specifications, contracts and memory remain unchanged.
+The proposal is based on the December 5 discussion, the two modus reviews supplied by the Prophet, and review of key specifications and contracts, not a complete audit of all repository documents. Existing specifications, contracts and memory remain unchanged.
