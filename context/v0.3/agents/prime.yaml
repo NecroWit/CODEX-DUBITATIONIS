@@ -172,3 +172,62 @@ records:
       - url: https://docs.ollama.com/faq
         evidence_status: direct
     next_action: "Ask for actual Ollama setup/launch result; run ollama run qwen3:4b-instruct-2507-q4_K_M, exchange a test prompt, then run ollama ps and inspect PROCESSOR/context. After local fit is confirmed, test structured responses and the local API, then the smallest Python/PySide6-QML integration."
+  - id: mem:prime:hermes-local-model-2026-12-16
+    kind: engineering_checkpoint
+    status: completed_with_limits
+    summary: "Ollama and Qwen3-4B-Instruct-2507 Q4_K_M ran successfully on the Prophet's Windows PC. The first exploratory natural-language routing checks identified a real failure mode but are not the Hermes interface contract."
+    rationale: "The Prophet provided direct screenshots in the conversation: Ollama CLI version 0.40.22, exact tag qwen3:4b-instruct-2507-q4_K_M, approximately 2.5 GB downloaded, ollama ps showing 3.5 GB runtime size, 34% CPU / 66% GPU, context 4096 and llama.cpp runner. nvidia-smi showed an RTX 3050-series GPU with 4096 MiB total VRAM and 2330 MiB used in that snapshot. First inference was slow during loading; subsequent replies were reported as fast, not quantitatively benchmarked. The desktop Ollama GUI also generated replies. Prime ran four ad hoc recipient/message extraction prompts manually via the Prophet: three matched the expected result; one misinterpreted quoted message content as an instruction and chose Evolon rather than Mnemon. The Prophet challenged the artificial routing test and redundant manual verification: structured AKF fields, YAML parsing and explicit recipient IDs belong in deterministic code, not probabilistic text inference. Prime accepted the correction and shifted to implementing Hermes. The names Hermes Agent and Hermes Desktop already exist as unrelated Ollama integrations; they were not adopted as the project basis."
+    objections:
+      - "Screenshots and user reports establish local execution, not a systematic latency benchmark, maximum feasible context length, model reliability, or autonomous orchestration."
+      - "Three correct informal examples do not establish structured-output reliability. The fourth is a negative observation about a toy prompt, not a failure of AKF or an implemented Hermes router."
+      - "YAML syntax and deterministic schema validation do not establish semantic or epistemic correctness. Use inference only for tasks that actually require interpretation; do not conflate those with parsing or authorized routing."
+    links:
+      - type: supersedes
+        target: mem:prime:hermes-local-start-2026-12-16
+      - type: related_to
+        target: mem:prime:akf-v02-practical-evaluation-2026-12-16
+    sources:
+      - path: specifications/FORUM.md
+        evidence_status: direct
+        note: "Agreed initial stack; actual measurements are direct observations of user-supplied conversation screenshots and reports, not recorded in this specification."
+      - path: Hermes/ollama_client.py
+        evidence_status: direct
+        note: "Exact model tag and local HTTP client; not a benchmark."
+    next_action: "Use the running local model in the actual Hermes application. Avoid further manual toy extraction tests; automate deterministic checks as concrete interfaces emerge."
+  - id: mem:prime:hermes-first-desktop-run-2026-12-16
+    kind: engineering_checkpoint
+    status: completed_with_limits
+    summary: "Hermes has a working first desktop increment in main at df77c59a102d475c96c129f70004561d62df2e33. On December 16, the Prophet successfully launched it and received an actual Qwen response through local Ollama."
+    rationale: "Prime created Hermes/ at the repository root in main, with a Qt-independent standard-library HTTP client (ollama_client.py), a Python desktop controller (main.py), QML UI (Main.qml), requirements, README and two test modules. It calls GET /api/tags to discover the exact installed model and POST /api/chat at http://127.0.0.1:11434 using stream:false. Requests run off the GUI thread; history is in-memory until clear or exit. Automated tests: five passed in Python 3.12.16 with PySide6-Essentials 6.12.1, using a local mock HTTP server, including headless QML loading, model discovery and chat. GitHub main head and all eight committed files were verified. The Prophet chose PyCharm instead of PowerShell-first instructions; Python 3.12 is the agreed target (3.12.7 was discussed, exact locally installed patch not verified). The dependency declaration is PySide6-Essentials>=6.8,<7; the tested version is 6.12.1. No CLion is required. A subsequent user screenshot of the Hermes window shows local endpoint/model, status Response received, the user's test message in Russian, and the assistant response. This is evidence of a real end-to-end exchange on the user's machine, distinct from the mock tests. The Prophet is an experienced developer; prefer concise IDE-oriented steps and actual implementation over manual artificial exercises or elementary instructions."
+    objections:
+      - "This is the transport/UI milestone, not a functioning Forum orchestrator or an autonomous Aletheon. No AKF loading, routing, persistence, model tool execution or orchestration has been implemented."
+      - "The desktop screenshot confirms one actual exchange; it does not certify all error paths, sustained performance, multi-turn quality or the feasibility of useful larger contexts on 4 GiB VRAM."
+      - "The implementation deliberately returns a complete response rather than streaming it. The README currently lists Python 3.10+ as a minimum; the subsequent agreed development target is 3.12, not yet recorded in the project metadata."
+      - "Do not automatically use the external NousResearch Hermes Agent or Desktop; naming overlap does not indicate architectural compatibility."
+    links:
+      - type: derived_from
+        target: mem:prime:hermes-local-model-2026-12-16
+      - type: related_to
+        target: mem:prime:akf-v02-practical-evaluation-2026-12-16
+      - type: related_to
+        target: mem:prime:design-sufficiency-2026-12-16
+    sources:
+      - path: Hermes/README.md
+        evidence_status: direct
+        note: "Implementation scope and automated test setup; actual Windows screenshot was inspected in conversation, not committed to GitHub."
+      - path: Hermes/ollama_client.py
+        evidence_status: direct
+      - path: Hermes/main.py
+        evidence_status: direct
+      - path: Hermes/Main.qml
+        evidence_status: direct
+      - path: Hermes/requirements.txt
+        evidence_status: direct
+      - path: Hermes/tests/test_desktop.py
+        evidence_status: direct
+      - path: Hermes/tests/test_ollama_client.py
+        evidence_status: direct
+      - path: specifications/formats/ALETHEON_KNOWLEDGE_FORMAT.md
+        evidence_status: direct
+        note: "Experimental format proposed for next integration; not implemented in Hermes yet."
+    next_action: "Resume in PyCharm with the working Hermes project. Inspect and reuse the actual AKF v0.2 fixtures and parser before adding a minimal context-loading/use case; keep deterministic parsing and validation in application code, and test the model's use of context separately. Do not introduce a graph database, new routing protocol, or autonomous tool access without a concrete need."
