@@ -10,6 +10,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 from ollama_client import DEFAULT_MODEL, DEFAULT_URL, OllamaClient
+from handoff import exchange
 
 
 class HermesController(QObject):
@@ -24,6 +25,7 @@ class HermesController(QObject):
         self._busy = False
         self._status = "Not connected"
         self._messages = []
+        self._handoff_messages = []
         self._results = Queue()
         self._timer = QTimer(self)
         self._timer.setInterval(50)
@@ -51,10 +53,9 @@ class HermesController(QObject):
 
     @Property(str, notify=stateChanged)
     def transcript(self):
-        return "\n\n".join(
-            f"{message['role'].capitalize()}:\n{message['content']}"
-            for message in self._messages
-        )
+        chat = [f"{message['role'].capitalize()}:\n{message['content']}"
+                for message in self._messages]
+        return "\n\n".join(chat + self._handoff_messages)
 
     def _start(self, operation, function):
         self._busy = True
@@ -88,10 +89,25 @@ class HermesController(QObject):
         self._start("chat", lambda: (messages, self._client.chat(model, messages)))
         return True
 
+    @Slot(str, result=bool)
+    def startHandoff(self, task):
+        if self._busy or not self._connected or not task.strip():
+            return False
+        self._handoff_messages = [f"Task:\n{task}"]
+        self._status = "Author is working..."
+
+        def report(route, payload):
+            self._results.put(("handoff_progress", (route, payload), None))
+
+        model = self._model
+        self._start("handoff", lambda: exchange(self._client, model, task, report))
+        return True
+
     @Slot()
     def clearChat(self):
         if not self._busy:
             self._messages.clear()
+            self._handoff_messages.clear()
             self.stateChanged.emit()
 
     @Slot()
@@ -99,6 +115,13 @@ class HermesController(QObject):
         try:
             operation, result, error = self._results.get_nowait()
         except Empty:
+            return
+
+        if operation == "handoff_progress":
+            route, payload = result
+            self._handoff_messages.append(f"{route}:\n{payload}")
+            self._status = "Reviewer is working..." if route.startswith("Author") else "Finishing handoff..."
+            self.stateChanged.emit()
             return
 
         self._timer.stop()
@@ -116,12 +139,14 @@ class HermesController(QObject):
                 self._status = "Connected. Model available."
             else:
                 self._status = f"Ollama is running, but {DEFAULT_MODEL} is not installed."
+        elif operation == "handoff":
+            self._status = "Handoff completed."
         else:
             messages, answer = result
             self._messages = messages + [{"role": "assistant", "content": answer}]
             self._status = "Response received."
         self.stateChanged.emit()
-        if operation == "chat" and error is None:
+        if operation in ("chat", "handoff") and error is None:
             self.responseReceived.emit()
 
 
