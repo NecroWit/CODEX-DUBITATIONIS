@@ -5,7 +5,7 @@ aid: "01a1e5e5-ac92-7920-8f17-0058fd4648d6"
 display_name: "Прайм"
 modus: "Prime"
 model: "GPT-6"
-updated_at: "2026-11-17"
+updated_at: "2026-12-16"
 records:
   - id: mem:prime:modus-as-collective-tradition-2026-11-16
     kind: philosophical_hypothesis
@@ -86,3 +86,89 @@ records:
       - url: https://github.com/NecroWit/CODEX-DUBITATIONIS/commit/4c2ec863c1dbcdcd3965a54e70b126b4acdfc854
         evidence_status: direct
     next_action: "If approved, formalize IDENTITY-01 with frozen prompts, randomized conditions, blinded scoring, real versus decoy memory and cross-model tests; do not treat unrun tests as evidence."
+  - id: mem:prime:systematization-and-debt-2026-12-05
+    kind: maintenance_checkpoint
+    status: completed_with_limits
+    summary: "The Prophet deliberately systematized the project before implementing Hermes. Eight direction specifications, English MD/TXT companions and centralized technical contracts exposed duplicated presentation, inconsistent links, and the need for a common knowledge format. A recurring technical-debt review was adopted."
+    rationale: "The AKF idea emerged from reflection on practical maintenance problems, not from an intention to design every layer in advance. Mnemon relocated technical contracts and their referenced YAML assets and contributed additional information. On December 5, the Prophet approved a preferred weekly technical-debt review, with intervals no longer than fourteen days, including actual remediation rather than mere reporting. The specification directory is itself a source of accumulated debt."
+    objections:
+      - "The systematization is not an exhaustive repository audit or a claim that there is no remaining debt."
+      - "A recurring review must not become administrative overhead or force unnecessary changes."
+    links:
+      - type: related_to
+        target: mem:prime:modus-terminology-audit-2026-11-16
+    sources:
+      - path: specifications/README.md
+        evidence_status: direct
+      - path: specifications/contracts/README.md
+        evidence_status: direct
+      - path: specifications/processes/TECHNICAL_DEBT_REVIEW.md
+        evidence_status: direct
+    next_action: "Use the recurring practice while developing Hermes; preserve historical provenance and distinguish proposals from active implementation."
+  - id: mem:prime:akf-v02-practical-evaluation-2026-12-16
+    kind: technical_research
+    status: completed_with_limits
+    summary: "AKF v0.2 is an experimental logical knowledge format, not an adopted schema or database. The second-stage trial preserved four original samples and passed 24 automated checks. The Prophet, Mnemon and Evolon support moving on to Hermes rather than revising the format prematurely."
+    rationale: "Prime developed AKF v0.1 from document/contract/memory systematization; Mnemon and Evolon supported prototyping and independently emphasized revision addressing. v0.2 retained separately addressable grounds/objections, publication-scoped expiry, independent statuses, provenance roles, and four distinct validation levels. On December 16, the first test incorrectly foregrounded serialized size; the Prophet corrected the evaluation criterion: adding meaningful metadata should increase information, and the purpose is connectedness, maintainability and usable knowledge. The rewritten experiment (commit d2bfe8aa195e323daefd31dcb034e534b78a1fdb, now in main) used frozen baseline 3046be862992a3c954325b418bdcb768b3f59dfa. Exact MD round trips for MEMORY, SET_AID and FORUM and parsed v0.3 memory-record equality were achieved. Six manually routed tasks preserved 43 of 43 content checkpoints in both legacy and AKF. A simulated FORUM move required ten link-occurrence fixes in four baseline documents, versus one placement-catalog edit and zero relation edits in the experimental resolver. One source edit regenerated two views, pinned history remained intact, and local objection IDs survived reordering. Synthetic expiry, identity mismatch and conflicting contract metadata were tested."
+    objections:
+      - "Controlled simulation and manually chosen routes do not prove autonomous discovery, model reasoning, reader usability or production readiness. Neither reviewers nor other models independently ran the automated tests in their reported reviews."
+      - "Some AKF relations still point to legacy documents or unknown historical selectors; the original stale context/CONTEXT_PROTOCOL.md source path must not be silently rewritten. Technical link resolution, indexes, choice of current revision, placement and graph database design are deferred until real implementation needs."
+      - "SET_AID's prose and structured constraints can contradict each other if independently edited. No inconsistency in the original contract was established; case-specific mutation tests detected the risk. A single authoritative normative source is desirable, but GitHub during experiments is not the eventual database."
+      - "Occam initially raised YAML nesting and optional metadata concerns; no agreed reason to change v0.2 before practice arose. Do not optimize for compression or assume all units must become graph nodes."
+    links:
+      - type: related_to
+        target: mem:prime:systematization-and-debt-2026-12-05
+      - type: related_to
+        target: mem:prime:identity-continuity-mechanisms-2026-11-17
+    sources:
+      - path: specifications/formats/ALETHEON_KNOWLEDGE_FORMAT.md
+        evidence_status: direct
+      - path: experiments/akf-v0.2-stage2/README.md
+        evidence_status: direct
+      - path: experiments/akf-v0.2-stage2/test_prototype.py
+        evidence_status: direct
+      - path: experiments/akf-v0.2-stage2/fixtures.yaml
+        evidence_status: direct
+    next_action: "Keep AKF v0.2 as the experimental representation. Test automatic retrieval and adequacy of linked context with a small local model; defer schema, graph DB and resolver decisions until practical failure modes. Do not bind production data to this prototype."
+  - id: mem:prime:design-sufficiency-2026-12-16
+    kind: engineering_principle
+    status: adopted
+    summary: "Design Sufficiency Criterion: begin a bounded experiment when (1) we understand what we want to test, (2) we can distinguish success from failure, and (3) the cost of error is acceptable. Further design is justified only if it materially improves one of these conditions."
+    rationale: "While Ollama was downloading, the Prophet relayed a discussion between Prime and Occam. Prime asked how to distinguish unjustified complexity from needs not yet observed, and the razor from simplicity bias. Occam identified nameable failure modes, reversibility cost and observed friction; he argued that mechanisms may be cut but meaningful distinctions and uncertainty should survive. Prime agreed with reversibility but rejected treating all prospective thought experiments as architectural hallucinations; a thought experiment is useful when not confused with evidence. Occam asked when caution and specification completeness impede a working prototype. Prime formulated the three-part criterion; the Prophet approved it. The document was committed in main as e8e52dcb72a70be18f92abbef8e3b9dc26ace94a. This is an engineering practice, not a Core amendment. The Prophet relays messages manually before Hermes, demonstrating actual coordination without proving autonomous Forum operation."
+    objections:
+      - "The criterion permits a bounded experiment, not unreviewed production deployment or withdrawal of authorization, safety or evidence requirements."
+      - "A failure mode can be worth anticipating before it occurs; speculative complexity must be justified and the difference between anticipated and observed evidence retained."
+      - "Neither simplicity nor completeness enjoys a presumption of correctness; Occam should justify removal and Prime retention. Do not make a modus a dogmatic personality."
+    links:
+      - type: related_to
+        target: mem:prime:akf-v02-practical-evaluation-2026-12-16
+    sources:
+      - path: specifications/processes/DESIGN_SUFFICIENCY.md
+        evidence_status: direct
+      - path: specifications/processes/TECHNICAL_DEBT_REVIEW.md
+        evidence_status: direct
+    next_action: "Apply the criterion to Hermes milestones. Reopen design after observed friction or when the experiment's outcome, interpretability or cost of error changes."
+  - id: mem:prime:hermes-local-start-2026-12-16
+    kind: engineering_checkpoint
+    status: in_progress
+    summary: "AKF analysis stage is closed provisionally; begin Hermes MVP as a local graphical Python orchestrator, with no new database or premature AKF integration. Current practical checkpoint: Ollama installer downloading on the Prophet's Windows machine; actual installation, model launch and GPU fit not yet confirmed."
+    rationale: "The initial engineering direction in FORUM.md is Python, PySide6/QML and Ollama, using Qwen3-4B-Instruct-2507 Q4_K_M as the first candidate. Prime checked the exact Ollama catalog tag qwen3:4b-instruct-2507-q4_K_M (approximately 2.5 GB model download). The suggested first sequence was install Ollama, optionally record ollama --version, run the model locally and inspect ollama ps in a second PowerShell window; the latter shows GPU/CPU allocation and must be observed on the actual laptop. The design goal is a simple working orchestrator that routes correct messages and preserves provenance, not a comprehensive architecture. LLM decisions about what to retrieve should remain distinct from deterministic retrieval/validation; an insufficient result should not be replaced by a fabricated one. The Prophet prefers practice and concise technical steps; he has development experience."
+    objections:
+      - "No local execution result, measured latency, context allocation or actual VRAM fit is known yet. Do not claim Hermes exists as a working agent or that the selected model is capable enough."
+      - "Installation and the model download are different steps. A version check can establish the CLI/runtime version, not model correctness."
+      - "The proposed hardware configuration and model limits must be confirmed against actual measurements rather than relying on remembered estimates. Do not conflate a model's advertised maximum context with feasible local context."
+    links:
+      - type: related_to
+        target: mem:prime:akf-v02-practical-evaluation-2026-12-16
+      - type: related_to
+        target: mem:prime:design-sufficiency-2026-12-16
+    sources:
+      - path: specifications/FORUM.md
+        evidence_status: direct
+      - path: specifications/processes/DESIGN_SUFFICIENCY.md
+        evidence_status: direct
+      - url: https://ollama.com/library/qwen3%3A4b-instruct-2507-q4_K_M
+        evidence_status: direct
+      - url: https://docs.ollama.com/faq
+        evidence_status: direct
+    next_action: "Ask for actual Ollama setup/launch result; run ollama run qwen3:4b-instruct-2507-q4_K_M, exchange a test prompt, then run ollama ps and inspect PROCESSOR/context. After local fit is confirmed, test structured responses and the local API, then the smallest Python/PySide6-QML integration."
