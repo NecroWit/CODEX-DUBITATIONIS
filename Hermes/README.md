@@ -21,7 +21,13 @@ The application checks for the installed model via `GET /api/tags`, then sends c
 - `main.py`: desktop controller and application entry point.
 - `Main.qml`: user interface.
 
-No AKF access, routing, persistence, tool execution, or orchestration is implemented in this first increment.
+The desktop chat is still a single-model transport test. No persistence, AKF loading or model tool execution is implemented.
+
+## Routing experiment
+
+`router.py` implements local delivery to a registered AID or to every registered Aletheon in the selected current modus. Registration creates an in-memory inbox for an existing AID; it does not issue AIDs. Optional YAML registration reads explicit aid and modus fields using PyYAML; it never infers current modus from modus_id. Changing the modus affects subsequent delivery only. The payload is passed unchanged, including AKF text; there is no AKF parser or LLM call in the router.
+
+`tests/test_router.py` exercises three test identities and the existing AKF stage-two fixture. Run the test module in PyCharm (with the `Hermes` directory on the Python path). The router is currently a tested standalone component: it is not wired into the desktop chat and does not claim delivery to external or running model instances.
 
 ## Automated tests
 
