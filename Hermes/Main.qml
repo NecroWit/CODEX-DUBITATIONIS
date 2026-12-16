@@ -69,7 +69,7 @@ ApplicationWindow {
             id: prompt
             Layout.fillWidth: true
             Layout.preferredHeight: 90
-            placeholderText: "Message or task for the handoff"
+            placeholderText: "Message to the local model"
             wrapMode: TextEdit.Wrap
             enabled: !hermes.busy
         }
@@ -78,11 +78,6 @@ ApplicationWindow {
             Layout.fillWidth: true
             Item { Layout.fillWidth: true }
             BusyIndicator { running: hermes.busy; visible: running }
-            Button {
-                text: "Handoff"
-                enabled: hermes.connected && !hermes.busy && prompt.text.trim().length > 0
-                onClicked: hermes.startHandoff(prompt.text)
-            }
             Button {
                 text: "Send"
                 enabled: hermes.connected && !hermes.busy && prompt.text.trim().length > 0

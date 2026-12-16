@@ -59,13 +59,6 @@ class DesktopTests(unittest.TestCase):
             self.assertIn("Assistant:\nReceived.", controller.transcript)
             controller.clearChat()
             self.assertEqual(controller.transcript, "")
-            self.assertTrue(controller.startHandoff("Evaluate a proposal"))
-            wait_for_request()
-            self.assertEqual(controller.status, "Handoff completed.")
-            self.assertIn("Author → Reviewer:\nReceived.", controller.transcript)
-            self.assertIn("Reviewer → Author:\nReceived.", controller.transcript)
-            controller.clearChat()
-            self.assertEqual(controller.transcript, "")
             self.assertEqual(warnings, [])
         finally:
             del engine
