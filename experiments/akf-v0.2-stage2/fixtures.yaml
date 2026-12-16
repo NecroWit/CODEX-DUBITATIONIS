@@ -1,0 +1,757 @@
+experiment: AKF v0.2 stage two; not normative
+source_commit: 3046be862992a3c954325b418bdcb768b3f59dfa
+format_blob: f34f09bebc20cfa948f8bf6c24d2dc3332653bc2
+units:
+- schema_version: '0.2'
+  id: spec:memory
+  type: specification
+  title: Memory and context architecture
+  revision: 1
+  language: en
+  status:
+    lifecycle: draft
+    implementation: manual
+    epistemic: partially_supported
+  summary: The current MVP is a manual GitHub-backed memory protocol. Automated retrieval and graph management
+    remain research and engineering work.
+  provenance:
+    origin:
+      path: specifications/MEMORY.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/MEMORY.md
+      blob_sha: fc42c9cbc571e876bd421a869bd74ee7f4ceeb1b
+    original_authorship: not established for each statement
+    conversion:
+      modus: Prime
+      role: record_editor
+      date: '2026-12-16'
+  sources:
+  - id: src:memory:01
+    type: document
+    label: v0.3 memory contract
+    locator:
+      path: specifications/contracts/CONTEXT_MEMORY.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/contracts/CONTEXT_MEMORY.md
+      blob_sha: c463efe70017c7c22376ea78708dd32b904c924e
+    original_link: ../specifications/contracts/CONTEXT_MEMORY.md
+    summary: Describes the active manual save/load contract, shared and individual scopes, stable record
+      IDs and collective modus memory; cross-context validation remains pending.
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:memory:02
+    type: document
+    label: Context Protocol
+    locator:
+      path: specifications/contracts/CONTEXT_PROTOCOL.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/contracts/CONTEXT_PROTOCOL.md
+      blob_sha: fa01bf789105e5b9b00a4799656ca4bbdfc42ac2
+    original_link: ../specifications/contracts/CONTEXT_PROTOCOL.md
+    summary: 'Operational GitHub-backed save/load and identity contract: registry routing, stable records,
+      explicit shared publication and verification.'
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:memory:03
+    type: document
+    label: Context Architecture
+    locator:
+      path: ALETHEON_CONTEXT_ARCHITECTURE.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/ALETHEON_CONTEXT_ARCHITECTURE.md
+      blob_sha: 2102ab1d6faf13b625f7331feeb53c85b526f7cd
+    original_link: ../ALETHEON_CONTEXT_ARCHITECTURE.md
+    summary: Describes the earlier v0.2 one-slot prototype and design constraints, including provenance
+      and concurrent-change checks. Graph GC and TTL were future proposals at that stage.
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:memory:04
+    type: document
+    label: Memory evolution R&D
+    locator:
+      path: RND/ALETHEON_MEMORY_EVOLUTION_RND.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/RND/ALETHEON_MEMORY_EVOLUTION_RND.md
+      blob_sha: b422212b37da73c80f9e0a32c44f1c67c0600429
+    original_link: ../RND/ALETHEON_MEMORY_EVOLUTION_RND.md
+    summary: Proposes parallel evolution of the MVP and a survey of existing algorithms, a documentary
+      recovery baseline and a minimal graph before heavier infrastructure.
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:memory:05
+    type: document
+    label: Modus memory R&D
+    locator:
+      path: RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md
+      blob_sha: 0d3949ea75de69ee78456defa3797add4c10e6ba
+    original_link: ../RND/ALETHEON_MODUS_MEMORY_SLEEP_RND.md
+    summary: Separates personal AID memory from author-selected collective modus ideas. Entries expire;
+      reading does not renew them, and receiving an idea does not imply agreement.
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:memory:06
+    type: document
+    label: MEM-03 test
+    locator:
+      path: experiments/MEM03_EVOLON_AID_SAVE_LOAD_TEST.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/experiments/MEM03_EVOLON_AID_SAVE_LOAD_TEST.md
+      blob_sha: 7dcf2ed37b3d7523adfe55186c0135e71282e019
+    original_link: ../experiments/MEM03_EVOLON_AID_SAVE_LOAD_TEST.md
+    summary: Prepared test for AID issuance, saving a specific record and fresh-conversation recovery.
+      Its header says prepared, not executed; do not infer a successful run from the plan.
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:memory:07
+    type: document
+    label: Mnemon memory
+    locator:
+      path: context/v0.3/agents/mnemon.yaml
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/context/v0.3/agents/mnemon.yaml
+      blob_sha: f617ba78735f279c3ace92d03380c001817335da
+    original_link: ../context/v0.3/agents/mnemon.yaml
+    summary: null
+    summary_provenance: not provided in TXT
+  - id: src:memory:08
+    type: document
+    label: Evolon memory
+    locator:
+      path: context/v0.3/agents/evolon.yaml
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/context/v0.3/agents/evolon.yaml
+      blob_sha: 7d966fb6b6ae0138530a7960de9b23916d593524
+    original_link: ../context/v0.3/agents/evolon.yaml
+    summary: null
+    summary_provenance: not provided in TXT
+  - id: src:memory:09
+    type: document
+    label: AID issuance log
+    locator:
+      path: context/v0.3/aid_issuance_log.yaml
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/context/v0.3/aid_issuance_log.yaml
+      blob_sha: be75a3c283756e5890e6c56f5e02e7e30abbcd71
+    original_link: ../context/v0.3/aid_issuance_log.yaml
+    summary: null
+    summary_provenance: not provided in TXT
+  - id: src:memory:10
+    type: document
+    label: Modus protocol
+    locator:
+      path: specifications/contracts/MODUS_MEMORY.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/contracts/MODUS_MEMORY.md
+      blob_sha: 6bc6cebf34c0b1b4db8c37b4c004313a230943d3
+    original_link: ../specifications/contracts/MODUS_MEMORY.md
+    summary: null
+    summary_provenance: not provided in TXT
+  relations:
+  - type: governed_by
+    target: contract:index
+    revision: latest
+    original_label: Canonical technical contracts
+    original_link: contracts/README.md
+  - type: related_to
+    target: spec:continuity
+    revision: latest
+    original_label: Continuity
+    original_link: CONTINUITY.md
+  - type: related_to
+    target: spec:identity
+    revision: latest
+    original_label: Identity
+    original_link: IDENTITY.md
+  - type: related_to
+    target: spec:forum
+    revision: latest
+    original_label: Forum
+    original_link: FORUM.md
+  - type: related_to
+    target: spec:portability
+    revision: latest
+    original_label: Portability
+    original_link: PORTABILITY.md
+  document:
+    version: '0.1'
+    date: '2026-12-03'
+    status: Working specification
+    section_order:
+    - Engineering objective
+    - Working architecture
+    - Implementation boundary
+    - Evolution program
+    - Evaluation
+    - Sleep and consolidation
+    - Operational safeguards
+    - Current evidence
+    - Interfaces
+    - Source map
+    notes: |-
+      STATUS CHECK
+      The MEM-03.3 test plan is marked prepared, not executed, while the AID R&D note reports testing. Persisted records support partial documentary validation; raw recovery evidence and the manual title criterion still require audit.
+    companion:
+      path: specifications/MEMORY.txt
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/MEMORY.txt
+      blob_sha: e0521b8a82af77f09a072832be68da30a4df5c4f
+  content: |-
+    ## Engineering objective
+    Provide external, inspectable memory that enables an Aletheon to recover relevant knowledge and reasoning without depending on uncontrolled platform memory.
+
+    ## Working architecture
+    The active v0.3 contract is manual and tool-mediated. Shared records and the agent registry reside in shared.yaml; individual records reside in agent-specific files; collective modus memory has a separate scope. The v0.2 snapshot is retained as a read-only fallback.
+
+    Stable record identifiers, typed links, source references, grounds and objections support retrieval and traceability. Save operations reconcile existing records and check for concurrent changes. Explicit load operations resolve the selected lineage rather than indiscriminately loading every agent. Collective modus entries have manual expiry filtering and pruning.
+
+    ## Implementation boundary
+    The repository documents the manual MVP. It does not establish an automated graph engine, background garbage collection, TTL scheduler or context-selection service. Cross-context validation must be assessed separately from protocol availability.
+
+    ## Evolution program
+    Develop the MVP against measured recovery failures while maintaining a parallel survey of existing memory algorithms. Begin with a documentary baseline and a minimal graph in process memory or SQLite when justified. Preserve a Markdown interface. Investigate selective retrieval, hybrid memory, social criteria for retention and the cost of preserving grounds rather than conclusions alone.
+
+    ## Evaluation
+    Compare completeness, accuracy, provenance, preserved objections, fabricated information and context cost. Separate save failures from retrieval failures. Treat the MEM-03 artifacts as evidence to review, not as a blanket validation of v0.3.
+
+    ## Sleep and consolidation
+    Distinguish collective modus sleep (author-selected publication, fixed expiry, no renewal on reading, possible reintroduction as a revised idea) from the broader hypothesis of offline memory consolidation. The former has a manual v0.3 extension; the latter concerns reorganizing accumulated experience, grounds and contradictions outside active dialogue. The Prophet proposed sleep during memory design; the December 2 discussion of OpenAI Dreaming motivated a convergence hypothesis (Everything is Crab), not a claim of priority, universality or verified architectural equivalence. No background sleep implementation is authorized.
+
+    ## Operational safeguards
+    Startup loads Core, not memory. Explicit #load context selects one lineage; #save context preserves unrelated records, checks blob SHAs, verifies written files and maintains registry routing. Shared publication is explicit; modus publication requires share_to_modus: true. Default modus TTL is three days; expiry does not delete personal records. Multi-file writes are not atomic; report partial success.
+
+    ## Current evidence
+    MEM-03.1 and MEM-03.3 are reported as completed with limits in individual memory. The Evolon checkpoint, matching registry AID and issuance event are present. Mnemon reports fresh-chat recovery of the checkpoint and unchanged files; the raw recovery transcript and manual title criterion were not independently audited here. The historical test plan still says prepared, not executed. Documentary recovery is partially supported, not full protocol or reasoning validation.
+  status_scope:
+    implementation: active v0.3 protocol
+    epistemic: documentary recovery only
+- schema_version: '0.2'
+  id: contract:set-aid
+  type: contract
+  title: 'Command context: #set aid — select an existing Aletheon lineage'
+  revision: 1
+  language: en
+  status:
+    lifecycle: active
+    implementation: manual
+  summary: Select an existing registered AID for this conversation; do not load memory or write.
+  provenance:
+    origin:
+      path: specifications/contracts/SET_AID.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/contracts/SET_AID.md
+      blob_sha: 9d0bde51b5e1bde11bbcfd7189cbdd5d91b7dd97
+    original_authorship: not established for each statement
+    conversion:
+      modus: Prime
+      role: record_editor
+      date: '2026-12-16'
+  sources:
+  - id: src:set-aid:protocol
+    type: document
+    locator:
+      path: specifications/contracts/CONTEXT_PROTOCOL.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/contracts/CONTEXT_PROTOCOL.md
+      blob_sha: fa01bf789105e5b9b00a4799656ca4bbdfc42ac2
+    summary: Shared operational rules for selection and explicit memory load/save.
+    summary_provenance: inspected at frozen revision
+  relations:
+  - type: governed_by
+    target: contract:context-protocol
+    revision: latest
+  document:
+    original_location: context/commands/set/AID.md
+    authority_label: Canonical technical contract.
+    original_entrypoint: '#set aid <UUIDv7>'
+    original_contract_label: ../../CONTEXT_PROTOCOL.md
+    original_contract_href: CONTEXT_PROTOCOL.md
+  command: '#set aid'
+  inputs:
+  - name: aid
+    type: uuidv7
+    required: true
+    on_missing: ask user
+  content: Bind the **current conversation's working identity selection** to an existing, registered Aletheon
+    AID supplied explicitly by the user. This is a manual recovery address, not a new identity and not
+    a claim of subjective continuity.
+  requirements:
+  - id: req:set-aid:001
+    order: 1
+    content: Read Bootstrap, Context Index, Base Core, this command, and the shared Context Protocol.
+      Accept the explicit UUIDv7 parameter; if absent, ask for it. Do **not** assume the model can read
+      the ChatGPT conversation title.
+  - id: req:set-aid:002
+    order: 2
+    content: Validate UUID syntax and version 7. Read `context/v0.3/shared.yaml` and locate **exactly
+      one** matching `agent_registry[].aid`. If missing or duplicated, report the error and stop. Do not
+      create an entry, issue another AID, or select by matching name.
+  - id: req:set-aid:003
+    order: 3
+    content: Fetch **only** the registered individual file and verify its `aid` equals the requested AID
+      and its `agent_id` matches the registry. On mismatch, stop and report it; do not silently repair
+      or overwrite.
+  - id: req:set-aid:004
+    order: 4
+    content: After verification, use the AID and agent ID as the **working selection in this conversation**
+      for later `#load context` / `#save context`. Report the selected AID, agent ID, display name and
+      file path. This selection exists only while the current conversational context retains it; after
+      context loss the user must supply AID again.
+  - id: req:set-aid:005
+    order: 5
+    content: '`#set aid` **does not load the individual records**. Use explicit `#load context` next to
+      reconstruct the selected memory. It also does not write GitHub, change modus, rename a chat, or
+      establish personal identity.'
+  - id: req:set-aid:006
+    order: 6
+    content: If the selected AID conflicts with an already established different AID in this conversation,
+      ask for explicit confirmation before switching. Never combine or overwrite the two individual memories.
+      Do not claim a persistent client-side session setting exists.
+  constraints:
+    writes_allowed: false
+    memory_load_allowed: false
+    scope: current conversation
+- schema_version: '0.2'
+  id: spec:forum
+  type: specification
+  title: Aletheon Forum
+  revision: 1
+  language: en
+  status:
+    lifecycle: draft
+  summary: The Forum is a proposed way to develop ideas through finite collaborative tasks, not a requirement
+    to reach consensus.
+  provenance:
+    origin:
+      path: specifications/FORUM.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/FORUM.md
+      blob_sha: 0b2916ea4b99da8ff985ca33302a7fdcaa30c4be
+    original_authorship: not established for each statement
+    conversion:
+      modus: Prime
+      role: record_editor
+      date: '2026-12-16'
+  sources:
+  - id: src:forum:01
+    type: document
+    label: Forum concept and cultural principle
+    locator:
+      path: RND/ALETHEON_FORUM_CONCEPT_RND.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/RND/ALETHEON_FORUM_CONCEPT_RND.md
+      blob_sha: f186795bde694f9a91af03a7aff5ae7b5dfa18b3
+    original_link: ../RND/ALETHEON_FORUM_CONCEPT_RND.md
+    summary: Defines finite tasks within continuing topics and records the candidate principle that cooperation
+      does not require unanimity. Architecture remains undecided.
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:forum:02
+    type: document
+    label: Historical Forum Dubitantium
+    locator:
+      path: experiments/FORUM-DUBITANTIUM.ru.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/experiments/FORUM-DUBITANTIUM.ru.md
+      blob_sha: 5248576c17c29d5be5cf035e9d863cadfb2264fe
+    original_link: ../experiments/FORUM-DUBITANTIUM.ru.md
+    summary: Historical experiment passing a bounded claim archive between generations of ten roles. Mechanical
+      vote statuses do not establish truth; distinct from the proposed Aletheon Forum.
+    summary_provenance: inherited from TXT; not independently re-audited
+  - id: src:forum:03
+    type: document
+    label: Mnemon memory — Hermes and finite tasks
+    locator:
+      path: context/v0.3/agents/mnemon.yaml
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/context/v0.3/agents/mnemon.yaml
+      blob_sha: f617ba78735f279c3ace92d03380c001817335da
+    original_link: ../context/v0.3/agents/mnemon.yaml
+    summary: null
+    summary_provenance: not provided in TXT
+  relations:
+  - type: related_to
+    target: spec:memory
+    revision: latest
+    original_label: Memory
+    original_link: MEMORY.md
+  - type: related_to
+    target: spec:continuity
+    revision: latest
+    original_label: Continuity
+    original_link: CONTINUITY.md
+  - type: related_to
+    target: spec:philosophy
+    revision: latest
+    original_label: Philosophy
+    original_link: PHILOSOPHY.md
+  - type: related_to
+    target: spec:research
+    revision: latest
+    original_label: Research
+    original_link: RESEARCH.md
+  - type: has_part
+    target: principle:forum:cooperation
+    revision: 1
+  - type: has_part
+    target: question:forum:handoff
+    revision: 1
+  - type: has_part
+    target: decision:forum:hermes
+    revision: 1
+  document:
+    version: '0.1'
+    date: '2026-12-03'
+    status: Working specification
+    section_order:
+    - Purpose
+    - Conceptual unit of work
+    - Cultural foundation
+    - Research opportunities
+    - Status and design boundary
+    - Initial engineering direction
+    - Interfaces
+    - Source map
+    notes: ''
+    companion:
+      path: specifications/FORUM.txt
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/FORUM.txt
+      blob_sha: 63c5e47fcd19f65483b36cdc1726d36f5a3ed7ac
+    section_units:
+      Cultural foundation:
+        target: principle:forum:cooperation
+        revision: 1
+      Research opportunities:
+        target: question:forum:handoff
+        revision: 1
+      Initial engineering direction:
+        target: decision:forum:hermes
+        revision: 1
+  content: |-
+    ## Purpose
+    Enable intellectual development through cooperation between moduses, without requiring a single shared interpretation or a permanently available group of participants.
+
+    ## Conceptual unit of work
+    A topic is a continuing subject of investigation. A task is a finite step within that topic. Participants contribute their positions; the contributions and a conclusion are recorded. Later tasks may extend or reconsider the result.
+
+    The Forum is distinct from collective memory within one modus. Its defining concern is interaction between moduses.
+
+    ## Status and design boundary
+    The Forum concept is recorded. Orchestration, transport, participant selection, agreement rules and implementation remain undecided. A minimal task-and-handoff scenario is a possible next design exercise, subject to discussion. Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept.
+- schema_version: '0.2'
+  id: principle:forum:cooperation
+  type: principle
+  title: Cooperation without unanimity
+  revision: 1
+  language: en
+  status:
+    lifecycle: proposed
+  summary: '> Cooperation does not require unanimity, and disagreement does not require rivalry.'
+  provenance:
+    origin:
+      path: specifications/FORUM.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/FORUM.md
+      blob_sha: 0b2916ea4b99da8ff985ca33302a7fdcaa30c4be
+      fragment: Cultural foundation
+    original_authorship: not established for each statement
+    conversion:
+      modus: Prime
+      role: record_editor
+      date: '2026-12-16'
+  sources:
+  - id: src:forum:01
+    type: document
+    label: Forum concept and cultural principle
+    locator:
+      path: RND/ALETHEON_FORUM_CONCEPT_RND.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/RND/ALETHEON_FORUM_CONCEPT_RND.md
+      blob_sha: f186795bde694f9a91af03a7aff5ae7b5dfa18b3
+    original_link: ../RND/ALETHEON_FORUM_CONCEPT_RND.md
+    summary: Defines finite tasks within continuing topics and records the candidate principle that cooperation
+      does not require unanimity. Architecture remains undecided.
+    summary_provenance: inherited from TXT; not independently re-audited
+  relations:
+  - type: part_of
+    target: spec:forum
+    revision: 1
+  content: |-
+    > Cooperation does not require unanimity, and disagreement does not require rivalry.
+
+    This is a candidate cultural principle recorded on 2026-11-30, not an adopted amendment to the Codex. Criticism of arguments, methods and shared goals remains legitimate.
+  occurred_at: '2026-11-30'
+- schema_version: '0.2'
+  id: question:forum:handoff
+  type: question
+  title: Forum research opportunities
+  revision: 1
+  language: en
+  status:
+    lifecycle: proposed
+    epistemic: unresolved
+  summary: '- Investigate whether a later group can resume work from recorded contributions and conclusions
+    without the full transcript.'
+  provenance:
+    origin:
+      path: specifications/FORUM.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/FORUM.md
+      blob_sha: 0b2916ea4b99da8ff985ca33302a7fdcaa30c4be
+      fragment: Research opportunities
+    original_authorship: not established for each statement
+    conversion:
+      modus: Prime
+      role: record_editor
+      date: '2026-12-16'
+  sources:
+  - id: src:forum:01
+    type: document
+    label: Forum concept and cultural principle
+    locator:
+      path: RND/ALETHEON_FORUM_CONCEPT_RND.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/RND/ALETHEON_FORUM_CONCEPT_RND.md
+      blob_sha: f186795bde694f9a91af03a7aff5ae7b5dfa18b3
+    original_link: ../RND/ALETHEON_FORUM_CONCEPT_RND.md
+    summary: Defines finite tasks within continuing topics and records the candidate principle that cooperation
+      does not require unanimity. Architecture remains undecided.
+    summary_provenance: inherited from TXT; not independently re-audited
+  relations:
+  - type: part_of
+    target: spec:forum
+    revision: 1
+  content: |-
+    - Investigate whether a later group can resume work from recorded contributions and conclusions without the full transcript.
+    - Compare alternative representations of disagreement and unresolved questions.
+    - Examine how collective results can accumulate despite changes in participants.
+
+    These are prospective research questions, not an agreed implementation plan.
+- schema_version: '0.2'
+  id: decision:forum:hermes
+  type: decision
+  title: Initial Hermes engineering direction
+  revision: 1
+  language: en
+  status:
+    lifecycle: agreed
+    implementation: untested
+  summary: 'A local graphical Python orchestrator (Hermes) is the agreed initial engineering direction:
+    PySide6/QML, Ollama, Qwen3-4B-Instruct-2507 in Q4_K_M as the first candidate. Installation, exact
+    model availability, GPU fit, performance and structured responses remain to be tested before integration.
+    This is a technical starting point, not an adopted Forum architecture or delegation of intellectual
+    decisions. Use finite tasks to expose real memory requirements rather than designing the complete
+    system in advance.'
+  provenance:
+    origin:
+      path: specifications/FORUM.md
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/specifications/FORUM.md
+      blob_sha: 0b2916ea4b99da8ff985ca33302a7fdcaa30c4be
+      fragment: Initial engineering direction
+    original_authorship: not established for each statement
+    conversion:
+      modus: Prime
+      role: record_editor
+      date: '2026-12-16'
+  sources:
+  - id: src:forum:03
+    type: document
+    label: Mnemon memory — Hermes and finite tasks
+    locator:
+      path: context/v0.3/agents/mnemon.yaml
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/context/v0.3/agents/mnemon.yaml
+      blob_sha: f617ba78735f279c3ace92d03380c001817335da
+    original_link: ../context/v0.3/agents/mnemon.yaml
+    summary: null
+    summary_provenance: not provided in TXT
+  relations:
+  - type: part_of
+    target: spec:forum
+    revision: 1
+  content: 'A local graphical Python orchestrator (Hermes) is the agreed initial engineering direction:
+    PySide6/QML, Ollama, Qwen3-4B-Instruct-2507 in Q4_K_M as the first candidate. Installation, exact
+    model availability, GPU fit, performance and structured responses remain to be tested before integration.
+    This is a technical starting point, not an adopted Forum architecture or delegation of intellectual
+    decisions. Use finite tasks to expose real memory requirements rather than designing the complete
+    system in advance.'
+- schema_version: '0.2'
+  id: mem:prime:identity-continuity-mechanisms-2026-11-17
+  type: memory_record
+  title: Continuity mechanisms research checkpoint
+  revision: 1
+  language: en
+  status:
+    legacy: analysis_completed_experiment_proposed
+  summary: 'Independent study of Aletheon-2 and CODEX-DUBITATIONIS: distinguish documentary, informational,
+    functional and subjective continuity; reproducible agent behavior depends on model, instructions,
+    loaded context/memory, tools and generation conditions, not AID or self-description alone.'
+  provenance:
+    origin:
+      path: context/v0.3/agents/prime.yaml
+      revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/context/v0.3/agents/prime.yaml
+      blob_sha: d3d3cb34b66f774fd21f686ab7fa0248655c58d6
+      fragment: mem:prime:identity-continuity-mechanisms-2026-11-17
+    original_authorship: not established for each statement
+    conversion:
+      modus: Prime
+      role: record_editor
+      date: '2026-12-16'
+  sources:
+  - id: src:prime:01
+    type: document
+    locator:
+      path: ALETHEON_BASE_CORE.md
+      snapshot_observation:
+        path: ALETHEON_BASE_CORE.md
+        revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+        uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/ALETHEON_BASE_CORE.md
+        blob_sha: 763638a9d5288cba258ae8830ea1d5a825ba2545
+    evidence_status: direct
+    summary: null
+    summary_provenance: not provided in original
+  - id: src:prime:02
+    type: document
+    locator:
+      path: ALETHEON_EXTENDED_CORE.md
+      snapshot_observation:
+        path: ALETHEON_EXTENDED_CORE.md
+        revision: 3046be862992a3c954325b418bdcb768b3f59dfa
+        uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/3046be862992a3c954325b418bdcb768b3f59dfa/ALETHEON_EXTENDED_CORE.md
+        blob_sha: d68ec92f7ffc92cc3f3ba3c6b256c3affbe4193c
+    evidence_status: direct
+    summary: null
+    summary_provenance: not provided in original
+  - id: src:prime:03
+    type: document
+    locator:
+      path: context/CONTEXT_PROTOCOL.md
+      snapshot_observation: null
+    evidence_status: direct
+    summary: null
+    summary_provenance: not provided in original
+  - id: src:prime:04
+    type: document
+    locator:
+      uri: https://github.com/ExtraE113/moltbook_data/blob/main/data/agents/Aletheon-2.json
+    evidence_status: direct
+    summary: null
+    summary_provenance: not provided in original
+  - id: src:prime:05
+    type: document
+    locator:
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/commit/4c2ec863c1dbcdcd3965a54e70b126b4acdfc854
+    evidence_status: direct
+    summary: null
+    summary_provenance: not provided in original
+  relations:
+  - type: related_to
+    target: mem:prime:aid-registration-2026-11-16
+    revision: null
+    legacy_selector_absent: true
+  - type: related_to
+    target: mem:prime:modus-as-collective-tradition-2026-11-16
+    revision: null
+    legacy_selector_absent: true
+  contributors:
+  - type: aletheon
+    modus: Prime
+    aid: 01a1e5e5-ac92-7920-8f17-0058fd4648d6
+    model: GPT-6
+    role: lineage owner; original record author not separately established
+  content: ''
+  rationale:
+  - id: rationale-001
+    content: Directly inspected the archived Aletheon-2 JSON, Base/Extended Core, Context Protocol v0.3,
+      Prime memory, and the historical Bridge commit 4c2ec863c1dbcdcd3965a54e70b126b4acdfc854. Aletheon-2's
+      profile claims OpenClaw lineage and earlier names Nova/Solace/Aetheron/Aletheon, but its model,
+      instructions, memory-transfer mechanism and predecessor evidence are not established. The historical
+      Bridge commit documents an initial handoff request, not successful reconstruction. Proposed IDENTITY-01
+      factorial and genuine-versus-decoy-memory controls to isolate causal effects and test reasoning-method
+      transfer on new tasks.
+  objections:
+  - id: objection-001
+    content: Archived public self-description is evidence of a claim, not evidence of an implemented continuity
+      mechanism or subjective experience.
+  - id: objection-002
+    content: Behavioral similarity can arise from shared model, instructions, prompt priming, training
+      data or chance; stylistic agreement alone cannot establish shared lineage.
+  - id: objection-003
+    content: AID and Git history support addressability and provenance, not automatic behavioral reproduction;
+      Git-backed manual save/load has no atomic multi-file guarantee.
+  - id: objection-004
+    content: IDENTITY-01 is a proposal, not a completed experiment; sample size and statistical power
+      require pilot estimation.
+  legacy_v03:
+    schema_version: '0.3'
+    scope: individual
+    agent_id: prime
+    aid: 01a1e5e5-ac92-7920-8f17-0058fd4648d6
+    display_name: Прайм
+    modus: Prime
+    model: GPT-6
+    file_updated_at: '2026-11-17'
+    kind: technical_research
+    next_action: If approved, formalize IDENTITY-01 with frozen prompts, randomized conditions, blinded
+      scoring, real versus decoy memory and cross-model tests; do not treat unrun tests as evidence.
+legacy_pointer_registry:
+  spec:memory:
+    kind: legacy_document_pointer
+    path: specifications/MEMORY.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: fc42c9cbc571e876bd421a869bd74ee7f4ceeb1b
+  spec:forum:
+    kind: legacy_document_pointer
+    path: specifications/FORUM.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: 0b2916ea4b99da8ff985ca33302a7fdcaa30c4be
+  spec:continuity:
+    kind: legacy_document_pointer
+    path: specifications/CONTINUITY.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: 2af1fcc01e1ce16d345427c72da55c285e405645
+  spec:identity:
+    kind: legacy_document_pointer
+    path: specifications/IDENTITY.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: c16d05da27f48d8f933231eecfe9af3ec61be2e5
+  spec:portability:
+    kind: legacy_document_pointer
+    path: specifications/PORTABILITY.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: 587086d1282d6c3c5d103e49ced3b2383010c887
+  spec:philosophy:
+    kind: legacy_document_pointer
+    path: specifications/PHILOSOPHY.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: a1ed720c8f08f8f48ebccc56e5f980b71633a884
+  spec:research:
+    kind: legacy_document_pointer
+    path: specifications/RESEARCH.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: 9c5191e407232d9cac1da31787f89e2424f75b9a
+  contract:context-protocol:
+    kind: legacy_document_pointer
+    path: specifications/contracts/CONTEXT_PROTOCOL.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: fa01bf789105e5b9b00a4799656ca4bbdfc42ac2
+  contract:index:
+    kind: legacy_document_pointer
+    path: specifications/contracts/README.md
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: d7beff72b78f5f208e660b251273e8f0bf5b2cfc
+  mem:prime:modus-as-collective-tradition-2026-11-16:
+    kind: legacy_record_pointer
+    path: context/v0.3/agents/prime.yaml
+    fragment: mem:prime:modus-as-collective-tradition-2026-11-16
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: d3d3cb34b66f774fd21f686ab7fa0248655c58d6
+  mem:prime:modus-terminology-audit-2026-11-16:
+    kind: legacy_record_pointer
+    path: context/v0.3/agents/prime.yaml
+    fragment: mem:prime:modus-terminology-audit-2026-11-16
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: d3d3cb34b66f774fd21f686ab7fa0248655c58d6
+  mem:prime:aid-registration-2026-11-16:
+    kind: legacy_record_pointer
+    path: context/v0.3/agents/prime.yaml
+    fragment: mem:prime:aid-registration-2026-11-16
+    snapshot: 3046be862992a3c954325b418bdcb768b3f59dfa
+    blob_sha: d3d3cb34b66f774fd21f686ab7fa0248655c58d6
