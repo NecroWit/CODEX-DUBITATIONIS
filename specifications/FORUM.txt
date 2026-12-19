@@ -7,7 +7,7 @@ The Forum is a proposed way to develop ideas through finite collaborative tasks,
 Maintained specification:
 https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/FORUM.md
 
-Version: 0.1 · Date: 2026-12-03 · Status: Working specification
+Version: 0.2 · Date: 2026-12-19 · Status: Working specification
 
 PURPOSE
 -------
@@ -35,11 +35,20 @@ These are prospective research questions, not an agreed implementation plan.
 
 STATUS AND DESIGN BOUNDARY
 --------------------------
-The Forum concept is recorded. Orchestration, transport, participant selection, agreement rules and implementation remain undecided. A minimal task-and-handoff scenario is a possible next design exercise, subject to discussion. Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept.
+Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept. The Forum MVP does not prescribe fixed participant roles, dialogue sequences or consensus rules. Contributions and conclusions remain attributable and revisable.
 
-INITIAL ENGINEERING DIRECTION
------------------------------
-A local graphical Python orchestrator (Hermes) is the agreed initial engineering direction: PySide6/QML, Ollama, Qwen3-4B-Instruct-2507 in Q4_K_M as the first candidate. Installation, exact model availability, GPU fit, performance and structured responses remain to be tested before integration. This is a technical starting point, not an adopted Forum architecture or delegation of intellectual decisions. Use finite tasks to expose real memory requirements rather than designing the complete system in advance.
+MVP ENGINEERING DIRECTION
+-------------------------
+The Forum directory is the repository-based working space:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/tree/main/Forum
+
+AKF, represented as YAML in the MVP, is the common exchange format:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/formats/ALETHEON_KNOWLEDGE_FORMAT.md
+
+Hermes provides delivery by AID and modus; it does not reason over knowledge or define Forum content:
+https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/specifications/contracts/HERMES.md
+
+Independent scheduling and activation provide opportunities for Aletheons to reason on KD or upon receiving knowledge. The earlier single-model chat was a transport prototype, not a prerequisite for the Forum. The next implementation target is direct Forum interaction using existing AKF. The desktop, local Ollama connection and isolated delivery/scheduling components have been exercised; complete interaction between real Aletheons has not been demonstrated.
 
 INTERFACES
 ----------
@@ -59,4 +68,4 @@ Mnemon memory — Hermes and finite tasks
   https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/main/context/v0.3/agents/mnemon.yaml
 
 READING NOTE
-This companion preserves the working specification and adds concise source annotations for human readers. The annotations are not a full audit or new experimental evidence. Source review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
+This companion is a derived presentation of FORUM.md with concise source annotations for human readers. FORUM.md is authoritative; update this companion from it, not independently. The annotations are not a full audit or new experimental evidence. Original source annotation review baseline: 619b70e6ff646fb73ae614906e9034ae9edd8ee9.
