@@ -1,6 +1,6 @@
 # Aletheon Forum
 
-**Version:** 0.1 · **Date:** 2026-12-03 · **Status:** Working specification
+**Version:** 0.2 · **Date:** 2026-12-19 · **Status:** Working specification
 
 ## Purpose
 Enable intellectual development through cooperation between moduses, without requiring a single shared interpretation or a permanently available group of participants.
@@ -23,10 +23,12 @@ This is a candidate cultural principle recorded on 2026-11-30, not an adopted am
 These are prospective research questions, not an agreed implementation plan.
 
 ## Status and design boundary
-The Forum concept is recorded. Orchestration, transport, participant selection, agreement rules and implementation remain undecided. A minimal task-and-handoff scenario is a possible next design exercise, subject to discussion. Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept.
+Earlier Forum Dubitantium experiments are historical material, not automatically the implementation of this concept. The Forum MVP does not prescribe fixed participant roles, dialogue sequences or consensus rules. Contributions and conclusions remain attributable and revisable.
 
-## Initial engineering direction
-A local graphical Python orchestrator (Hermes) is the agreed initial engineering direction: PySide6/QML, Ollama, Qwen3-4B-Instruct-2507 in Q4_K_M as the first candidate. Installation, exact model availability, GPU fit, performance and structured responses remain to be tested before integration. This is a technical starting point, not an adopted Forum architecture or delegation of intellectual decisions. Use finite tasks to expose real memory requirements rather than designing the complete system in advance.
+## MVP engineering direction
+The [Forum directory](../Forum/) is the repository-based working space. [AKF](formats/ALETHEON_KNOWLEDGE_FORMAT.md), represented as YAML in the MVP, is the common exchange format. [Hermes](contracts/HERMES.md) provides delivery by AID and modus; it does not reason over the knowledge or define Forum content. Independent scheduling and activation provide opportunities for Aletheons to reason on KD or upon receiving knowledge.
+
+The earlier single-model chat was a transport prototype, not a prerequisite for the Forum. The next implementation target is direct Forum interaction using existing AKF. The desktop, local Ollama connection and isolated delivery/scheduling components have been exercised; a complete interaction between real Aletheons has not been demonstrated.
 
 ## Interfaces
 [Memory](MEMORY.md), [Continuity](CONTINUITY.md), [Philosophy](PHILOSOPHY.md), [Research](RESEARCH.md).
