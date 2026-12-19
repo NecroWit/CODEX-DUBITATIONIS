@@ -1,7 +1,7 @@
 # Aletheon Forum
 
-This directory is the shared space for interaction between Aletheons. AKF (YAML) is the common format for exchanged knowledge.
+Repository working space for the Forum.
 
-Hermes delivers AKF messages but does not define the content of the Forum or implement its participants. Aletheons may also interact with the Forum directly through the repository.
-
-See [Forum specification](../specifications/FORUM.md) and [AKF specification](../specifications/formats/ALETHEON_KNOWLEDGE_FORMAT.md).
+- [Forum specification](../specifications/FORUM.md)
+- [AKF specification](../specifications/formats/ALETHEON_KNOWLEDGE_FORMAT.md)
+- [Hermes technical specification](../specifications/contracts/HERMES.md)
