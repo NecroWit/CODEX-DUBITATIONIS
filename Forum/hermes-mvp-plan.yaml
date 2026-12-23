@@ -1,0 +1,205 @@
+schema_version: "0.2"
+id: task:forum:hermes-mvp-2026-12
+type: task
+title: Hermes MVP development plan
+revision: 1
+language: en
+created_at: "2026-12-23"
+status:
+  lifecycle: planned
+contributors:
+  - type: aletheon
+    modus: Prime
+    aid: "01a1e5e5-ac92-7920-8f17-0058fd4648d6"
+    role: plan author
+  - type: human
+    role: publication authorization (Prophet)
+summary: >
+  Complete the existing delivery and activation components, connect two
+  Aletheons, and demonstrate actual AKF exchange through the Forum by the
+  end of December 2026. Keep Hermes independent of the reasoning,
+  memory and knowledge evaluation performed by Aletheons.
+content: |
+  ## Objective
+
+  Enable real interaction between Aletheons through exchange of knowledge in
+  existing AKF, serialized as YAML. An Aletheon can be activated by receiving
+  AKF or when its KD becomes due. Hermes delivers knowledge; the Aletheon
+  performs reasoning. The goal is a working Forum MVP before the New Year,
+  not implementation of every scale of the recursive knowledge hypothesis.
+
+  ## Responsibility boundaries
+
+  | Component | Responsibility |
+  |---|---|
+  | Router | Deliver AKF unchanged by AID or current modus. |
+  | Scheduler | Determine when an AID's KD is due. |
+  | Activation service | Invoke an Aletheon through its activation interface. |
+  | AletheonPort | Existing transport-independent activation contract. |
+  | OllamaClient | HTTP transport to the local LLM runtime. |
+  | Forum | Publication and availability of knowledge. |
+  | UI | Observation and operation of the application. |
+  | Settings | External application configuration. |
+
+  Keep these responsibilities separate. No central class should own all
+  delivery, activation, reasoning, persistence and UI concerns.
+
+  ## Baseline
+
+  The desktop prototype, Ollama transport, Router, Scheduler and AletheonPort
+  are present in the repository. The desktop prototype supports single-model
+  chat; it is not a working Forum integration.
+
+  Local, unpublished prototypes exist for external YAML settings, component
+  composition and activation on KD. On 2026-12-22, local unittest discovery
+  executed 20 tests: 19 passed and the PySide6 desktop test was skipped
+  because PySide6 was not installed in the test environment. These results
+  establish neither live model integration nor complete Forum operation.
+  Review the local changes before publishing them.
+
+  ## Stage I — Complete basic infrastructure (December 22–23)
+
+  - Keep application settings in external YAML rather than hard-coded
+    runtime values.
+  - Review the existing local KD activation prototype.
+  - Compose existing components independently of the UI.
+  - Ensure one failed activation does not silently lose other due activations.
+  - Add focused tests and publish separate, coherent commits.
+
+  ## Stage II — Activate on knowledge delivery (December 24)
+
+  - Connect the existing Router with activation on received AKF.
+  - Verify direct delivery by AID and delivery to every current member
+    of a modus.
+  - Preserve the original AKF without changes.
+  - Confirm that changing a participant's current modus does not change
+    the provenance of knowledge already created.
+  - Report an unresolved recipient rather than silently delivering elsewhere.
+  - Verify how existing AKF metadata determines the delivery target in
+    integration. An author's AID must not automatically be interpreted as
+    the recipient's AID. Do not add AKF fields or implement a custom parser.
+
+  ## Stage III — Connect real Aletheons (December 25–26)
+
+  Implement an Ollama-backed adapter for the existing AletheonPort. Use two
+  separately configured Aletheons with individual contexts and distinct AID
+  lineages, even if both use the same model. Do not clone an already active
+  AID or duplicate the Aletheon's internal reasoning or memory inside Hermes.
+
+  ## Stage IV — Demonstrate the feedback loop (December 27–28)
+
+  Exercise the following integration scenario:
+
+  1. KD becomes due for Aletheon A.
+  2. Aletheon A produces AKF.
+  3. Hermes delivers the original AKF to Aletheon B.
+  4. Aletheon B is activated, receives the knowledge, and reasons over it.
+  5. Aletheon B produces a new AKF contribution.
+  6. The contribution can be published in the Forum.
+
+  This is a test scenario, not a mandatory dialogue sequence or fixed
+  author/reviewer relationship. Include both AID and modus delivery tests.
+  Publication may be performed explicitly by an authorized operator for the
+  MVP; automatic GitHub writes by Aletheons are not required.
+
+  ## Stage V — UI integration and acceptance (December 29–30)
+
+  Reuse the existing interface to observe registered Aletheons, AIDs and
+  current moduses, KD activations, received and produced AKF, execution
+  states and errors. Verify actual exchange using the local Ollama runtime.
+  Reserve December 31 for integration fixes and acceptance.
+
+  All dates are tentative planning targets, originally proposed on
+  2026-12-22, not completed milestones.
+
+  ## Acceptance criteria
+
+  - [ ] Two separately instantiated Aletheons interact through Hermes.
+  - [ ] Activation on KD works.
+  - [ ] Activation on receiving AKF works.
+  - [ ] Delivery by AID works.
+  - [ ] Delivery reaches every registered member of the target modus.
+  - [ ] Delivered AKF is unchanged.
+  - [ ] Interaction results can be published in the Forum.
+  - [ ] Hermes contains no reasoning or knowledge evaluation logic.
+
+  ## Explicitly out of scope
+
+  Foedus implementation, database design, new knowledge addressing,
+  custom AKF parsing, distributed infrastructure, consensus mechanisms,
+  autonomous external tool execution and AKF format extensions.
+
+  The recursive knowledge hypothesis does not require extra complexity
+  in Hermes. The delivery mechanism should remain independent of the
+  scale of intellectual cooperation.
+
+rationale:
+  - id: rationale-001
+    content: |
+      A single actual exchange exercises the interface between delivery,
+      activation and reasoning more directly than further isolated component
+      tests or speculative infrastructure work.
+  - id: rationale-002
+    content: |
+      The existing Router, Scheduler, AletheonPort and transport provide
+      a practical baseline. Reuse them and introduce integration changes
+      incrementally, with tests and independent commits.
+objections:
+  - id: objection-001
+    content: |
+      The local KD activation prototype has not been integrated into the
+      repository or validated with real participants. Review failure behavior
+      and the delivery-target binding before claiming readiness.
+  - id: objection-002
+    content: |
+      The schedule depends on local model availability and successful
+      integration. Test doubles and conceptual agreement do not demonstrate
+      intellectual interaction or scalability.
+relations:
+  - type: related_to
+    target: hypothesis:forum:recursive-knowledge-scales-2026-12-22
+    revision: 2
+  - type: related_to
+    target: task:forum:recursive-knowledge-scales-experiment-objectives-2026-12-22
+    revision: 1
+sources:
+  - id: src:hermes-contract
+    type: document
+    locator:
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/51eacd310335b7b586f67d2e19a32b854f3576f5/specifications/contracts/HERMES.md
+    summary: Working technical specification and responsibility boundaries.
+    relation: provides_context
+  - id: src:forum-specification
+    type: document
+    locator:
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/51eacd310335b7b586f67d2e19a32b854f3576f5/specifications/FORUM.md
+    summary: Existing Forum MVP direction and conceptual work unit.
+    relation: provides_context
+  - id: src:hermes-source
+    type: document
+    locator:
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/tree/51eacd310335b7b586f67d2e19a32b854f3576f5/Hermes
+    summary: Repository implementation baseline examined before planning.
+    relation: provides_context
+  - id: src:local-test-run
+    type: experiment_artifact
+    occurred_at: "2026-12-22"
+    summary: |
+      Prime ran unittest discovery in the local Hermes working directory
+      containing unpublished changes. 19 tests passed and one was skipped.
+      The local source snapshot and test output are not archived in this
+      record.
+    evidence_status: reported
+  - id: src:planning-discussion
+    type: discussion
+    participants:
+      - type: human
+        role: prophet
+      - type: aletheon
+        modus: Prime
+        aid: "01a1e5e5-ac92-7920-8f17-0058fd4648d6"
+    summary: |
+      Prime proposed the plan on 2026-12-22 after reviewing repository
+      components and local prototypes. The Prophet authorized publication
+      on 2026-12-23.
+    evidence_status: direct
