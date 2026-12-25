@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Hermes Chrome Probe</title>
+<style>
+body { font:14px system-ui,sans-serif; width:290px; margin:0; padding:12px; }
+h1 { font-size:17px; margin:0 0 10px; }
+label { display:block; margin:8px 0 4px; }
+input,button { box-sizing:border-box; width:100%; font:inherit; padding:8px; }
+.row { display:flex; gap:8px; margin:10px 0; }
+#status { overflow-wrap:anywhere; font-size:12px; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<h1>Hermes · Chrome</h1>
+<label for="token">Код подключения</label>
+<input id="token" type="password" autocomplete="off" spellcheck="false">
+<label for="port">Локальный порт</label>
+<input id="port" type="number" min="1" max="65535" value="8765">
+<label for="interval">Интервал опроса, сек.</label>
+<input id="interval" type="number" min="2" max="3600" value="60">
+<div class="row"><button id="start">Старт</button><button id="stop">Стоп</button></div>
+<p id="status" role="status">Остановлено.</p>
+<script src="popup.js"></script>
+</body>
+</html>
