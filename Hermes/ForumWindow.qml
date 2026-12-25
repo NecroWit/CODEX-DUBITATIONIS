@@ -38,6 +38,23 @@ ApplicationWindow {
             font.bold: true
         }
 
+        Loader {
+            Layout.fillWidth: true
+            active: !forum.localTrial && forum.chromeHandoff !== null
+            sourceComponent: RowLayout {
+                Label { text: "Chrome extension · port " + forum.chromeHandoff.port }
+                Button {
+                    text: "Copy pairing code"
+                    onClicked: forum.chromeHandoff.copyPairingCode()
+                }
+                Label {
+                    text: "Paste into extension and Start once."
+                    Layout.fillWidth: true
+                    wrapMode: Text.Wrap
+                }
+            }
+        }
+
         RowLayout {
             Layout.fillWidth: true
             Label { text: "Task AID" }

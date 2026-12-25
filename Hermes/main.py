@@ -12,6 +12,7 @@ from PySide6.QtQml import QQmlApplicationEngine
 
 from background_operation import BackgroundOperation
 from chrome_handoff import ChromeHandoff
+from Chrome.transport import DEFAULT_PORT
 from composition import create_external_orchestrator, create_local_orchestrator
 from forum_controller import ForumController
 from ollama_client import OllamaClient
@@ -126,8 +127,8 @@ def main():
     registry_error = ""
     handoff = ChromeHandoff(
         settings["forum"]["chrome_timeout_seconds"],
-        settings["forum"]["chrome_executable"],
         settings["forum"]["kd_prompt"],
+        port=settings["forum"].get("chrome_port", DEFAULT_PORT),
     )
     local_trial = settings["forum"]["mode"] == "local_trial"
     try:

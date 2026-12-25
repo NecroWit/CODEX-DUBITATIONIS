@@ -1,6 +1,9 @@
 """Headless desktop integration against the same mock HTTP API."""
 
 import os
+import http.client
+import json
+import socket
 import logging
 import tempfile
 import unittest
@@ -273,7 +276,11 @@ class DesktopTests(unittest.TestCase):
             url = "https://chatgpt.com/c/example"
             settings["forum"]["bindings"] = {AID_A: {"adapter": "chrome", "url": url}}
             settings = load_forum_settings(settings, root)
-            handoff = ChromeHandoff(5, "chrome.exe", "KD")
+            with socket.socket() as reservation:
+                reservation.bind(("127.0.0.1", 0))
+                port = reservation.getsockname()[1]
+            with patch.dict(os.environ, {"HERMES_CHROME_TOKEN": "test-code"}):
+                handoff = ChromeHandoff(10, "KD", port=port)
             forum = ForumController(create_external_orchestrator(settings, handoff.exchange),
                                     settings["aletheons"], root / "test.log",
                                     local_trial=False, chrome_handoff=handoff)
@@ -298,10 +305,37 @@ class DesktopTests(unittest.TestCase):
                 self.assertEqual(handoff.aid, AID_A)
                 self.assertEqual(handoff.url, url)
                 self.assertEqual(yaml.safe_load(handoff.outgoing)["content"], "Chrome test")
-                with patch("chrome_handoff.open_chrome") as launch:
-                    handoff.copyAndOpen()
-                    launch.assert_called_once_with(url, "chrome.exe")
-                    self.assertEqual(QGuiApplication.clipboard().text(), handoff.outgoing)
+                handoff.copyPairingCode()
+                self.assertEqual(QGuiApplication.clipboard().text(), "test-code")
+                self.assertEqual(handoff.port, port)
+                outgoing = handoff.outgoing
+                self.assertFalse(handoff.payloadClaimed)
+
+                def poll(path, body):
+                    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=2)
+                    try:
+                        connection.request("POST", path, json.dumps(body), {
+                            "Authorization": "Bearer test-code", "Content-Type": "application/json"
+                        })
+                        reply = connection.getresponse()
+                        self.assertEqual(reply.status, 200)
+                        return json.loads(reply.read())
+                    finally:
+                        connection.close()
+
+                deadline = time.monotonic() + 3
+                while True:
+                    try:
+                        target = poll("/target", {})
+                        break
+                    except ConnectionRefusedError:
+                        if time.monotonic() >= deadline:
+                            self.fail("Chrome transport did not start.")
+                        time.sleep(0.02)
+                self.assertEqual(target, {"aid": AID_A, "url": url})
+                payload = poll("/probe", {"url": url})
+                self.assertEqual(payload["akf"], outgoing)
+                wait_for(lambda: handoff.payloadClaimed)
                 response = yaml.safe_dump({
                     "schema_version": "0.2", "id": "contribution:test:chrome",
                     "revision": 1, "type": "contribution", "content": "Chrome response",

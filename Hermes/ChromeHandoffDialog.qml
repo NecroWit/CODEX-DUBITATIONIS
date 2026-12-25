@@ -26,7 +26,9 @@ Dialog {
             textFormat: Text.PlainText
         }
         Label {
-            text: "Copy the request, open the registered chat, paste and send it. Ask for raw AKF YAML, then copy the response and paste it below."
+            text: handoff.payloadClaimed
+                  ? "The extension claimed the payload. Check the target chat, then paste its AKF response below."
+                  : "Waiting for the Chrome extension. Keep the exact target chat open and the extension started."
             Layout.fillWidth: true
             wrapMode: Text.Wrap
         }
@@ -40,15 +42,6 @@ Dialog {
                 selectByMouse: true
                 wrapMode: TextEdit.Wrap
             }
-        }
-        Button { text: "Copy request and open Chrome"; onClicked: handoff.copyAndOpen() }
-        Label {
-            text: handoff.error
-            visible: text.length > 0
-            color: "red"
-            Layout.fillWidth: true
-            wrapMode: Text.Wrap
-            textFormat: Text.PlainText
         }
         Label { text: "Response AKF"; font.bold: true }
         ScrollView {
@@ -69,7 +62,7 @@ Dialog {
             Button {
                 text: "Return AKF"
                 objectName: "chromeReturnAkf"
-                enabled: response.text.trim().length > 0
+                enabled: handoff.payloadClaimed && response.text.trim().length > 0
                 onClicked: handoff.submit(response.text)
             }
         }
