@@ -1,7 +1,10 @@
 """Hermes desktop entry point."""
 
+import logging
 import sys
 from pathlib import Path
+
+import yaml
 
 from PySide6.QtCore import QObject, Property, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication
@@ -12,7 +15,7 @@ from composition import create_local_orchestrator
 from forum_controller import ForumController
 from ollama_client import OllamaClient
 from session_log import configure_logging
-from settings import load_settings
+from settings import load_forum_settings, load_settings
 
 
 class HermesController(QObject):
@@ -119,10 +122,18 @@ def main():
     client = OllamaClient(settings["ollama"]["url"])
     controller = HermesController(client, settings["ollama"]["model"])
     log_path = configure_logging()
+    registry_error = ""
+    try:
+        forum_settings = load_forum_settings(settings)
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
+        registry_error = f"Cannot load AID registry: {exc}"
+        logging.getLogger(__name__).error(registry_error)
+        forum_settings = {**settings, "aletheons": []}
     forum = ForumController(
-        create_local_orchestrator(settings, client),
-        [participant["aid"] for participant in settings["aletheons"]],
+        create_local_orchestrator(forum_settings, client),
+        forum_settings["aletheons"],
         log_path,
+        registry_error,
     )
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("hermes", controller)

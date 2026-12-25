@@ -17,13 +17,17 @@ class ForumController(QObject):
     stateChanged = Signal()
     logChanged = Signal()
 
-    def __init__(self, execution: Orchestrator, aids: list[str], log_path: Path):
+    def __init__(self, execution: Orchestrator, participants: list[dict], log_path: Path, registry_error: str = ""):
         super().__init__()
         self._execution = execution
-        self._aids = aids
+        self._participants = [
+            {"aid": p["aid"], "label": f'{p["modus"]} · {p["aid"]}'}
+            for p in participants
+        ]
+        self._aids = {p["aid"] for p in participants}
         self._log_path = log_path
         self._log = ""
-        self._status = "Select a trial AID and submit a task."
+        self._status = registry_error or "Select a registered address for the local routing trial."
         self._busy = False
         self._first = ""
         self._first_aid = ""
@@ -37,9 +41,9 @@ class ForumController(QObject):
         self._log_timer.start()
         self._refresh_log()
 
-    @Property("QStringList", constant=True)
-    def aids(self):
-        return self._aids
+    @Property("QVariantList", constant=True)
+    def participants(self):
+        return self._participants
 
     @Property(str, constant=True)
     def logPath(self):

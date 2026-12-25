@@ -4,19 +4,19 @@ from akf import create_task, inspect_relation, inspect_result
 from composition import create_local_orchestrator
 from ollama_client import OllamaClient
 from session_log import configure_logging
-from settings import load_settings
+from settings import load_forum_settings, load_settings
 
 
 def main() -> None:
     log_path = configure_logging()
-    settings = load_settings()
+    settings = load_forum_settings(load_settings())
     model = settings["ollama"]["model"]
     client = OllamaClient(settings["ollama"]["url"])
     if model not in client.list_models():
         raise RuntimeError(f"Ollama model not installed: {model}")
     participants = settings["aletheons"]
     if len(participants) < 2:
-        raise ValueError("Configure at least two distinct trial AIDs.")
+        raise ValueError("At least two distinct registered AIDs are required.")
     aid_a, aid_b = participants[0]["aid"], participants[1]["aid"]
     execution = create_local_orchestrator(settings, client)
 

@@ -1,6 +1,7 @@
 """Assemble the orchestration components using external settings."""
 
 from collections.abc import Mapping
+import logging
 
 from aletheon_port import AletheonPort
 from ollama_aletheon import OllamaAletheon
@@ -8,6 +9,8 @@ from ollama_client import OllamaClient
 from orchestrator import Orchestrator
 from router import Router
 from scheduler import Scheduler
+
+logger = logging.getLogger(__name__)
 
 
 def create_orchestrator(
@@ -33,6 +36,8 @@ def create_local_orchestrator(settings: dict, client: OllamaClient) -> Orchestra
         aid = participant["aid"]
         if aid in ports:
             raise ValueError(f"Duplicate trial AID: {aid}")
+        logger.info("Local trial port: AID=%s modus=%s model=%s restored_memory=false",
+                    aid, participant["modus"], settings["ollama"]["model"])
         ports[aid] = OllamaAletheon(
             client, settings["ollama"]["model"], aid, participant["modus"],
             participant["kd_prompt"],

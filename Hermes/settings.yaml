@@ -2,14 +2,7 @@ ollama:
   url: http://127.0.0.1:11434
   model: qwen3:4b-instruct-2507-q4_K_M
 
-# These AIDs are local test fixtures, not issued or registered identities.
-# The manual UI does not schedule KD; explicit activation is through delivery.
-aletheons:
-  - aid: "00000000-0000-7000-8000-000000000001"
-    modus: trial
-    trial_only: true
-    kd_prompt: Reflect on intellectual cooperation.
-  - aid: "00000000-0000-7000-8000-000000000002"
-    modus: trial
-    trial_only: true
-    kd_prompt: Reflect on intellectual cooperation.
+# Local routing trial only; participants are read from context/v0.3/shared.yaml.
+# No personal memory is restored or published.
+forum:
+  kd_prompt: Reflect on intellectual cooperation.

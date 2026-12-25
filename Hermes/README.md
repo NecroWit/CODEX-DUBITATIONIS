@@ -15,7 +15,7 @@ In PyCharm, run `main.py` with the `Hermes` directory as the working directory. 
 3. Select a different AID and click **Send AKF for analysis**.
 4. Inspect the two raw model responses side by side and the session log below.
 
-Both steps use the same configured Ollama model through separate conversation histories. The default participants in `settings.yaml` use two explicit trial-only AIDs; they are not registered Aletheon identities and do not restore personal memory. The task is encoded as AKF YAML using the existing format. The first response is forwarded unchanged, even if the basic AKF diagnostics find a problem.
+Both steps use the same configured Ollama model through separate conversation histories. Participants are read from the local checkout of `context/v0.3/shared.yaml` and their matching individual identity metadata. The selectors display the current modus and AID. Addresses are registered, but the model instances are local trial stand-ins: they do not restore or publish personal memory and are not the original participants. Update the checkout and restart Hermes to refresh the list. The task is encoded as AKF YAML using the existing format. The first response is forwarded unchanged, even if the basic AKF diagnostics find a problem.
 
 The session log includes raw AKF, AIDs, delivery and activation events, timings, payload sizes and SHA-256 hashes, model and provider token counts when available, and errors. It is also saved locally under `Hermes/logs/`, which is excluded from Git. AKF diagnostics are not full schema validation and do not control delivery.
 

@@ -23,7 +23,7 @@ ApplicationWindow {
         spacing: 10
 
         Label {
-            text: "Local trial AIDs (not registered identities)"
+            text: "Registered AIDs — local routing trial (no restored memory)"
             font.bold: true
         }
 
@@ -32,8 +32,11 @@ ApplicationWindow {
             Label { text: "Task AID" }
             ComboBox {
                 id: taskAid
+                objectName: "taskAidSelector"
                 Layout.fillWidth: true
-                model: forum.aids
+                model: forum.participants
+                textRole: "label"
+                valueRole: "aid"
                 enabled: !forum.busy
             }
             Button {
@@ -41,7 +44,7 @@ ApplicationWindow {
                 text: "Send task"
                 enabled: hermes.connected && !hermes.busy && !forum.busy
                          && taskAid.currentIndex >= 0 && task.text.trim().length > 0
-                onClicked: forum.submitTask(taskAid.currentText, task.text)
+                onClicked: forum.submitTask(taskAid.currentValue, task.text)
             }
         }
 
@@ -62,8 +65,11 @@ ApplicationWindow {
             Label { text: "Analysis AID" }
             ComboBox {
                 id: analysisAid
+                objectName: "analysisAidSelector"
                 Layout.fillWidth: true
-                model: forum.aids
+                model: forum.participants
+                textRole: "label"
+                valueRole: "aid"
                 Component.onCompleted: if (count > 1) currentIndex = 1
                 enabled: !forum.busy
             }
@@ -73,8 +79,8 @@ ApplicationWindow {
                 enabled: hermes.connected && !hermes.busy && !forum.busy
                          && analysisAid.currentIndex >= 0
                          && forum.firstAkf.length > 0
-                         && analysisAid.currentText !== forum.firstAid
-                onClicked: forum.sendForAnalysis(analysisAid.currentText)
+                         && analysisAid.currentValue !== forum.firstAid
+                onClicked: forum.sendForAnalysis(analysisAid.currentValue)
             }
         }
 

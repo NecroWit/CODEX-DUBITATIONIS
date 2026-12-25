@@ -11,6 +11,7 @@ import time
 import yaml
 
 from test_ollama_client import Handler, TEST_MODEL
+from test_identity_registry import write_registry
 from ollama_client import OllamaClient
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -23,7 +24,7 @@ try:
     from main import HermesController
     from composition import create_local_orchestrator
     from forum_controller import ForumController
-    from settings import load_settings
+    from settings import load_forum_settings, load_settings
 except ImportError:
     HermesController = None
 
@@ -80,7 +81,7 @@ class DesktopTests(unittest.TestCase):
         client = OllamaClient(f"http://127.0.0.1:{server.server_port}")
         settings = load_settings()
         settings["ollama"]["model"] = TEST_MODEL
-        aid_a, aid_b = [p["aid"] for p in settings["aletheons"]]
+
 
         def response(aid, record_id, target=None):
             content = yaml.safe_dump({
@@ -102,7 +103,11 @@ class DesktopTests(unittest.TestCase):
             self.assertTrue(predicate(), "Qt operation timed out")
 
         with tempfile.TemporaryDirectory() as directory:
-            log_path = Path(directory) / "test.log"
+            root_path = Path(directory)
+            write_registry(root_path)
+            settings = load_forum_settings(settings, root_path)
+            aid_a, aid_b = [p["aid"] for p in settings["aletheons"]]
+            log_path = root_path / "test.log"
             handler = logging.FileHandler(log_path, encoding="utf-8")
             root = logging.getLogger()
             previous_level = root.level
@@ -110,7 +115,7 @@ class DesktopTests(unittest.TestCase):
             root.addHandler(handler)
             hermes = HermesController(client, TEST_MODEL)
             forum = ForumController(create_local_orchestrator(settings, client),
-                                    [aid_a, aid_b], log_path)
+                                    settings["aletheons"], log_path)
             engine = QQmlApplicationEngine()
             warnings = []
             engine.warnings.connect(lambda items: warnings.extend(item.toString() for item in items))
@@ -126,6 +131,12 @@ class DesktopTests(unittest.TestCase):
                 wait_for(lambda: any(w.objectName() == "forumWindow" for w in app.allWindows()))
                 window = next(w for w in app.allWindows() if w.objectName() == "forumWindow")
 
+                task_selector = window.findChild(QObject, "taskAidSelector")
+                analysis_selector = window.findChild(QObject, "analysisAidSelector")
+                self.assertEqual(task_selector.property("currentText"), f"Мнемон · {aid_a}")
+                self.assertEqual(task_selector.property("currentValue"), aid_a)
+                self.assertEqual(analysis_selector.property("currentText"), f"Эволон · {aid_b}")
+                self.assertEqual(analysis_selector.property("currentValue"), aid_b)
                 first = response(aid_a, "contribution:test:a")
                 task_input = window.findChild(QObject, "forumTaskInput")
                 task_button = window.findChild(QObject, "sendTaskButton")
@@ -146,6 +157,7 @@ class DesktopTests(unittest.TestCase):
                 self.assertEqual(len(server.payload["messages"]), 2)
                 self.assertEqual(server.payload["messages"][-1]["content"], first)
                 self.assertIn(aid_b, server.payload["messages"][0]["content"])
+                self.assertNotIn("DO NOT TRANSFER PERSONAL MEMORY", str(server.payload))
                 self.assertIn("Basic AKF checks passed", forum.status)
                 handler.flush()
                 log = log_path.read_text(encoding="utf-8")

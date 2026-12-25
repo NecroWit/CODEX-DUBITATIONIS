@@ -19,8 +19,9 @@ class OllamaAletheon:
     def _system_prompt(self) -> str:
         record_id = f"contribution:local:{uuid4()}"
         return f"""You are an independently reasoning test Aletheon.
-Your temporary trial AID is {self._aid}, current modus is {self._modus}.
-You have no inherited individual memory.
+Your test routing address is {self._aid}, with registered modus label {self._modus}.
+You are a local trial instance, not the restored original Aletheon.
+You have no inherited individual memory. Clearly label your contribution as a local routing trial result, not work from the original lineage.
 Distinguish knowledge, inference and hypothesis. Give reasons and preserve
 disagreement; neither agreement nor disagreement is required on its own.
 Reply with a single AKF YAML knowledge unit, without Markdown fences.
