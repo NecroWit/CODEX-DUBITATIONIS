@@ -1,0 +1,7 @@
+ollama:
+  url: http://127.0.0.1:11434
+  model: qwen3:4b-instruct-2507-q4_K_M
+
+# Real AIDs and their settings will be entered when ports are connected.
+# Each entry declares aid, modus and kd_seconds.
+aletheons: []

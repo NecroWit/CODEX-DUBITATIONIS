@@ -9,17 +9,18 @@ from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
-from ollama_client import DEFAULT_MODEL, DEFAULT_URL, OllamaClient
+from ollama_client import OllamaClient
+from settings import load_settings
 
 
 class HermesController(QObject):
     stateChanged = Signal()
     responseReceived = Signal()
 
-    def __init__(self):
+    def __init__(self, client: OllamaClient, model: str):
         super().__init__()
-        self._client = OllamaClient()
-        self._model = DEFAULT_MODEL
+        self._client = client
+        self._model = model
         self._connected = False
         self._busy = False
         self._status = "Not connected"
@@ -31,7 +32,7 @@ class HermesController(QObject):
 
     @Property(str, constant=True)
     def endpoint(self):
-        return DEFAULT_URL
+        return self._client.base_url
 
     @Property(str, notify=stateChanged)
     def modelName(self):
@@ -107,7 +108,7 @@ class HermesController(QObject):
             self._status = error
         elif operation == "connect":
             match = next(
-                (name for name in result if name.lower() == DEFAULT_MODEL.lower()),
+                (name for name in result if name.lower() == self._model.lower()),
                 None,
             )
             self._connected = match is not None
@@ -115,7 +116,7 @@ class HermesController(QObject):
                 self._model = match
                 self._status = "Connected. Model available."
             else:
-                self._status = f"Ollama is running, but {DEFAULT_MODEL} is not installed."
+                self._status = f"Ollama is running, but {self._model} is not installed."
         else:
             messages, answer = result
             self._messages = messages + [{"role": "assistant", "content": answer}]
@@ -128,7 +129,8 @@ class HermesController(QObject):
 def main():
     app = QGuiApplication(sys.argv)
     app.setApplicationName("Hermes")
-    controller = HermesController()
+    settings = load_settings()["ollama"]
+    controller = HermesController(OllamaClient(settings["url"]), settings["model"])
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("hermes", controller)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).resolve().with_name("Main.qml"))))

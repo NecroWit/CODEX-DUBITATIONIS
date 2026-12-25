@@ -3,7 +3,9 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
-from ollama_client import DEFAULT_MODEL, OllamaClient, OllamaError
+from ollama_client import OllamaClient, OllamaError
+
+TEST_MODEL = "test-model"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -20,7 +22,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/tags":
-            self.respond({"models": [{"name": DEFAULT_MODEL}]})
+            self.respond({"models": [{"name": TEST_MODEL}]})
         else:
             self.respond({"error": "Not found"}, 404)
 
@@ -49,7 +51,7 @@ class OllamaClientTests(unittest.TestCase):
         self.thread.join()
 
     def test_list_models(self):
-        self.assertEqual(self.client.list_models(), [DEFAULT_MODEL])
+        self.assertEqual(self.client.list_models(), [TEST_MODEL])
 
     def test_chat_sends_history_and_returns_content(self):
         messages = [
@@ -57,9 +59,9 @@ class OllamaClientTests(unittest.TestCase):
             {"role": "assistant", "content": "First response"},
             {"role": "user", "content": "Second message"},
         ]
-        self.assertEqual(self.client.chat(DEFAULT_MODEL, messages), "Received.")
+        self.assertEqual(self.client.chat(TEST_MODEL, messages), "Received.")
         self.assertEqual(self.server.payload, {
-            "model": DEFAULT_MODEL, "messages": messages, "stream": False
+            "model": TEST_MODEL, "messages": messages, "stream": False
         })
 
     def test_http_error(self):
@@ -69,4 +71,4 @@ class OllamaClientTests(unittest.TestCase):
     def test_incomplete_response(self):
         self.server.chat_response = {"message": {"content": "partial"}, "done": False}
         with self.assertRaisesRegex(OllamaError, "incomplete"):
-            self.client.chat(DEFAULT_MODEL, [])
+            self.client.chat(TEST_MODEL, [])

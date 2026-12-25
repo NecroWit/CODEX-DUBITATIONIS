@@ -7,7 +7,7 @@ from threading import Thread
 from http.server import ThreadingHTTPServer
 import time
 
-from test_ollama_client import Handler
+from test_ollama_client import Handler, TEST_MODEL
 from ollama_client import OllamaClient
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -34,8 +34,8 @@ class DesktopTests(unittest.TestCase):
         self.addCleanup(server.shutdown)
 
         app = QGuiApplication.instance() or QGuiApplication([])
-        controller = HermesController()
-        controller._client = OllamaClient(f"http://127.0.0.1:{server.server_port}")
+        client = OllamaClient(f"http://127.0.0.1:{server.server_port}")
+        controller = HermesController(client, TEST_MODEL)
         engine = QQmlApplicationEngine()
         warnings = []
         engine.warnings.connect(lambda items: warnings.extend(item.toString() for item in items))

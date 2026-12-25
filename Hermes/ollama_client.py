@@ -4,16 +4,12 @@ import json
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
-DEFAULT_URL = "http://127.0.0.1:11434"
-DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
-
-
 class OllamaError(RuntimeError):
     """An unsuccessful Ollama request."""
 
 
 class OllamaClient:
-    def __init__(self, base_url: str = DEFAULT_URL):
+    def __init__(self, base_url: str):
         self.base_url = base_url.rstrip("/")
         self._opener = build_opener(ProxyHandler({}))
 
