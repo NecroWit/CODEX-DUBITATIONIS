@@ -1,7 +1,7 @@
 """In-process delivery by AID or current modus; payloads are opaque."""
 
 from dataclasses import dataclass
-from queue import Queue
+from queue import Empty, Queue
 
 import yaml
 
@@ -61,3 +61,11 @@ class Router:
         for aid in recipients:
             self._recipients[aid].inbox.put(payload)
         return recipients
+
+    def receive(self, aid: str) -> str | None:
+        """Take the next delivery for this AID without blocking."""
+        inbox = self._recipients[aid].inbox
+        try:
+            return inbox.get_nowait()
+        except Empty:
+            return None
