@@ -23,6 +23,10 @@ class Orchestrator:
         self._router = router
         self._ports = ports
 
+    def has_port(self, aid: str) -> bool:
+        """Whether an activation method is configured; not a connectivity check."""
+        return aid in self._ports
+
     def activate_due(self) -> dict[str, str]:
         return {aid: self._activate(aid, None) for aid in self._scheduler.due()}
 

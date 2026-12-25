@@ -4,6 +4,7 @@ from collections.abc import Mapping
 import logging
 
 from aletheon_port import AletheonPort
+from http_aletheon import HttpAletheon
 from ollama_aletheon import OllamaAletheon
 from ollama_client import OllamaClient
 from orchestrator import Orchestrator
@@ -43,3 +44,20 @@ def create_local_orchestrator(settings: dict, client: OllamaClient) -> Orchestra
             participant["kd_prompt"],
         )
     return create_orchestrator(settings, Router(), ports)
+
+
+def create_external_orchestrator(settings: dict) -> Orchestrator:
+    """Bind known AIDs to external activation ports without contacting them."""
+    participants = {p["aid"]: p for p in settings["aletheons"]}
+    bindings = settings["forum"]["bindings"]
+    ports: dict[str, AletheonPort] = {}
+    for aid, binding in bindings.items():
+        if aid not in participants:
+            raise ValueError(f"Activation binding for unregistered AID: {aid}")
+        ports[aid] = HttpAletheon(
+            aid, binding["url"], settings["forum"]["timeout_seconds"],
+            binding.get("token_env"),
+        )
+    # An identity in the registry is not necessarily a reachable execution target.
+    bound = [p for p in participants.values() if p["aid"] in ports]
+    return create_orchestrator({**settings, "aletheons": bound}, Router(), ports)
