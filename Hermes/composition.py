@@ -1,9 +1,10 @@
 """Assemble the orchestration components using external settings."""
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 import logging
 
 from aletheon_port import AletheonPort
+from chrome_aletheon import ChromeAletheon
 from http_aletheon import HttpAletheon
 from ollama_aletheon import OllamaAletheon
 from ollama_client import OllamaClient
@@ -46,7 +47,9 @@ def create_local_orchestrator(settings: dict, client: OllamaClient) -> Orchestra
     return create_orchestrator(settings, Router(), ports)
 
 
-def create_external_orchestrator(settings: dict) -> Orchestrator:
+def create_external_orchestrator(
+    settings: dict, chrome_exchange: Callable[[str, str, str | None], str] | None = None
+) -> Orchestrator:
     """Bind known AIDs to external activation ports without contacting them."""
     participants = {p["aid"]: p for p in settings["aletheons"]}
     bindings = settings["forum"]["bindings"]
@@ -54,10 +57,18 @@ def create_external_orchestrator(settings: dict) -> Orchestrator:
     for aid, binding in bindings.items():
         if aid not in participants:
             raise ValueError(f"Activation binding for unregistered AID: {aid}")
-        ports[aid] = HttpAletheon(
-            aid, binding["url"], settings["forum"]["timeout_seconds"],
-            binding.get("token_env"),
-        )
+        adapter = binding.get("adapter", "http")
+        if adapter == "chrome":
+            if chrome_exchange is None:
+                raise ValueError("Chrome handoff is unavailable.")
+            ports[aid] = ChromeAletheon(aid, binding["url"], chrome_exchange)
+        elif adapter == "http":
+            ports[aid] = HttpAletheon(
+                aid, binding["url"], settings["forum"]["timeout_seconds"],
+                binding.get("token_env"),
+            )
+        else:
+            raise ValueError(f"Unknown activation adapter: {adapter}")
     # An identity in the registry is not necessarily a reachable execution target.
     bound = [p for p in participants.values() if p["aid"] in ports]
     return create_orchestrator({**settings, "aletheons": bound}, Router(), ports)
