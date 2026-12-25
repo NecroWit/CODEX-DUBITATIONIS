@@ -23,7 +23,8 @@ ApplicationWindow {
         spacing: 10
 
         Label {
-            text: "Registered AIDs — local routing trial (no restored memory)"
+            text: forum.localTrial ? "Registered AIDs — local routing trial (no restored memory)"
+                                   : "Registered AIDs — on-demand external activation"
             font.bold: true
         }
 
@@ -42,8 +43,9 @@ ApplicationWindow {
             Button {
                 objectName: "sendTaskButton"
                 text: "Send task"
-                enabled: hermes.connected && !hermes.busy && !forum.busy
-                         && taskAid.currentIndex >= 0 && task.text.trim().length > 0
+                enabled: (!forum.localTrial || hermes.connected) && !hermes.busy && !forum.busy
+                         && taskAid.currentIndex >= 0 && forum.canActivate(taskAid.currentValue)
+                         && task.text.trim().length > 0
                 onClicked: forum.submitTask(taskAid.currentValue, task.text)
             }
         }
@@ -76,8 +78,8 @@ ApplicationWindow {
             Button {
                 objectName: "sendAnalysisButton"
                 text: "Send AKF for analysis"
-                enabled: hermes.connected && !hermes.busy && !forum.busy
-                         && analysisAid.currentIndex >= 0
+                enabled: (!forum.localTrial || hermes.connected) && !hermes.busy && !forum.busy
+                         && analysisAid.currentIndex >= 0 && forum.canActivate(analysisAid.currentValue)
                          && forum.firstAkf.length > 0
                          && analysisAid.currentValue !== forum.firstAid
                 onClicked: forum.sendForAnalysis(analysisAid.currentValue)

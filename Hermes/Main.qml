@@ -40,7 +40,7 @@ ApplicationWindow {
             Button {
                 objectName: "openForumButton"
                 text: "Forum"
-                enabled: hermes.connected && !hermes.busy
+                enabled: !hermes.busy
                 onClicked: {
                     forumLoader.active = true
                     if (forumLoader.item) {

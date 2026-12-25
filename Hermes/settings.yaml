@@ -2,7 +2,15 @@ ollama:
   url: http://127.0.0.1:11434
   model: qwen3:4b-instruct-2507-q4_K_M
 
-# Local routing trial only; participants are read from context/v0.3/shared.yaml.
-# No personal memory is restored or published.
+# Participants are read from context/v0.3/shared.yaml.
+# Activation bindings are operational settings, not identity records.
 forum:
+  mode: external  # Set local_trial explicitly to repeat the Ollama experiment.
+  timeout_seconds: 180
+  bindings: {}
+  # Example: configure an existing endpoint under its registered AID.
+  # bindings:
+  #   "01a1e5e5-ac92-7920-8f17-0058fd4648d6":
+  #     url: http://127.0.0.1:8765/activate
+  #     token_env: ALETHEON_ACTIVATION_TOKEN  # optional
   kd_prompt: Reflect on intellectual cooperation.

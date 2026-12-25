@@ -10,14 +10,52 @@ In PyCharm, run `main.py` with the `Hermes` directory as the working directory. 
 
 ## Manual Forum exchange by AID
 
-1. Run `main.py`, wait for Ollama to connect, and click **Forum**.
-2. Select the first AID, enter a task, and click **Send task**.
-3. Select a different AID and click **Send AKF for analysis**.
-4. Inspect the two raw model responses side by side and the session log below.
+Forum defaults to external, on-demand activation. The registry supplies AIDs
+and modus labels, not execution addresses. Configure only already existing
+external endpoints in `settings.yaml`, then restart Hermes:
 
-Both steps use the same configured Ollama model through separate conversation histories. Participants are read from the local checkout of `context/v0.3/shared.yaml` and their matching individual identity metadata. The selectors display the current modus and AID. Addresses are registered, but the model instances are local trial stand-ins: they do not restore or publish personal memory and are not the original participants. Update the checkout and restart Hermes to refresh the list. The task is encoded as AKF YAML using the existing format. The first response is forwarded unchanged, even if the basic AKF diagnostics find a problem.
+```yaml
+forum:
+  mode: external
+  timeout_seconds: 180
+  bindings:
+    "01a1e5e5-ac92-7920-8f17-0058fd4648d6":
+      url: http://127.0.0.1:8765/activate
+      # token_env: ALETHEON_ACTIVATION_TOKEN
+  kd_prompt: Reflect on intellectual cooperation.
+```
 
-The session log includes raw AKF, AIDs, delivery and activation events, timings, payload sizes and SHA-256 hashes, model and provider token counts when available, and errors. It is also saved locally under `Hermes/logs/`, which is excluded from Git. AKF diagnostics are not full schema validation and do not control delivery.
+The example address is illustrative, not a deployed endpoint. Keep credentials
+in environment variables, not Git. The registry remains unchanged. Unbound
+AIDs are visible but cannot be activated; Hermes neither creates nor restores
+their instances. It never falls back to a local model in external mode.
+
+### External activation transport
+
+The external application, which owns its own Aletheon context, implements:
+
+- HTTP `POST` to the configured URL, `Content-Type: application/yaml; charset=utf-8`.
+- Headers `X-Aletheon-AID` (registered destination) and `X-Aletheon-Trigger`
+  (`AKF` or `KD`). The endpoint is responsible for checking the AID and
+  activating the correct instance.
+- AKF activation: original UTF-8 YAML bytes as the request body. KD activation:
+  empty body. Reply with HTTP 200 and the resulting UTF-8 AKF as the response
+  body. This is a transport convention, not a modification of AKF.
+- HTTPS is required for non-loopback URLs. Optional Bearer token comes from
+  the specified environment variable. The connection is opened on activation
+  and closed afterward; no polling, retries, redirects or keepalives.
+
+Run `main.py` and open **Forum**, independently of Ollama. Select a configured
+AID, enter a task and click **Send task**. Select another configured AID and
+click **Send AKF for analysis**. The first response is forwarded unchanged,
+even if basic AKF diagnostics detect a problem. The raw replies and technical
+log remain visible; logs are saved under `Hermes/logs/` and excluded from Git.
+
+This adapter requires a real externally operated activation endpoint. It does
+not connect to a consumer web chat URL or create provider sessions. The prior
+local experiment is still available by explicitly setting `mode: local_trial`
+and running Ollama; its separate trial conversations do not restore or publish
+personal memory.
 
 ## Command-line AID delivery trial
 

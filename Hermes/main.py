@@ -11,7 +11,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 from background_operation import BackgroundOperation
-from composition import create_local_orchestrator
+from composition import create_external_orchestrator, create_local_orchestrator
 from forum_controller import ForumController
 from ollama_client import OllamaClient
 from session_log import configure_logging
@@ -123,17 +123,26 @@ def main():
     controller = HermesController(client, settings["ollama"]["model"])
     log_path = configure_logging()
     registry_error = ""
+    local_trial = settings["forum"]["mode"] == "local_trial"
     try:
         forum_settings = load_forum_settings(settings)
+        if local_trial:
+            execution = create_local_orchestrator(forum_settings, client)
+        elif settings["forum"]["mode"] == "external":
+            execution = create_external_orchestrator(forum_settings)
+        else:
+            raise ValueError("Unknown Forum mode.")
     except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
-        registry_error = f"Cannot load AID registry: {exc}"
+        registry_error = f"Cannot configure Forum: {exc}"
         logging.getLogger(__name__).error(registry_error)
         forum_settings = {**settings, "aletheons": []}
+        execution = create_external_orchestrator({**forum_settings, "forum": {"bindings": {}}})
     forum = ForumController(
-        create_local_orchestrator(forum_settings, client),
+        execution,
         forum_settings["aletheons"],
         log_path,
         registry_error,
+        local_trial,
     )
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("hermes", controller)

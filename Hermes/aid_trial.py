@@ -9,7 +9,9 @@ from settings import load_forum_settings, load_settings
 
 def main() -> None:
     log_path = configure_logging()
-    settings = load_forum_settings(load_settings())
+    settings = load_settings()
+    settings["forum"]["mode"] = "local_trial"
+    settings = load_forum_settings(settings)
     model = settings["ollama"]["model"]
     client = OllamaClient(settings["ollama"]["url"])
     if model not in client.list_models():

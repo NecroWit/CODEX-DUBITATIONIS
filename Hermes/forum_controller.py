@@ -17,17 +17,22 @@ class ForumController(QObject):
     stateChanged = Signal()
     logChanged = Signal()
 
-    def __init__(self, execution: Orchestrator, participants: list[dict], log_path: Path, registry_error: str = ""):
+    def __init__(self, execution: Orchestrator, participants: list[dict], log_path: Path, registry_error: str = "", local_trial: bool = True):
         super().__init__()
         self._execution = execution
+        self._local_trial = local_trial
         self._participants = [
-            {"aid": p["aid"], "label": f'{p["modus"]} · {p["aid"]}'}
+            {"aid": p["aid"], "label": f'{p["modus"]} · {p["aid"]}'
+             + ("" if execution.has_port(p["aid"]) else " · no endpoint")}
             for p in participants
         ]
-        self._aids = {p["aid"] for p in participants}
+        self._aids = {p["aid"] for p in participants if execution.has_port(p["aid"])}
         self._log_path = log_path
         self._log = ""
-        self._status = registry_error or "Select a registered address for the local routing trial."
+        self._status = registry_error or (
+            "Select a registered address." if self._aids
+            else "No activation endpoints configured. See settings.yaml."
+        )
         self._busy = False
         self._first = ""
         self._first_aid = ""
@@ -40,6 +45,14 @@ class ForumController(QObject):
         self._log_timer.timeout.connect(self._refresh_log)
         self._log_timer.start()
         self._refresh_log()
+
+    @Property(bool, constant=True)
+    def localTrial(self):
+        return self._local_trial
+
+    @Slot(str, result=bool)
+    def canActivate(self, aid):
+        return aid in self._aids
 
     @Property("QVariantList", constant=True)
     def participants(self):

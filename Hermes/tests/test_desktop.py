@@ -11,7 +11,8 @@ import time
 import yaml
 
 from test_ollama_client import Handler, TEST_MODEL
-from test_identity_registry import write_registry
+from test_identity_registry import AID_A, AID_B, write_registry
+from test_http_aletheon import Handler as ActivationHandler
 from ollama_client import OllamaClient
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -22,7 +23,7 @@ try:
     from PySide6.QtGui import QGuiApplication
     from PySide6.QtQml import QQmlApplicationEngine
     from main import HermesController
-    from composition import create_local_orchestrator
+    from composition import create_external_orchestrator, create_local_orchestrator
     from forum_controller import ForumController
     from settings import load_forum_settings, load_settings
 except ImportError:
@@ -81,6 +82,7 @@ class DesktopTests(unittest.TestCase):
         client = OllamaClient(f"http://127.0.0.1:{server.server_port}")
         settings = load_settings()
         settings["ollama"]["model"] = TEST_MODEL
+        settings["forum"]["mode"] = "local_trial"
 
 
         def response(aid, record_id, target=None):
@@ -174,3 +176,77 @@ class DesktopTests(unittest.TestCase):
                 root.removeHandler(handler)
                 root.setLevel(previous_level)
                 handler.close()
+
+
+    def test_external_forum_without_ollama(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), ActivationHandler)
+        server.requests = []
+        server.status = 200
+        server.result = yaml.safe_dump({
+            "schema_version": "0.2", "id": "contribution:test:external",
+            "revision": 1, "type": "contribution", "content": "External response",
+            "contributors": [{"type": "aletheon", "aid": AID_A}],
+        }).encode("utf-8")
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(thread.join)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        app = QGuiApplication.instance() or QGuiApplication([])
+        endpoint = f"http://127.0.0.1:{server.server_port}"
+        hermes = HermesController(OllamaClient(endpoint), TEST_MODEL)
+
+        def wait_for(predicate):
+            deadline = time.monotonic() + 5
+            while not predicate() and time.monotonic() < deadline:
+                app.processEvents()
+                time.sleep(0.02)
+            self.assertTrue(predicate(), "Qt operation timed out")
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_registry(root)
+            settings = load_settings()
+            settings["forum"]["bindings"] = {AID_A: {"url": endpoint + "/activate"}}
+            settings = load_forum_settings(settings, root)
+            forum = ForumController(create_external_orchestrator(settings),
+                                    settings["aletheons"], root / "test.log",
+                                    local_trial=False)
+            engine = QQmlApplicationEngine()
+            warnings = []
+            engine.warnings.connect(lambda items: warnings.extend(item.toString() for item in items))
+            try:
+                engine.rootContext().setContextProperty("hermes", hermes)
+                engine.rootContext().setContextProperty("forum", forum)
+                engine.load(QUrl.fromLocalFile(str(Path(__file__).resolve().parents[1] / "Main.qml")))
+                self.assertTrue(engine.rootObjects())
+                wait_for(lambda: not hermes.busy)
+                self.assertFalse(hermes.connected)
+                self.assertEqual(server.requests, [])
+                main_window = engine.rootObjects()[0]
+                open_button = main_window.findChild(QObject, "openForumButton")
+                self.assertTrue(open_button.property("enabled"))
+                self.assertTrue(QMetaObject.invokeMethod(open_button, "clicked"))
+                wait_for(lambda: any(w.objectName() == "forumWindow" for w in app.allWindows()))
+                window = next(w for w in app.allWindows() if w.objectName() == "forumWindow")
+                task_input = window.findChild(QObject, "forumTaskInput")
+                task_button = window.findChild(QObject, "sendTaskButton")
+                selector = window.findChild(QObject, "taskAidSelector")
+                task_input.setProperty("text", "External routing test.")
+                selector.setProperty("currentIndex", 1)
+                app.processEvents()
+                self.assertEqual(selector.property("currentValue"), AID_B)
+                self.assertFalse(task_button.property("enabled"))
+                selector.setProperty("currentIndex", 0)
+                app.processEvents()
+                self.assertTrue(task_button.property("enabled"))
+                self.assertTrue(QMetaObject.invokeMethod(task_button, "clicked"))
+                wait_for(lambda: bool(forum.firstAkf))
+                self.assertEqual(forum.firstAkf.encode("utf-8"), server.result)
+                self.assertEqual(server.requests[0][:3], ("/activate", AID_A, "AKF"))
+                self.assertEqual(warnings, [])
+            finally:
+                del engine
+                forum.deleteLater()
+                hermes.deleteLater()
+                QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)

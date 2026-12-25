@@ -13,9 +13,11 @@ def load_settings(path: str | Path = Path(__file__).with_name("settings.yaml")) 
 
 
 def load_forum_settings(settings: dict, repository_root: Path = Path(__file__).resolve().parents[1]) -> dict:
-    """Prepare isolated local trial ports at addresses from the canonical registry."""
-    participants = [
-        {**participant, "trial_only": True, "kd_prompt": settings["forum"]["kd_prompt"]}
-        for participant in load_registered_participants(repository_root)
-    ]
+    """Read registered addresses; prepare trial metadata only in local_trial mode."""
+    participants = load_registered_participants(repository_root)
+    if settings["forum"]["mode"] == "local_trial":
+        participants = [
+            {**participant, "trial_only": True, "kd_prompt": settings["forum"]["kd_prompt"]}
+            for participant in participants
+        ]
     return {**settings, "aletheons": participants}
