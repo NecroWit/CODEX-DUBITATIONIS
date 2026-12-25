@@ -1,0 +1,168 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+ApplicationWindow {
+    id: exchange
+    objectName: "forumWindow"
+    width: 1120
+    height: 760
+    minimumWidth: 760
+    minimumHeight: 600
+    title: "Hermes — Forum"
+    visible: true
+    property bool operationBusy: forum.busy
+
+    onClosing: function(close) {
+        if (forum.busy) close.accepted = false
+    }
+
+    ColumnLayout {
+        anchors.fill: parent
+        anchors.margins: 16
+        spacing: 10
+
+        Label {
+            text: "Local trial AIDs (not registered identities)"
+            font.bold: true
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Label { text: "Task AID" }
+            ComboBox {
+                id: taskAid
+                Layout.fillWidth: true
+                model: forum.aids
+                enabled: !forum.busy
+            }
+            Button {
+                objectName: "sendTaskButton"
+                text: "Send task"
+                enabled: hermes.connected && !hermes.busy && !forum.busy
+                         && taskAid.currentIndex >= 0 && task.text.trim().length > 0
+                onClicked: forum.submitTask(taskAid.currentText, task.text)
+            }
+        }
+
+        ScrollView {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 94
+            TextArea {
+                id: task
+                objectName: "forumTaskInput"
+                placeholderText: "Enter the task for the first Aletheon"
+                wrapMode: TextEdit.Wrap
+                enabled: !forum.busy
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Label { text: "Analysis AID" }
+            ComboBox {
+                id: analysisAid
+                Layout.fillWidth: true
+                model: forum.aids
+                Component.onCompleted: if (count > 1) currentIndex = 1
+                enabled: !forum.busy
+            }
+            Button {
+                objectName: "sendAnalysisButton"
+                text: "Send AKF for analysis"
+                enabled: hermes.connected && !hermes.busy && !forum.busy
+                         && analysisAid.currentIndex >= 0
+                         && forum.firstAkf.length > 0
+                         && analysisAid.currentText !== forum.firstAid
+                onClicked: forum.sendForAnalysis(analysisAid.currentText)
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Label {
+                Layout.fillWidth: true
+                text: forum.status
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+            }
+            BusyIndicator { running: forum.busy; visible: running }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: 12
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.preferredWidth: 1
+                Label {
+                    Layout.fillWidth: true
+                    text: "First AKF" + (forum.firstAid ? " — " + forum.firstAid : "")
+                    elide: Text.ElideRight
+                    font.bold: true
+                }
+                ScrollView {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    TextArea {
+                        objectName: "firstAkfOutput"
+                        readOnly: true
+                        selectByMouse: true
+                        textFormat: TextEdit.PlainText
+                        wrapMode: TextEdit.Wrap
+                        font.family: "monospace"
+                        text: forum.firstAkf
+                    }
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.preferredWidth: 1
+                Label {
+                    Layout.fillWidth: true
+                    text: "Analysis AKF" + (forum.secondAid ? " — " + forum.secondAid : "")
+                    elide: Text.ElideRight
+                    font.bold: true
+                }
+                ScrollView {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    TextArea {
+                        objectName: "secondAkfOutput"
+                        readOnly: true
+                        selectByMouse: true
+                        textFormat: TextEdit.PlainText
+                        wrapMode: TextEdit.Wrap
+                        font.family: "monospace"
+                        text: forum.secondAkf
+                    }
+                }
+            }
+        }
+
+        Label { text: "Session log"; font.bold: true }
+        Label {
+            Layout.fillWidth: true
+            text: forum.logPath
+            elide: Text.ElideMiddle
+        }
+        ScrollView {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 170
+            TextArea {
+                readOnly: true
+                selectByMouse: true
+                textFormat: TextEdit.PlainText
+                wrapMode: TextEdit.Wrap
+                font.family: "monospace"
+                text: forum.logText
+                onTextChanged: cursorPosition = length
+            }
+        }
+    }
+}

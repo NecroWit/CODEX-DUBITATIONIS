@@ -1,0 +1,132 @@
+"""Qt presentation controller for explicit task submission and analysis by AID."""
+
+import logging
+from pathlib import Path
+
+from PySide6.QtCore import QObject, Property, QTimer, Signal, Slot
+import yaml
+
+from akf import create_task, inspect_relation, inspect_result
+from background_operation import BackgroundOperation
+from orchestrator import Orchestrator
+
+logger = logging.getLogger(__name__)
+
+
+class ForumController(QObject):
+    stateChanged = Signal()
+    logChanged = Signal()
+
+    def __init__(self, execution: Orchestrator, aids: list[str], log_path: Path):
+        super().__init__()
+        self._execution = execution
+        self._aids = aids
+        self._log_path = log_path
+        self._log = ""
+        self._status = "Select a trial AID and submit a task."
+        self._busy = False
+        self._first = ""
+        self._first_aid = ""
+        self._second = ""
+        self._second_aid = ""
+        self._worker = BackgroundOperation(self)
+        self._worker.completed.connect(self._receive_result)
+        self._log_timer = QTimer(self)
+        self._log_timer.setInterval(500)
+        self._log_timer.timeout.connect(self._refresh_log)
+        self._log_timer.start()
+        self._refresh_log()
+
+    @Property("QStringList", constant=True)
+    def aids(self):
+        return self._aids
+
+    @Property(str, constant=True)
+    def logPath(self):
+        return str(self._log_path)
+
+    @Property(str, notify=logChanged)
+    def logText(self):
+        return self._log
+
+    @Property(bool, notify=stateChanged)
+    def busy(self):
+        return self._busy
+
+    @Property(str, notify=stateChanged)
+    def status(self):
+        return self._status
+
+    @Property(str, notify=stateChanged)
+    def firstAkf(self):
+        return self._first
+
+    @Property(str, notify=stateChanged)
+    def firstAid(self):
+        return self._first_aid
+
+    @Property(str, notify=stateChanged)
+    def secondAkf(self):
+        return self._second
+
+    @Property(str, notify=stateChanged)
+    def secondAid(self):
+        return self._second_aid
+
+    @Slot(str, str, result=bool)
+    def submitTask(self, aid, content):
+        if self._busy or aid not in self._aids or not content.strip():
+            return False
+        self._first = self._second = ""
+        self._first_aid = self._second_aid = ""
+        self._start("task", aid, create_task(content))
+        return True
+
+    @Slot(str, result=bool)
+    def sendForAnalysis(self, aid):
+        if self._busy or aid not in self._aids or aid == self._first_aid or not self._first:
+            return False
+        self._second = self._second_aid = ""
+        self._start("analysis", aid, self._first)
+        return True
+
+    def _start(self, operation, aid, payload):
+        self._busy = True
+        self._status = f"Waiting for {aid}..."
+        self.stateChanged.emit()
+        logger.info("Manual Forum operation: %s target=%s source=%s",
+                    operation, aid, self._first_aid if operation == "analysis" else "human")
+        self._worker.start(operation, lambda: (aid, self._execution.deliver_to_aid(aid, payload)))
+
+    def _receive_result(self, operation, result, error):
+        self._busy = False
+        if error is not None:
+            self._status = error
+            logger.error("Forum operation failed: %s: %s", operation, error)
+        else:
+            aid, payload = result
+            if operation == "task":
+                self._first_aid, self._first = aid, payload
+            else:
+                self._second_aid, self._second = aid, payload
+            try:
+                unit = inspect_result(payload, aid)
+                if operation == "analysis":
+                    inspect_relation(inspect_result(self._first, self._first_aid), unit)
+                self._status = "Response received. Basic AKF checks passed."
+                logger.info("Basic AKF checks passed: AID=%s record=%s", aid, unit["id"])
+            except (ValueError, TypeError, yaml.YAMLError) as exc:
+                self._status = f"Response received. AKF warning: {exc}"
+                logger.warning("Raw response retained: AID=%s AKF warning=%s", aid, exc)
+        self.stateChanged.emit()
+        self._refresh_log()
+
+    @Slot()
+    def _refresh_log(self):
+        try:
+            content = self._log_path.read_text(encoding="utf-8")
+        except OSError as exc:
+            content = f"Cannot read log: {exc}"
+        if content != self._log:
+            self._log = content
+            self.logChanged.emit()

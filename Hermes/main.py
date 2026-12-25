@@ -2,14 +2,16 @@
 
 import sys
 from pathlib import Path
-from queue import Empty, Queue
-from threading import Thread
 
-from PySide6.QtCore import QObject, Property, QTimer, QUrl, Signal, Slot
+from PySide6.QtCore import QObject, Property, QUrl, Signal, Slot
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
+from background_operation import BackgroundOperation
+from composition import create_local_orchestrator
+from forum_controller import ForumController
 from ollama_client import OllamaClient
+from session_log import configure_logging
 from settings import load_settings
 
 
@@ -25,10 +27,8 @@ class HermesController(QObject):
         self._busy = False
         self._status = "Not connected"
         self._messages = []
-        self._results = Queue()
-        self._timer = QTimer(self)
-        self._timer.setInterval(50)
-        self._timer.timeout.connect(self._receive_result)
+        self._worker = BackgroundOperation(self)
+        self._worker.completed.connect(self._receive_result)
 
     @Property(str, constant=True)
     def endpoint(self):
@@ -61,14 +61,7 @@ class HermesController(QObject):
         self._busy = True
         self.stateChanged.emit()
 
-        def run():
-            try:
-                self._results.put((operation, function(), None))
-            except Exception as exc:
-                self._results.put((operation, None, str(exc)))
-
-        Thread(target=run, daemon=True).start()
-        self._timer.start()
+        self._worker.start(operation, function)
 
     @Slot()
     def connectOllama(self):
@@ -95,14 +88,7 @@ class HermesController(QObject):
             self._messages.clear()
             self.stateChanged.emit()
 
-    @Slot()
-    def _receive_result(self):
-        try:
-            operation, result, error = self._results.get_nowait()
-        except Empty:
-            return
-
-        self._timer.stop()
+    def _receive_result(self, operation, result, error):
         self._busy = False
         if error is not None:
             self._status = error
@@ -129,10 +115,18 @@ class HermesController(QObject):
 def main():
     app = QGuiApplication(sys.argv)
     app.setApplicationName("Hermes")
-    settings = load_settings()["ollama"]
-    controller = HermesController(OllamaClient(settings["url"]), settings["model"])
+    settings = load_settings()
+    client = OllamaClient(settings["ollama"]["url"])
+    controller = HermesController(client, settings["ollama"]["model"])
+    log_path = configure_logging()
+    forum = ForumController(
+        create_local_orchestrator(settings, client),
+        [participant["aid"] for participant in settings["aletheons"]],
+        log_path,
+    )
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("hermes", controller)
+    engine.rootContext().setContextProperty("forum", forum)
     engine.load(QUrl.fromLocalFile(str(Path(__file__).resolve().with_name("Main.qml"))))
     if not engine.rootObjects():
         return 1

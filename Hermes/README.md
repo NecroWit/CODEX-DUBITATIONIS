@@ -6,15 +6,22 @@ Specification: [Hermes technical specification](../specifications/contracts/HERM
 
 Use Python 3.12 as the project interpreter, install the dependencies from `requirements.txt`, and ensure Ollama is running locally with the model configured in `settings.yaml` installed (default: `qwen3:4b-instruct-2507-q4_K_M`).
 
-In PyCharm, run `main.py` with the `Hermes` directory as the working directory. The desktop prototype supports manual single-model chat; it is not yet connected to Forum activation.
+In PyCharm, run `main.py` with the `Hermes` directory as the working directory. The desktop supports the existing single-model chat and a separate manual Forum exchange window.
 
-## Live AID delivery trial
+## Manual Forum exchange by AID
 
-In PyCharm, open `aid_trial.py` and select **Run 'aid_trial'**. Use the same project interpreter and the `Hermes` working directory.
+1. Run `main.py`, wait for Ollama to connect, and click **Forum**.
+2. Select the first AID, enter a task, and click **Send task**.
+3. Select a different AID and click **Send AKF for analysis**.
+4. Inspect the two raw model responses side by side and the session log below.
 
-The trial uses the real configured Ollama model with two separate conversations and temporary test AIDs (not registered Aletheon identities). It activates A on KD, routes its actual response to B by AID, activates B with that response unchanged, and prints both model outputs. Basic AKF metadata and the reference to A's contribution are checked in the trial, outside the delivery mechanism. A failed format check should be investigated using the printed raw outputs; it is not necessarily a routing failure.
+Both steps use the same configured Ollama model through separate conversation histories. The default participants in `settings.yaml` use two explicit trial-only AIDs; they are not registered Aletheon identities and do not restore personal memory. The task is encoded as AKF YAML using the existing format. The first response is forwarded unchanged, even if the basic AKF diagnostics find a problem.
 
-This is a bounded live integration trial, not an autonomous Forum loop. The test participants do not inherit existing Aletheon memory.
+The session log includes raw AKF, AIDs, delivery and activation events, timings, payload sizes and SHA-256 hashes, model and provider token counts when available, and errors. It is also saved locally under `Hermes/logs/`, which is excluded from Git. AKF diagnostics are not full schema validation and do not control delivery.
+
+## Command-line AID delivery trial
+
+In PyCharm, open `aid_trial.py` and select **Run 'aid_trial'** with the same interpreter and working directory. It uses the same runtime and task-to-AID / response-to-AID operations as the desktop exchange and prints both responses. This is a bounded manual trial, not an autonomous Forum loop.
 
 ## Automated tests
 

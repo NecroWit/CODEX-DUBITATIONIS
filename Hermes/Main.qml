@@ -13,6 +13,14 @@ ApplicationWindow {
 
     Component.onCompleted: hermes.connectOllama()
 
+    property bool forumBusy: forumLoader.item ? forumLoader.item.operationBusy : false
+
+    Loader {
+        id: forumLoader
+        active: false
+        source: "ForumWindow.qml"
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 18
@@ -30,8 +38,21 @@ ApplicationWindow {
             Item { Layout.fillWidth: true }
 
             Button {
+                objectName: "openForumButton"
+                text: "Forum"
+                enabled: hermes.connected && !hermes.busy
+                onClicked: {
+                    forumLoader.active = true
+                    if (forumLoader.item) {
+                        forumLoader.item.show()
+                        forumLoader.item.raise()
+                    }
+                }
+            }
+
+            Button {
                 text: "Reconnect"
-                enabled: !hermes.busy
+                enabled: !hermes.busy && !window.forumBusy
                 onClicked: hermes.connectOllama()
             }
 
@@ -80,7 +101,7 @@ ApplicationWindow {
             BusyIndicator { running: hermes.busy; visible: running }
             Button {
                 text: "Send"
-                enabled: hermes.connected && !hermes.busy && prompt.text.trim().length > 0
+                enabled: hermes.connected && !hermes.busy && !window.forumBusy && prompt.text.trim().length > 0
                 onClicked: {
                     // Keep the prompt available for retry if the request fails.
                     hermes.send(prompt.text)
