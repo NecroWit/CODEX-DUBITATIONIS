@@ -7,10 +7,12 @@ ollama:
 forum:
   mode: external  # Set local_trial explicitly to repeat the Ollama experiment.
   timeout_seconds: 180
+  chrome_timeout_seconds: 600
+  chrome_executable: ""  # Optional absolute path to chrome.exe.
   bindings: {}
   # Example: configure an existing endpoint under its registered AID.
   # bindings:
   #   "01a1e5e5-ac92-7920-8f17-0058fd4648d6":
-  #     url: http://127.0.0.1:8765/activate
-  #     token_env: ALETHEON_ACTIVATION_TOKEN  # optional
+  #     adapter: chrome
+  #     url: https://chatgpt.com/c/<existing-conversation-id>
   kd_prompt: Reflect on intellectual cooperation.

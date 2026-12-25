@@ -11,6 +11,7 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 
 from background_operation import BackgroundOperation
+from chrome_handoff import ChromeHandoff
 from composition import create_external_orchestrator, create_local_orchestrator
 from forum_controller import ForumController
 from ollama_client import OllamaClient
@@ -123,13 +124,18 @@ def main():
     controller = HermesController(client, settings["ollama"]["model"])
     log_path = configure_logging()
     registry_error = ""
+    handoff = ChromeHandoff(
+        settings["forum"]["chrome_timeout_seconds"],
+        settings["forum"]["chrome_executable"],
+        settings["forum"]["kd_prompt"],
+    )
     local_trial = settings["forum"]["mode"] == "local_trial"
     try:
         forum_settings = load_forum_settings(settings)
         if local_trial:
             execution = create_local_orchestrator(forum_settings, client)
         elif settings["forum"]["mode"] == "external":
-            execution = create_external_orchestrator(forum_settings)
+            execution = create_external_orchestrator(forum_settings, handoff.exchange)
         else:
             raise ValueError("Unknown Forum mode.")
     except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
@@ -143,6 +149,7 @@ def main():
         log_path,
         registry_error,
         local_trial,
+        handoff,
     )
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("hermes", controller)

@@ -17,10 +17,11 @@ class ForumController(QObject):
     stateChanged = Signal()
     logChanged = Signal()
 
-    def __init__(self, execution: Orchestrator, participants: list[dict], log_path: Path, registry_error: str = "", local_trial: bool = True):
+    def __init__(self, execution: Orchestrator, participants: list[dict], log_path: Path, registry_error: str = "", local_trial: bool = True, chrome_handoff: QObject | None = None):
         super().__init__()
         self._execution = execution
         self._local_trial = local_trial
+        self._chrome_handoff = chrome_handoff
         self._participants = [
             {"aid": p["aid"], "label": f'{p["modus"]} · {p["aid"]}'
              + ("" if execution.has_port(p["aid"]) else " · no endpoint")}
@@ -45,6 +46,10 @@ class ForumController(QObject):
         self._log_timer.timeout.connect(self._refresh_log)
         self._log_timer.start()
         self._refresh_log()
+
+    @Property(QObject, constant=True)
+    def chromeHandoff(self):
+        return self._chrome_handoff
 
     @Property(bool, constant=True)
     def localTrial(self):

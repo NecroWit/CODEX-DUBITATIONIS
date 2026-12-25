@@ -4,6 +4,7 @@ import os
 import logging
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from threading import Thread
 from http.server import ThreadingHTTPServer
@@ -24,6 +25,7 @@ try:
     from PySide6.QtQml import QQmlApplicationEngine
     from main import HermesController
     from composition import create_external_orchestrator, create_local_orchestrator
+    from chrome_handoff import ChromeHandoff
     from forum_controller import ForumController
     from settings import load_forum_settings, load_settings
 except ImportError:
@@ -249,4 +251,80 @@ class DesktopTests(unittest.TestCase):
                 del engine
                 forum.deleteLater()
                 hermes.deleteLater()
+                QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+
+
+    def test_chrome_handoff_from_forum(self):
+        app = QGuiApplication.instance() or QGuiApplication([])
+        client = OllamaClient("http://127.0.0.1:1")
+        hermes = HermesController(client, TEST_MODEL)
+
+        def wait_for(predicate):
+            deadline = time.monotonic() + 5
+            while not predicate() and time.monotonic() < deadline:
+                app.processEvents()
+                time.sleep(0.02)
+            self.assertTrue(predicate(), "Qt operation timed out")
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_registry(root)
+            settings = load_settings()
+            url = "https://chatgpt.com/c/example"
+            settings["forum"]["bindings"] = {AID_A: {"adapter": "chrome", "url": url}}
+            settings = load_forum_settings(settings, root)
+            handoff = ChromeHandoff(5, "chrome.exe", "KD")
+            forum = ForumController(create_external_orchestrator(settings, handoff.exchange),
+                                    settings["aletheons"], root / "test.log",
+                                    local_trial=False, chrome_handoff=handoff)
+            engine = QQmlApplicationEngine()
+            warnings = []
+            engine.warnings.connect(lambda items: warnings.extend(item.toString() for item in items))
+            try:
+                engine.rootContext().setContextProperty("hermes", hermes)
+                engine.rootContext().setContextProperty("forum", forum)
+                engine.load(QUrl.fromLocalFile(str(Path(__file__).resolve().parents[1] / "Main.qml")))
+                wait_for(lambda: not hermes.busy)
+                main_window = engine.rootObjects()[0]
+                open_button = main_window.findChild(QObject, "openForumButton")
+                self.assertTrue(QMetaObject.invokeMethod(open_button, "clicked"))
+                wait_for(lambda: any(w.objectName() == "forumWindow" for w in app.allWindows()))
+                window = next(w for w in app.allWindows() if w.objectName() == "forumWindow")
+                task_input = window.findChild(QObject, "forumTaskInput")
+                task_button = window.findChild(QObject, "sendTaskButton")
+                task_input.setProperty("text", "Chrome test")
+                self.assertTrue(QMetaObject.invokeMethod(task_button, "clicked"))
+                wait_for(lambda: handoff.pending)
+                self.assertEqual(handoff.aid, AID_A)
+                self.assertEqual(handoff.url, url)
+                self.assertEqual(yaml.safe_load(handoff.outgoing)["content"], "Chrome test")
+                with patch("chrome_handoff.open_chrome") as launch:
+                    handoff.copyAndOpen()
+                    launch.assert_called_once_with(url, "chrome.exe")
+                    self.assertEqual(QGuiApplication.clipboard().text(), handoff.outgoing)
+                response = yaml.safe_dump({
+                    "schema_version": "0.2", "id": "contribution:test:chrome",
+                    "revision": 1, "type": "contribution", "content": "Chrome response",
+                    "contributors": [{"type": "aletheon", "aid": AID_A}],
+                })
+                response_input = window.findChild(QObject, "chromeResponse")
+                return_button = window.findChild(QObject, "chromeReturnAkf")
+                self.assertIsNotNone(response_input)
+                response_input.setProperty("text", response)
+                self.assertTrue(QMetaObject.invokeMethod(return_button, "clicked"))
+                wait_for(lambda: not forum.busy)
+                self.assertEqual(forum.firstAkf, response)
+                self.assertFalse(handoff.pending)
+                self.assertTrue(forum.submitTask(AID_A, "Cancel test"))
+                wait_for(lambda: handoff.pending)
+                handoff.cancel()
+                wait_for(lambda: not forum.busy)
+                self.assertIn("cancelled", forum.status)
+                self.assertEqual(forum.firstAkf, "")
+                self.assertEqual(warnings, [])
+            finally:
+                del engine
+                forum.deleteLater()
+                hermes.deleteLater()
+                handoff.deleteLater()
                 QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)

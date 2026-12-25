@@ -30,6 +30,39 @@ in environment variables, not Git. The registry remains unchanged. Unbound
 AIDs are visible but cannot be activated; Hermes neither creates nor restores
 their instances. It never falls back to a local model in external mode.
 
+### Existing web chats in Chrome
+
+Configure the actual conversation links under their registered AIDs. Do not
+commit private conversation URLs to a public repository. Example:
+
+```yaml
+forum:
+  mode: external
+  timeout_seconds: 180
+  chrome_timeout_seconds: 600
+  chrome_executable: ""  # Optional absolute Chrome executable path.
+  bindings:
+    "01a1e5e5-ac92-7920-8f17-0058fd4648d6":
+      adapter: chrome
+      url: https://chatgpt.com/c/<existing-conversation-id>
+  kd_prompt: Reflect on intellectual cooperation.
+```
+
+Select the AID in Forum and send the task. The Chrome handoff dialog displays
+the target AID, URL and outgoing AKF. Click **Copy request and open Chrome**,
+verify the conversation, paste and send the request. Copy the chat's AKF
+answer, return to Hermes, paste it and click **Return AKF**. Repeat for the
+analysis AID. Cancel or timeout terminates the pending operation without a
+retry.
+
+Chrome opens the supplied URL through its normal profile; no debug port,
+extension, automation of the site, access to cookies, extraction of chat
+history or paid API is required. This is an explicitly operator-mediated
+transport, not automated chat activation or proof that the selected AID owns
+the browser session. The returned text is preserved as submitted by the
+operator. Hermes cannot verify the actual web-chat contents or session
+identity from the URL alone. HTTP bindings remain available separately.
+
 ### External activation transport
 
 The external application, which owns its own Aletheon context, implements:
@@ -51,7 +84,7 @@ click **Send AKF for analysis**. The first response is forwarded unchanged,
 even if basic AKF diagnostics detect a problem. The raw replies and technical
 log remain visible; logs are saved under `Hermes/logs/` and excluded from Git.
 
-This adapter requires a real externally operated activation endpoint. It does
+The HTTP adapter requires a real externally operated activation endpoint. It does
 not connect to a consumer web chat URL or create provider sessions. The prior
 local experiment is still available by explicitly setting `mode: local_trial`
 and running Ollama; its separate trial conversations do not restore or publish

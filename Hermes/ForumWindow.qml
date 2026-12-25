@@ -17,6 +17,16 @@ ApplicationWindow {
         if (forum.busy) close.accepted = false
     }
 
+    Loader {
+        active: forum.chromeHandoff !== null
+        sourceComponent: Component {
+            ChromeHandoffDialog {
+                parent: exchange.contentItem
+                handoff: forum.chromeHandoff
+            }
+        }
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 16
