@@ -63,6 +63,11 @@ the browser session. The returned text is preserved as submitted by the
 operator. Hermes cannot verify the actual web-chat contents or session
 identity from the URL alone. HTTP bindings remain available separately.
 
+### Chrome extension transport experiment
+
+A separate, opt-in local delivery MVP lives in [Chrome/](Chrome/README.md).
+It is not yet wired as a replacement for the Forum activation port.
+
 ### External activation transport
 
 The external application, which owns its own Aletheon context, implements:
