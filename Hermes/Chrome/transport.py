@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import secrets
 import time
+from threading import Event
 from urllib.parse import urlsplit
 
 
@@ -74,7 +75,8 @@ class ProbeHandler(BaseHTTPRequestHandler):
 
 
 def serve_request(aid: str, url: str, akf: str, token: str,
-                  timeout: float, port: int = DEFAULT_PORT) -> bool:
+                  timeout: float, port: int = DEFAULT_PORT,
+                  stop: Event | None = None) -> bool:
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.netloc != "chatgpt.com" or not parsed.path.startswith("/c/"):
         raise ValueError("The binding must point to an existing https://chatgpt.com/c/... conversation.")
@@ -82,15 +84,20 @@ def serve_request(aid: str, url: str, akf: str, token: str,
         raise ValueError("Empty AKF.")
     if not token or not 0 < timeout or not 0 < port <= 65535:
         raise ValueError("Invalid Chrome transport configuration.")
+    if stop is not None and stop.is_set():
+        return False
     with ProbeServer((HOST, port), aid, url, akf, token) as server:
         print(f"AID: {aid}\nTarget: {url}\nAKF UTF-8 bytes: {len(akf.encode('utf-8'))}")
         print(f"AKF SHA-256: {server.payload['sha256']}")
         print(f"Listening on {HOST}:{port} for {timeout:g} seconds.", flush=True)
         deadline = time.monotonic() + timeout
-        while not server.delivered and time.monotonic() < deadline:
+        while (not server.delivered and time.monotonic() < deadline
+               and (stop is None or not stop.is_set())):
             server.handle_request()
         if server.delivered:
             print("HTTP payload consumed by Chrome request. Chat submission is not confirmed.")
+        elif stop is not None and stop.is_set():
+            print("Chrome transport cancelled.")
         else:
             print("Timed out: no authorized delivery.")
         return server.delivered

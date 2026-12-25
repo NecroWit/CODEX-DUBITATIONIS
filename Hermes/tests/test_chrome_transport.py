@@ -1,11 +1,13 @@
 import http.client
 import json
 import threading
+import time
+import socket
 import unittest
 from hashlib import sha256
 
 from Chrome.probe import choose_binding
-from Chrome.transport import ProbeServer
+from Chrome.transport import ProbeServer, serve_request
 
 
 class ChromeTransportTests(unittest.TestCase):
@@ -57,3 +59,33 @@ class ChromeTransportTests(unittest.TestCase):
         self.assertEqual(choose_binding(settings, "a"), ("a", self.url))
         with self.assertRaises(ValueError):
             choose_binding(settings, "b")
+
+    def test_cancel_closes_one_shot_listener(self):
+        stop = threading.Event()
+        with socket.socket() as reservation:
+            reservation.bind(("127.0.0.1", 0))
+            port = reservation.getsockname()[1]
+        outcomes = []
+        worker = threading.Thread(target=lambda: outcomes.append(
+            serve_request("test-aid", self.url, self.akf, "test-code", 10, port, stop)
+        ), daemon=True)
+        worker.start()
+        try:
+            deadline = time.monotonic() + 2
+            while True:
+                try:
+                    with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+                        break
+                except OSError:
+                    if time.monotonic() >= deadline:
+                        self.fail("Listener did not start.")
+                    time.sleep(0.01)
+            stop.set()
+            worker.join(4)
+            self.assertFalse(worker.is_alive())
+            self.assertEqual(outcomes, [False])
+            with self.assertRaises(OSError):
+                socket.create_connection(("127.0.0.1", port), timeout=0.2)
+        finally:
+            stop.set()
+            worker.join(4)
