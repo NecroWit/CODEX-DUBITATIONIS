@@ -1,8 +1,12 @@
 """HTTP transport for the local Ollama runtime."""
 
 import json
+import logging
+from time import monotonic
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
+
+logger = logging.getLogger(__name__)
 
 class OllamaError(RuntimeError):
     """An unsuccessful Ollama request."""
@@ -48,6 +52,10 @@ class OllamaClient:
             raise OllamaError("Invalid model list from Ollama.") from exc
 
     def chat(self, model: str, messages: list[dict[str, str]]) -> str:
+        started = monotonic()
+        logger.info("Ollama chat: endpoint=%s model=%s messages=%d input_chars=%d",
+                    self.base_url, model, len(messages),
+                    sum(len(m["content"]) for m in messages))
         data = self._request(
             "/api/chat",
             {"model": model, "messages": messages, "stream": False},
@@ -57,6 +65,9 @@ class OllamaClient:
             content = data["message"]["content"]
             if data.get("done") is not True or not isinstance(content, str):
                 raise ValueError("Incomplete chat response")
+            logger.info("Ollama result: model=%s elapsed=%.3fs input_tokens=%s output_tokens=%s output_chars=%d",
+                        model, monotonic() - started, data.get("prompt_eval_count", "unknown"),
+                        data.get("eval_count", "unknown"), len(content))
             return content
         except (KeyError, TypeError, ValueError) as exc:
             raise OllamaError("Invalid or incomplete chat response from Ollama.") from exc
