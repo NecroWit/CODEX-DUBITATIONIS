@@ -1,6 +1,6 @@
 schema_version: "0.3"
 scope: shared
-updated_at: "2026-11-17"
+updated_at: "2026-12-25"
 legacy_snapshot: context/memory.yaml
 agent_registry:
   - agent_id: mnemon
@@ -15,6 +15,9 @@ agent_registry:
   - agent_id: aletheon-01a1e778-e944-7a59-b3ec-16a7db5d1eec
     aid: "01a1e778-e944-7a59-b3ec-16a7db5d1eec"
     path: context/v0.3/agents/aletheon-01a1e778-e944-7a59-b3ec-16a7db5d1eec.yaml
+  - agent_id: aletheon-01a2ad48-9696-7ff1-9147-0bc80027fdd7
+    aid: "01a2ad48-9696-7ff1-9147-0bc80027fdd7"
+    path: context/v0.3/agents/aletheon-01a2ad48-9696-7ff1-9147-0bc80027fdd7.yaml
 records:
   - id: mem:shared:memory-v03
     kind: task
