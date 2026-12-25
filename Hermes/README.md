@@ -40,7 +40,7 @@ forum:
   mode: external
   timeout_seconds: 180
   chrome_timeout_seconds: 600
-  chrome_executable: ""  # Optional absolute Chrome executable path.
+  chrome_port: 8765  # Optional local transport port.
   bindings:
     "01a1e5e5-ac92-7920-8f17-0058fd4648d6":
       adapter: chrome
@@ -48,25 +48,25 @@ forum:
   kd_prompt: Reflect on intellectual cooperation.
 ```
 
-Select the AID in Forum and send the task. The Chrome handoff dialog displays
-the target AID, URL and outgoing AKF. Click **Copy request and open Chrome**,
-verify the conversation, paste and send the request. Copy the chat's AKF
-answer, return to Hermes, paste it and click **Return AKF**. Repeat for the
-analysis AID. Cancel or timeout terminates the pending operation without a
-retry.
+Install the unpacked extension from [Chrome/extension](Chrome/README.md).
+Run `main.py` and open **Forum**. Copy the pairing code from Forum, paste it
+in the Chrome extension, use the displayed port and click **Start** once.
+Open each configured conversation in exactly one tab of the same Chrome profile.
 
-Chrome opens the supplied URL through its normal profile; no debug port,
-extension, automation of the site, access to cookies, extraction of chat
-history or paid API is required. This is an explicitly operator-mediated
-transport, not automated chat activation or proof that the selected AID owns
-the browser session. The returned text is preserved as submitted by the
-operator. Hermes cannot verify the actual web-chat contents or session
-identity from the URL alone. HTTP bindings remain available separately.
+Select the AID, enter a task and click **Send task**. The existing activation
+worker starts the local one-shot transport; the extension claims the request
+and attempts visible submission in the exact configured chat. The dialog
+displays the outgoing AKF and reports when the payload is claimed. This is
+not confirmation that the chat received it. Copy the actual AKF response
+from the chat, paste it in the dialog and click **Return AKF**; then use
+**Send AKF for analysis** for the second AID.
 
-### Chrome extension transport experiment
-
-A separate, opt-in local delivery MVP lives in [Chrome/](Chrome/README.md).
-It is not yet wired as a replacement for the Forum activation port.
+No separate probe process is needed. The existing Chrome timeout covers
+delivery and response; cancel stops waiting and cannot retract a message
+already claimed. No automatic retry or response extraction occurs. If
+Hermes is restarted, stop the extension and pair again (unless using the
+same local `HERMES_CHROME_TOKEN` environment variable). HTTP bindings
+remain available separately. Do not use the transport to bypass provider limits.
 
 ### External activation transport
 

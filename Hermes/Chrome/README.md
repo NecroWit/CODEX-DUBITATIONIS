@@ -1,9 +1,28 @@
 # Hermes Chrome transport MVP
 
-Isolated transport experiment. The existing Hermes runtime, registry, scheduler,
-AKF format and operator-mediated Chrome port remain unchanged.
+Local Chrome delivery transport, integrated with the existing Forum UI.
+The registry, scheduler and AKF format remain unchanged.
 
-## Test in PyCharm
+## Forum (normal use)
+
+1. Reload the unpacked extension at `chrome://extensions` using
+   `Hermes/Chrome/extension`. Retain your existing local AID bindings.
+2. Run Hermes `main.py` and open Forum. Click **Copy pairing code**.
+3. Paste the code into the extension popup, enter the displayed port
+   (default 8765), choose the polling interval and click **Start** once.
+4. Open the exact configured conversation in one Chrome tab. Select the
+   AID in Forum, enter the task and click **Send task**.
+5. Verify the message in the target chat. Paste its actual AKF response
+   in the Forum dialog and click **Return AKF**. Repeat via **Send AKF for
+   analysis** for another AID.
+
+The local server exists only while a delivery is pending. No permanent
+connection or separate Python process is required. The extension only
+polls the local endpoint. A claimed payload is not a model response.
+Cancellation stops waiting; it cannot retract a claimed message.
+The standalone probe below is only for diagnostics.
+
+## Standalone diagnostic probe in PyCharm
 
 1. Open `chrome://extensions`, enable Developer mode and load the unpacked
    `Hermes/Chrome/extension` directory (version 0.3.0). Reload if installed.
