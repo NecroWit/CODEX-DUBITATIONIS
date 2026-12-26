@@ -30,7 +30,7 @@
 
 ## Результат измерений
 
-В корне репозитория с Python 3.10+ и PyYAML выполните
+[Выводы в AKF](../../Forum/recursive-graph-recovery-findings.yaml). Для воспроизведения используйте [снимок 725841d](https://github.com/NecroWit/CODEX-DUBITATIONIS/tree/725841d054f5a287a0fa67c96bf8464982a8bf9c/experiments/akf-forum-graph/). В текущей версии экспериментальные скрипты удалены. Следующие команды относятся к корню исторического снимка с Python 3.10+ и PyYAML.
 
 ```sh
 export PYTHONPATH=Hermes
