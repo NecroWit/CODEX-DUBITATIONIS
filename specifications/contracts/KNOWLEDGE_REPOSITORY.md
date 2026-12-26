@@ -1,0 +1,51 @@
+# Knowledge repository — read-only AKF selection
+
+**Version:** 0.1 · **Date:** 2026-12-26 · **Status:** MVP technical contract
+
+## Purpose
+
+Provide a storage-independent read operation for [AKF knowledge units](../formats/ALETHEON_KNOWLEDGE_FORMAT.md).
+The [Forum](../FORUM.md) is the first consumer; [Hermes](HERMES.md) may invoke this operation when knowledge must be delivered.
+This contract does not change AKF, define a database schema or confer access to individual or modus memory.
+
+## Operation
+
+`KnowledgeRepository.find(KnowledgeQuery) -> list[str]`
+
+The query selects existing records by exact structured values. All criteria are optional and combined with AND; an empty query selects the configured scope. No search of substantive knowledge is performed.
+
+| Query parameter | Existing AKF field |
+|---|---|
+| `record_id` | `id` |
+| `revision` | `revision` (explicit integer) |
+| `record_type` | `type` |
+| `contributor_aid` | `contributors[].aid` |
+| `contributor_role` | `contributors[].role` |
+| `relation_target` | `relations[].target` |
+| `relation_type` | `relations[].type` |
+| `relation_revision` | `relations[].revision` (explicit integer or literal selector) |
+
+Contributor criteria must match the same contributor entry; relation criteria must match the same relation entry. A contributor's AID is not a recipient address or proof that the contributor is the author. An explicit role can be selected without inferring roles from prose. The contract does not resolve references, interpret relation types, infer publication scopes or select a current revision. Omission of a revision criterion returns all matching available revisions; a literal `latest` in a relation remains a literal selector, not a resolution request.
+
+## Result and constraints
+
+- Return the original complete AKF text unchanged, including whitespace and provenance, in ascending `(id, revision)` order.
+- No matches return an empty list. Multiple distinct matching records are valid; duplicate stored `(id, revision)` identities are ambiguous and must be reported, never silently chosen.
+- Report inaccessible files or malformed records rather than silently skipping them. Only basic metadata required for selection is checked; this is not a complete AKF schema validator or evidence evaluation.
+- Reading must not create, revise, publish or delete records, renew expiry, activate Aletheons or write to storage.
+- Callers explicitly choose the accessible storage scope. A query itself cannot grant access to another scope.
+
+## Initial implementation
+
+The [Python port](../../Hermes/knowledge_repository.py) is independent of storage.
+The [YAML adapter](../../Hermes/yaml_knowledge_repository.py) reads UTF-8
+`.yaml` and `.yml` knowledge files directly in a directory selected by the
+caller, initially the local checkout's `Forum/`. Each file contains one
+AKF 0.2 unit. Non-YAML entries are ignored; no recursive lookup, symlink
+traversal, Git history traversal, repository synchronization or write operation
+is performed. Standard PyYAML reads the existing format; the original text,
+not a reserialization, is returned.
+
+A database adapter may implement the same operation later. Historical
+revision resolution, publication discovery, access policy, synchronization,
+indexing and persistence are separate concerns and are not introduced here.

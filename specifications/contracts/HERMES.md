@@ -22,6 +22,7 @@ Hermes is not an Aletheon and does not reason over the knowledge it transports.
 - The scheduler determines activation by KD independently of delivery.
 - An activation interface allows the Forum execution mechanism to invoke an Aletheon on KD or on receipt of AKF, and receive AKF in return. The Aletheon owns its internal reasoning and context.
 - The user interface and model transport remain independent components. No fixed author/reviewer dialogue or mandatory handoff sequence belongs to the delivery mechanism.
+- Reading existing AKF records is a separate [knowledge repository operation](KNOWLEDGE_REPOSITORY.md). Hermes may invoke it without owning storage or inspecting knowledge content.
 
 ## Implementation status
 

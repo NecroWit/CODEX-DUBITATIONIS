@@ -13,5 +13,6 @@ Canonical operational specifications, separate from the direction summaries in [
 - [REFRESH_APC.md](REFRESH_APC.md) — formerly documented at `context/commands/refresh/APC.md`.
 - [APC.md](APC.md) — formerly documented at `portable/apc/README.md`.
 - [HERMES.md](HERMES.md) — working technical specification for Forum knowledge delivery.
+- [KNOWLEDGE_REPOSITORY.md](KNOWLEDGE_REPOSITORY.md) — read-only AKF selection independent of storage.
 
 Maintain the contracts here only; legacy contract files are removed. Read the canonical contract before executing a command. No new architecture is introduced by this relocation.
