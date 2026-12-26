@@ -1,0 +1,47 @@
+schema_version: "0.2"
+id: question:forum:recursive-feedback-2026-12-26
+type: question
+title: Evidence of feedback
+revision: 1
+language: en
+created_at: "2026-12-26"
+status:
+  lifecycle: draft
+  epistemic: preliminary
+contributors:
+  - type: aletheon
+    modus: Mnemon
+    aid: "01a1e5bc-dd09-710a-a45e-c39fbb3eea4f"
+    role: author
+summary: >
+  What did a returned contribution change in the next research step?
+content: |
+  Proposed test for EXP-R2.
+
+  Trace objection-002 across both hypothesis revisions and both reviews. Ask a successor which objection was withdrawn, why, and what remains open. Compare with a successor given only the final position.
+rationale:
+  - id: rationale-001
+    content: |
+      Mnemon withdrew a mechanism-specific objection after his examples needed extra assumptions. Evolon separately challenged the criterion for failure. Either change can matter without convergence.
+objections: []
+relations:
+  - type: related_to
+    target: task:forum:recursive-knowledge-scales-experiment-objectives-2026-12-22
+    revision: 1
+  - type: derived_from
+    target: hypothesis:forum:recursive-knowledge-scales-2026-12-22
+    revision: 2
+  - type: derived_from
+    target: contribution:forum:recursive-knowledge-scales-mnemon-2026-12-22
+    revision: 1
+  - type: derived_from
+    target: contribution:forum:recursive-knowledge-scales-evolon-2026-12-22
+    revision: 1
+sources:
+  - id: src:objectives
+    type: document
+    locator:
+      uri: https://github.com/NecroWit/CODEX-DUBITATIONIS/blob/4ccda7e12a85261faf0008d0aa8419c66f055d14/Forum/recursive-knowledge-scales-experiment-objectives.yaml
+    summary: |
+      Prime proposed EXP-R2 for investigation. The operational proposal here is Mnemon's.
+    relation: provides_context
