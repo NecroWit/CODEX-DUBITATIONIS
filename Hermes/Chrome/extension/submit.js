@@ -1,5 +1,5 @@
 /**
- * Executes in the selected tab, only after a user toolbar click.
+ * Executes in the selected tab after an explicitly started Forum activation.
  * Touches the visible composer and its Send button; never reads assistant output.
  */
 export async function submitProbe(expectedUrl, message) {
@@ -67,8 +67,48 @@ export async function submitProbe(expectedUrl, message) {
     return fail("Unverified editor (" + describe(editor) + "). Nothing was inserted.");
   }
 
+  // innerText inserts presentation-dependent paragraph separators. Recover
+  // plain text from the editor's actual line structure instead. Keep every
+  // text character (including indentation and trailing whitespace) unchanged.
+  // Keep this helper inside submitProbe: Chrome injects the function by value.
+  const blockTags = new Set(["P", "DIV"]);
+  const inlineTags = new Set(["SPAN", "B", "STRONG", "I", "EM", "U", "S", "CODE", "MARK"]);
+  const isBreak = node => node.nodeType === 1 && node.tagName === "BR";
+  const isPlaceholder = node => isBreak(node) &&
+    node.classList.contains("ProseMirror-trailingBreak");
+
+  const readInline = node => {
+    if (node.nodeType === 3) return node.nodeValue;
+    if (isPlaceholder(node)) return "";
+    if (isBreak(node)) return "\n";
+    if (node.nodeType === 1 && inlineTags.has(node.tagName)) {
+      return Array.from(node.childNodes, readInline).join("");
+    }
+    throw new Error("Unsupported composer markup. No send attempted.");
+  };
+
+  const readLines = element => {
+    const children = Array.from(element.childNodes);
+    if (children.length === 1 && isBreak(children[0])) return "";
+    const lines = [];
+    let inline = "";
+    let hasInline = false;
+    for (const node of children) {
+      if (node.nodeType === 1 && blockTags.has(node.tagName)) {
+        if (hasInline) lines.push(inline);
+        lines.push(readLines(node));
+        inline = "";
+        hasInline = false;
+      } else if (!isPlaceholder(node)) {
+        inline += readInline(node);
+        hasInline = true;
+      }
+    }
+    if (hasInline) lines.push(inline);
+    return lines.join("\n");
+  };
   const readDraft = () => (
-    editor instanceof HTMLTextAreaElement ? editor.value : editor.innerText
+    editor instanceof HTMLTextAreaElement ? editor.value : readLines(editor)
   );
 
   if (readDraft().trim()) {
@@ -105,8 +145,15 @@ export async function submitProbe(expectedUrl, message) {
       return fail("The conversation changed before submission.");
     }
     const normalize = value => value.replace(/\r\n/g, "\n");
-    if (normalize(readDraft()) !== normalize(message)) {
-      return fail("Editor altered the AKF. Expected length: " + message.length + ", displayed length: " + readDraft().length + ". No send attempted.");
+    const expected = normalize(message);
+    const actual = normalize(readDraft());
+    if (actual !== expected) {
+      let offset = 0;
+      while (offset < Math.min(expected.length, actual.length) && expected[offset] === actual[offset]) offset++;
+      const code = text => offset >= text.length ? "end" : "U+" + text.charCodeAt(offset).toString(16).padStart(4, "0");
+      return fail("Editor altered the AKF. Expected length: " + expected.length +
+        ", reconstructed length: " + actual.length + ", first mismatch at " + offset +
+        " (" + code(expected) + " vs " + code(actual) + "). No send attempted.");
     }
 
     const send = findSend();
