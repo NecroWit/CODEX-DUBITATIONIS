@@ -50,3 +50,36 @@ class GitForumTests(GitFixture, unittest.TestCase):
     def test_refuse_unexpected_origin(self):
         with self.assertRaises(ValueError):
             self.repo.check_origin("NecroWit/CODEX-DUBITATIONIS")
+
+
+class GitDiagnosticsTests(unittest.TestCase):
+    def test_gui_helper_only_on_explicit_push(self):
+        import os
+        from unittest.mock import patch
+        repo = GitForum(Path("."), Path("."))
+        with patch.dict(os.environ, {}, clear=True), patch("git_forum.subprocess.run") as run:
+            run.return_value.returncode = 0
+            repo._git("fetch")
+            self.assertEqual(run.call_args.kwargs["env"]["GCM_INTERACTIVE"], "never")
+            repo._git("push")
+            self.assertNotIn("GCM_INTERACTIVE", run.call_args.kwargs["env"])
+            self.assertEqual(run.call_args.kwargs["timeout"], 120)
+            os.environ["GCM_INTERACTIVE"] = "never"
+            repo._git("push")
+            self.assertEqual(run.call_args.kwargs["env"]["GCM_INTERACTIVE"], "never")
+
+    def test_failure_categories_keep_credentials_out_of_log(self):
+        from unittest.mock import patch
+        repo = GitForum(Path("."), Path("."))
+        with patch("git_forum.subprocess.run") as run:
+            run.return_value.returncode = 128
+            for message, expected in [
+                ("fatal: could not read Username", "credentials unavailable"),
+                ("Permission denied (publickey)", "SSH key"),
+                ("GH013", "Branch rules"),
+                ("unknown", "Unclassified"),
+            ]:
+                run.return_value.stderr = (message + " https://secret@example.org").encode()
+                with self.assertRaisesRegex(RuntimeError, expected) as caught:
+                    repo._git("push")
+                self.assertNotIn("secret", str(caught.exception))

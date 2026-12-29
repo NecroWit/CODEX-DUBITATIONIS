@@ -74,8 +74,12 @@ In external mode, keep existing Chrome bindings and add one per participant.
 The AID comes from the registry. The conversation URL comes from the actual
 tab. Never commit private URLs. Each participating chat needs GitHub access
 to read and publish files on main. Approvals may be required in each chat.
-The desktop needs Git on PATH, a configured author, non-interactive fetch
-and push permissions, and a normal HTTPS or SSH GitHub origin.
+The desktop needs Git on PATH, a configured author, non-interactive fetch,
+push permissions and a normal HTTPS or SSH GitHub origin. Confirmed publication
+allows the configured Git credential helper to show its sign-in UI (up to
+120 seconds by default). Background fetches disable interactive GCM prompts.
+If publication fails, check origin/main before starting a new task. Git
+diagnostics are classified locally to avoid logging credentials.
 Optional settings under `forum` are `git_poll_seconds: 10` and
 `github_repository: NecroWit/CODEX-DUBITATIONIS`.
 

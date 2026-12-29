@@ -12,6 +12,32 @@ from knowledge_repository import KnowledgeQuery
 from yaml_knowledge_repository import YamlKnowledgeRepository
 
 
+def _git_reason(stderr: bytes) -> str:
+    """Only known diagnostics may reach the UI. Raw URLs can contain credentials."""
+    error = stderr.lower()
+    reasons = (
+        (("gh006", "gh013", "protected branch", "repository rule"), "Branch rules rejected the update."),
+        (("non-fast-forward", "fetch first", "stale info"), "Remote branch changed. Refresh before retrying."),
+        (("publickey",), "SSH key authentication failed."),
+        (("host key verification failed",), "SSH host key verification failed."),
+        (("403", "permission to ", "write access", "access denied"), "Git server denied access (check account and write permissions)."),
+        (("terminal prompts disabled", "interactivity has been disabled", "could not read username",
+          "could not read password", "user cancelled", "user canceled"), "Git credentials unavailable or sign-in cancelled."),
+        (("401", "authentication failed", "invalid username or token"), "Git authentication failed."),
+        (("repository not found",), "Repository unavailable to this account."),
+        (("ssl certificate", "certificate verify", "schannel"), "TLS certificate verification failed."),
+        (("could not resolve", "failed to connect", "connection reset", "timed out"),
+         "Git network connection failed."),
+        (("author identity unknown", "unable to auto-detect email"), "Configure Git user.name and user.email."),
+        (("cannot lock ref", "index.lock"), "Git reference or index is locked."),
+        (("hook declined",), "A Git hook declined the update."),
+    )
+    for markers, reason in reasons:
+        if any(marker.encode() in error for marker in markers):
+            return reason
+    return "Unclassified Git error. Check the Git console locally."
+
+
 class GitForum:
     def __init__(self, root: Path, cache: Path, timeout: float = 30):
         self.root = root
@@ -21,17 +47,24 @@ class GitForum:
         self._snapshot = None
 
     def _git(self, *args, data=None, index=None):
-        env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="never")
+        env = dict(os.environ, GIT_TERMINAL_PROMPT="0", LC_ALL="C")
+        # Only a confirmed desktop publication may use the configured GUI helper.
+        publishing = args[0] == "push"
+        if not publishing:
+            env["GCM_INTERACTIVE"] = "never"
         if index:
             env["GIT_INDEX_FILE"] = str(index)
-        result = subprocess.run(
-            ["git", *args], cwd=self.root, env=env, input=data,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=self.timeout,
-        )
+        try:
+            result = subprocess.run(
+                ["git", *args], cwd=self.root, env=env, input=data,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                timeout=max(120, self.timeout) if publishing else self.timeout,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise TimeoutError(f"git {args[0]} timed out. Check origin/main before retrying.") from exc
         if result.returncode:
-            # Remote diagnostics can contain credentials.
             raise RuntimeError(f"git {args[0]} failed ({result.returncode}). "
-                               "Check origin/main, Git credentials and branch permissions.")
+                               f"{_git_reason(result.stderr)}")
         return result.stdout
 
     def check_origin(self, destination):
