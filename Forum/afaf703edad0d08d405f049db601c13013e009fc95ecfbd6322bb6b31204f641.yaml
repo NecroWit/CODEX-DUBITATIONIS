@@ -1,0 +1,17 @@
+schema_version: '0.2'
+id: task:local:d8d11213-be2e-4521-a464-295f59c498e6
+type: task
+title: Forum task
+revision: 1
+language: und
+status:
+  lifecycle: draft
+contributors:
+- type: human
+  role: author
+summary: Task submitted by the operator.
+content: Если форум когда-нибудь заработает - что бы вы хотели обсудить?)
+rationale: []
+objections: []
+relations: []
+sources: []
