@@ -59,7 +59,7 @@ RowLayout {
         anchors.centerIn: parent
         width: Math.min(600, parent.width - 48)
         modal: true
-        title: "Publish task to origin/main · Forum/"
+        title: "Publish task to origin/" + forum.forumBranch + " · Forum/"
         standardButtons: Dialog.Ok | Dialog.Cancel
         Label {
             width: parent.width

@@ -7,7 +7,11 @@ from tempfile import TemporaryDirectory
 from composition import create_external_orchestrator
 from forum_cycle import ForumExchange, run_cycle
 from forum_thread import ForumThread
-from git_forum import GitForum
+from git_forum import DEFAULT_FORUM_BRANCH, GitForum
+
+
+def forum_branch(settings):
+    return settings["forum"].get("git_branch", DEFAULT_FORUM_BRANCH)
 
 
 def run_forum(settings, send, aids, topic, rounds, kd, stop, report):
@@ -21,7 +25,8 @@ def run_forum(settings, send, aids, topic, rounds, kd, stop, report):
     if not 1 <= poll <= 3600:
         raise ValueError("git_poll_seconds must be 1–3600")
     with TemporaryDirectory() as directory:
-        repository = GitForum(Path(__file__).resolve().parents[1], Path(directory))
+        repository = GitForum(Path(__file__).resolve().parents[1], Path(directory),
+                              branch=forum_branch(settings))
         destination = config.get("github_repository", "NecroWit/CODEX-DUBITATIONIS")
         repository.check_origin(destination)
         thread = ForumThread(repository, poll)
@@ -30,6 +35,6 @@ def run_forum(settings, send, aids, topic, rounds, kd, stop, report):
             {**settings, "forum": {**config, "bindings": bindings}}, exchange)
 
         def deliver(aid):
-            return execution.deliver_to_aid(aid, thread.request(aid, destination))
+            return execution.deliver_to_aid(aid, thread.request(aid, destination, repository.branch))
 
         run_cycle(thread, deliver, aids, topic, rounds, kd, stop, report)

@@ -9,7 +9,7 @@ import yaml
 
 from akf import create_task, inspect_relation, inspect_result
 from background_operation import BackgroundOperation
-from forum_run import run_forum
+from forum_run import forum_branch, run_forum
 from orchestrator import Orchestrator
 
 logger = logging.getLogger(__name__)
@@ -100,6 +100,10 @@ class ForumController(QObject):
     @Property(str, notify=stateChanged)
     def secondAid(self):
         return self._second_aid
+
+    @Property(str, constant=True)
+    def forumBranch(self):
+        return forum_branch(self._cycle_settings) if self._cycle_settings else ""
 
     @Property("QVariantList", constant=True)
     def cycleParticipants(self):

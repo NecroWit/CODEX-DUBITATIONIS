@@ -13,7 +13,7 @@ def run_cycle(thread, deliver, aids, topic, rounds, kd, stop, report):
         raise ValueError("Check participants, rounds and KD")
     if stop.is_set():
         return
-    report("Publishing task to Forum/main…", "")
+    report("Publishing task to Forum…", "")
     task = thread.open(topic)
     logger.info("Forum task published\n%s", task)
     report("Published " + thread.task["id"], task)

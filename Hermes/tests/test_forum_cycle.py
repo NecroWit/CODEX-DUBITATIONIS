@@ -42,6 +42,8 @@ class CycleTests(GitFixture, unittest.TestCase):
         def send(aid, url, payload, cancel):
             calls.append(aid)
             req = yaml.safe_load(payload)
+            self.assertIn("ref=forum-live", req["content"])
+            self.assertIn("file on branch forum-live", req["content"])
             self.assertEqual(req["relations"][0]["target"], thread.task["id"])
             if len(calls) > 1:
                 self.assertEqual(req["relations"][1]["target"], "contribution:" + str(len(calls)-1))
@@ -53,17 +55,21 @@ class CycleTests(GitFixture, unittest.TestCase):
         execution = create_external_orchestrator(settings, exchange)
 
         def deliver(aid):
-            return execution.deliver_to_aid(aid, thread.request(aid, "test/repo"))
+            return execution.deliver_to_aid(aid, thread.request(aid, "test/repo", self.repo.branch))
 
         run_cycle(thread, deliver, aids, "Question", 2, 0, stop, report)
         self.assertEqual(calls, aids * 2)
+        self.assertEqual(self.git("rev-parse", "HEAD"),
+                         self.git("--git-dir=remote.git", "rev-parse", "refs/heads/main"))
+        self.assertEqual(self.git("--git-dir=remote.git", "rev-list", "--count",
+                                  "main..forum-live").strip(), b"7")
         self.assertEqual(len(reports), 7)
         self.assertEqual(len(self.repo.find(KnowledgeQuery())), 7)
 
     def test_wrong_aid_missing_link_timeout_and_stop(self):
         thread = ForumThread(self.repo, 0.01)
         thread.open("Question")
-        payload = thread.request("one", "test/repo")
+        payload = thread.request("one", "test/repo", self.repo.branch)
         self.repo.publish(answer(payload, "other", "wrong"))
         unit = yaml.safe_load(answer(payload, "one", "missing"))
         unit["relations"] = []

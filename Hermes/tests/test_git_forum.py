@@ -23,6 +23,7 @@ class GitFixture:
         self.git("remote", "add", "origin", str(self.root / "remote.git"))
         self.git("commit", "--allow-empty", "-m", "Initial")
         self.git("push", "origin", "main")
+        self.git("push", "origin", "HEAD:refs/heads/forum-live")
         self.repo = GitForum(self.root, self.root)
 
     def git(self, *args):
@@ -37,15 +38,35 @@ class GitForumTests(GitFixture, unittest.TestCase):
         staged = self.git("status", "--porcelain")
         raw = create_task("Привет!").replace("\n", "\r\n")
         self.repo.publish(raw)
-        first = self.git("rev-parse", "origin/main")
+        first = self.git("rev-parse", "origin/forum-live")
         self.repo.publish(raw)
         with self.assertRaises(ValueError):
             self.repo.publish(raw + "# conflicting text")
-        self.assertEqual(first, self.git("rev-parse", "origin/main"))
+        self.assertEqual(first, self.git("rev-parse", "origin/forum-live"))
         self.assertEqual(original, self.git("rev-parse", "HEAD"))
         self.assertEqual(staged, self.git("status", "--porcelain"))
-        self.assertNotIn(b"local", self.git("ls-tree", "-r", "origin/main"))
+        self.assertNotIn(b"local", self.git("ls-tree", "-r", "origin/forum-live"))
         self.assertEqual([raw], self.repo.find(KnowledgeQuery()))
+
+    def test_missing_branch_does_not_fall_back_to_main(self):
+        self.repo.refresh()
+        self.git("push", "origin", "--delete", "forum-live")
+        with self.assertRaises(RuntimeError):
+            self.repo.publish(create_task("Must not reach main"))
+        self.assertEqual(self.git("rev-parse", "HEAD"),
+                         self.git("--git-dir=remote.git", "rev-parse", "refs/heads/main"))
+
+    def test_branch_validation(self):
+        for branch in ("main", "MAIN", "", None, "test:refs/heads/main", "../main"):
+            with self.assertRaises(ValueError):
+                GitForum(self.root, self.root, branch=branch)
+
+    def test_separate_scopes(self):
+        self.git("push", "origin", "HEAD:refs/heads/forum/pilot")
+        other = GitForum(self.root, self.root, branch="forum/pilot")
+        other.publish(create_task("Another scope"))
+        self.repo.refresh()
+        self.assertEqual(self.repo.find(KnowledgeQuery()), [])
 
     def test_refuse_unexpected_origin(self):
         with self.assertRaises(ValueError):

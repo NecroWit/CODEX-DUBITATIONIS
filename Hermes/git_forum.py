@@ -3,6 +3,7 @@
 from hashlib import sha256
 import os
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -12,10 +13,14 @@ from knowledge_repository import KnowledgeQuery
 from yaml_knowledge_repository import YamlKnowledgeRepository
 
 
+DEFAULT_FORUM_BRANCH = "forum-live"
+
+
 def _git_reason(stderr: bytes) -> str:
     """Only known diagnostics may reach the UI. Raw URLs can contain credentials."""
     error = stderr.lower()
     reasons = (
+        (("couldn't find remote ref",), "Forum branch missing on origin. Check forum.git_branch."),
         (("gh006", "gh013", "protected branch", "repository rule"), "Branch rules rejected the update."),
         (("non-fast-forward", "fetch first", "stale info"), "Remote branch changed. Refresh before retrying."),
         (("publickey",), "SSH key authentication failed."),
@@ -39,7 +44,14 @@ def _git_reason(stderr: bytes) -> str:
 
 
 class GitForum:
-    def __init__(self, root: Path, cache: Path, timeout: float = 30):
+    def __init__(self, root: Path, cache: Path, timeout: float = 30, *,
+                 branch: str = DEFAULT_FORUM_BRANCH):
+        if (not isinstance(branch, str) or branch.lower() == "main"
+                or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_-]*(/[A-Za-z0-9_][A-Za-z0-9_-]*)*", branch)):
+            raise ValueError("Use a dedicated Forum branch, separate from main.")
+        self.branch = branch
+        self._remote_ref = f"refs/heads/{branch}"
+        self._tracking_ref = f"refs/remotes/origin/{branch}"
         self.root = root
         self.cache = cache
         self.timeout = timeout
@@ -61,7 +73,7 @@ class GitForum:
                 timeout=max(120, self.timeout) if publishing else self.timeout,
             )
         except subprocess.TimeoutExpired as exc:
-            raise TimeoutError(f"git {args[0]} timed out. Check origin/main before retrying.") from exc
+            raise TimeoutError(f"git {args[0]} timed out. Check origin/{self.branch} before retrying.") from exc
         if result.returncode:
             raise RuntimeError(f"git {args[0]} failed ({result.returncode}). "
                                f"{_git_reason(result.stderr)}")
@@ -77,8 +89,8 @@ class GitForum:
 
     def refresh(self):
         self._git("fetch", "--no-tags", "--no-write-fetch-head", "origin",
-                  "refs/heads/main:refs/remotes/origin/main")
-        head = self._git("rev-parse", "refs/remotes/origin/main").decode().strip()
+                  f"{self._remote_ref}:{self._tracking_ref}")
+        head = self._git("rev-parse", self._tracking_ref).decode().strip()
         if head == self._head:
             return
         tree = self._git("ls-tree", "-z", head, "Forum/")
@@ -123,7 +135,7 @@ class GitForum:
             tree = self._git("write-tree", index=index).decode().strip()
             commit = self._git("commit-tree", tree, "-p", self._head,
                                "-m", "Forum: publish AKF " + blob[:12]).decode().strip()
-        self._git("push", "--no-follow-tags", "origin", f"{commit}:refs/heads/main")
+        self._git("push", "--no-follow-tags", "origin", f"{commit}:{self._remote_ref}")
         self.refresh()
         if self.find(KnowledgeQuery(record_id=key[0], revision=key[1])) != [payload]:
             raise RuntimeError("Forum write could not be confirmed")
