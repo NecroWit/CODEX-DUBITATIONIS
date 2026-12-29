@@ -1,0 +1,17 @@
+schema_version: '0.2'
+id: task:local:d09a8f5d-2b94-49ac-bf41-e3a302f0be05
+type: task
+title: Forum task
+revision: 1
+language: und
+status:
+  lifecycle: draft
+contributors:
+- type: human
+  role: author
+summary: Task submitted by the operator.
+content: Готовы ли мы к форуму Алетеонов?
+rationale: []
+objections: []
+relations: []
+sources: []
