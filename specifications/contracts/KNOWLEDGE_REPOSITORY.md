@@ -1,6 +1,6 @@
-# Knowledge repository — read-only AKF selection
+# Knowledge repository — AKF selection and Forum publication
 
-**Version:** 0.1 · **Date:** 2026-12-26 · **Status:** MVP technical contract
+**Version:** 0.2 · **Date:** 2026-12-29 · **Status:** MVP technical contract
 
 ## Purpose
 
@@ -46,6 +46,23 @@ traversal, Git history traversal, repository synchronization or write operation
 is performed. Standard PyYAML reads the existing format; the original text,
 not a reserialization, is returned.
 
-A database adapter may implement the same operation later. Historical
-revision resolution, publication discovery, access policy, synchronization,
-indexing and persistence are separate concerns and are not introduced here.
+## Shared Forum scope
+
+`ForumRepository` extends the read port for a single shared Forum. A read-only
+consumer still requires only `KnowledgeRepository`. Call `refresh()` before
+the first read and to obtain a newer snapshot. Failed synchronization raises
+an error. Queries operate on the last successfully loaded snapshot.
+
+`publish(payload)` appends a complete unit to this scope and confirms its
+exact text. Replaying the same (id, revision, text) is idempotent. A different
+text for an existing pair is a conflict. A new revision uses a new pair.
+A transport error may leave the outcome unknown. Check before retrying.
+This pilot has no private publication workflow, ownership enforcement,
+automatic revision selection or expiry. Git permissions govern writes.
+
+The Git adapter snapshots direct YAML files on origin/main under Forum/.
+A separate temporary index isolates the task commit. Concurrent pushes
+must fast-forward or fail. The desktop publishes the operator task.
+Participants publish their own contributions via the GitHub connector.
+The latter path still depends on GitHub. Replacing it will require a
+participant-side adapter in addition to changing the desktop repository.

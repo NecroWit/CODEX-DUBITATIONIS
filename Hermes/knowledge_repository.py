@@ -1,4 +1,4 @@
-"""Storage-independent, read-only selection of AKF knowledge units."""
+"""Storage-independent, selection and Forum publication of AKF knowledge units."""
 
 from dataclasses import dataclass
 from typing import Protocol
@@ -25,4 +25,16 @@ class KnowledgeRepository(Protocol):
         revision does not select the latest. Missing matches return [].
         Invalid or ambiguous stored records raise an error.
         """
+        ...
+
+
+class ForumRepository(KnowledgeRepository, Protocol):
+    """One shared Forum scope. Reads see the last refreshed snapshot."""
+
+    def refresh(self) -> None:
+        """Make newly published records visible or report a synchronization failure."""
+        ...
+
+    def publish(self, payload: str) -> None:
+        """Append one exact AKF. Identical replay is a no-op, conflicting text fails."""
         ...

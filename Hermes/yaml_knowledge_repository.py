@@ -12,8 +12,14 @@ class YamlKnowledgeRepository:
         self._directory = Path(directory)
 
     def find(self, query: KnowledgeQuery) -> list[str]:
-        matches: dict[tuple[str, int], str] = {}
-        seen: set[tuple[str, int]] = set()
+        return self.snapshot().find(query)
+
+    @classmethod
+    def metadata(cls, unit):
+        return cls._identity(unit), cls._entries(unit, "contributors"), cls._entries(unit, "relations")
+
+    def snapshot(self):
+        rows = {}
         for path in sorted(self._directory.iterdir()):
             if path.suffix.lower() not in {".yaml", ".yml"}:
                 continue
@@ -22,17 +28,13 @@ class YamlKnowledgeRepository:
             try:
                 payload = path.read_bytes().decode("utf-8")
                 unit = yaml.safe_load(payload)
-                key = self._identity(unit)
-                contributors = self._entries(unit, "contributors")
-                relations = self._entries(unit, "relations")
+                key, contributors, relations = self.metadata(unit)
             except (ValueError, yaml.YAMLError) as exc:
                 raise ValueError(f"Cannot read AKF {path}: {exc}") from exc
-            if key in seen:
+            if key in rows:
                 raise ValueError(f"Duplicate AKF identity {key}: {path}")
-            seen.add(key)
-            if self._matches(query, unit, contributors, relations):
-                matches[key] = payload
-        return [matches[key] for key in sorted(matches)]
+            rows[key] = (payload, unit, contributors, relations)
+        return _Snapshot(rows)
 
     @staticmethod
     def _identity(unit) -> tuple[str, int]:
@@ -87,3 +89,12 @@ class YamlKnowledgeRepository:
                 return False
 
         return True
+
+
+class _Snapshot:
+    def __init__(self, rows):
+        self._rows = rows
+
+    def find(self, query: KnowledgeQuery) -> list[str]:
+        return [payload for _, (payload, unit, contributors, relations) in sorted(self._rows.items())
+                if YamlKnowledgeRepository._matches(query, unit, contributors, relations)]
