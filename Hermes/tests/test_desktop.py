@@ -283,7 +283,7 @@ class DesktopTests(unittest.TestCase):
                 handoff = ChromeHandoff(10, "KD", port=port)
             forum = ForumController(create_external_orchestrator(settings, handoff.exchange),
                                     settings["aletheons"], root / "test.log",
-                                    local_trial=False, chrome_handoff=handoff)
+                                    local_trial=False, chrome_handoff=handoff, cycle_settings=settings)
             engine = QQmlApplicationEngine()
             warnings = []
             engine.warnings.connect(lambda items: warnings.extend(item.toString() for item in items))
@@ -299,6 +299,9 @@ class DesktopTests(unittest.TestCase):
                 window = next(w for w in app.allWindows() if w.objectName() == "forumWindow")
                 task_input = window.findChild(QObject, "forumTaskInput")
                 task_button = window.findChild(QObject, "sendTaskButton")
+                self.assertEqual([p["aid"] for p in forum.cycleParticipants], [AID_A])
+                self.assertTrue(window.findChild(QObject, "chooseParticipants").property("visible"))
+                self.assertFalse(window.findChild(QObject, "publishForum").property("enabled"))
                 task_input.setProperty("text", "Chrome test")
                 self.assertTrue(QMetaObject.invokeMethod(task_button, "clicked"))
                 wait_for(lambda: handoff.pending)

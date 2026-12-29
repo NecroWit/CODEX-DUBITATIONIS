@@ -151,6 +151,7 @@ def main():
         registry_error,
         local_trial,
         handoff,
+        cycle_settings=forum_settings,
     )
     engine = QQmlApplicationEngine()
     engine.rootContext().setContextProperty("hermes", controller)

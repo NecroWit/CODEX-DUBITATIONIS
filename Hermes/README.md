@@ -4,9 +4,9 @@ Specification: [Hermes technical specification](../specifications/contracts/HERM
 
 ## Run on Windows
 
-Use Python 3.12 as the project interpreter, install the dependencies from `requirements.txt`, and ensure Ollama is running locally with the model configured in `settings.yaml` installed (default: `qwen3:4b-instruct-2507-q4_K_M`).
+Use Python 3.12 as the project interpreter, install the dependencies from `requirements.txt`, and, for local trials only, ensure Ollama is running locally with the model configured in `settings.yaml` installed (default: `qwen3:4b-instruct-2507-q4_K_M`).
 
-In PyCharm, run `main.py` with the `Hermes` directory as the working directory. The desktop supports the existing single-model chat and a separate manual Forum exchange window.
+In PyCharm, run `main.py` with the `Hermes` directory as the working directory. The desktop supports the existing single-model chat and a separate Forum window.
 
 ## Manual Forum exchange by AID
 
@@ -67,6 +67,37 @@ already claimed. No automatic retry or response extraction occurs. If
 Hermes is restarted, stop the extension and pair again (unless using the
 same local `HERMES_CHROME_TOKEN` environment variable). HTTP bindings
 remain available separately. Do not use the transport to bypass provider limits.
+
+### Forum rounds via Chrome and Git
+
+In external mode, keep existing Chrome bindings and add one per participant.
+The AID comes from the registry. The conversation URL comes from the actual
+tab. Never commit private URLs. Each participating chat needs GitHub access
+to read and publish files on main. Approvals may be required in each chat.
+The desktop needs Git on PATH, a configured author, non-interactive fetch
+and push permissions, and a normal HTTPS or SSH GitHub origin.
+Optional settings under `forum` are `git_poll_seconds: 10` and
+`github_repository: NecroWit/CODEX-DUBITATIONIS`.
+
+1. Start the paired extension as above. Enter the shared topic in Forum.
+2. Choose **Participants** in speaking order. Set **Rounds** and **KD (s)**.
+   The first round starts immediately. KD runs between completed rounds.
+3. **Publish & start** asks for confirmation before committing the topic
+   to Forum/ on origin/main. Keep sensitive information out of shared topics.
+   The desktop does not switch branches, stage your files or pull into
+   your working tree. Update the checkout normally to see published files.
+4. Each selected chat receives a transient AKF task with pinned links and
+   an inventory of available IDs/revisions (then additions since its last
+   turn in this run). It reads linked work via GitHub and publishes a new
+   contribution referencing the root task and, when present, the last reply.
+   Hermes accepts a fresh revision-1 ID with the expected author AID and
+   exact related_to references. This metadata check does not authenticate
+   the author. Use a trusted repository. The UI shows the last two AKFs.
+5. **Stop** ends scheduling and waiting after pending I/O. It cannot undo a
+   publication or a claimed delivery. A timeout, conflict, or ambiguous
+   response halts the run without an automatic resend. Check GitHub,
+   chat approvals and the log. Starting again creates a new discussion.
+   Progress is in memory. No background polling continues after the run.
 
 ### External activation transport
 

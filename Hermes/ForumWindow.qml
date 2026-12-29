@@ -89,6 +89,8 @@ ApplicationWindow {
             }
         }
 
+        ForumCycle { Layout.fillWidth: true; topic: task.text }
+
         RowLayout {
             Layout.fillWidth: true
             Label { text: "Analysis AID" }
@@ -107,7 +109,7 @@ ApplicationWindow {
                 text: "Send AKF for analysis"
                 enabled: (!forum.localTrial || hermes.connected) && !hermes.busy && !forum.busy
                          && analysisAid.currentIndex >= 0 && forum.canActivate(analysisAid.currentValue)
-                         && forum.firstAkf.length > 0
+                         && !forum.cycleOutput && forum.firstAkf.length > 0
                          && analysisAid.currentValue !== forum.firstAid
                 onClicked: forum.sendForAnalysis(analysisAid.currentValue)
             }
@@ -135,7 +137,7 @@ ApplicationWindow {
                 Layout.preferredWidth: 1
                 Label {
                     Layout.fillWidth: true
-                    text: "First AKF" + (forum.firstAid ? " — " + forum.firstAid : "")
+                    text: (forum.cycleOutput ? "Previous AKF" : "First AKF") + (forum.firstAid ? " — " + forum.firstAid : "")
                     elide: Text.ElideRight
                     font.bold: true
                 }
@@ -160,7 +162,7 @@ ApplicationWindow {
                 Layout.preferredWidth: 1
                 Label {
                     Layout.fillWidth: true
-                    text: "Analysis AKF" + (forum.secondAid ? " — " + forum.secondAid : "")
+                    text: (forum.cycleOutput ? "Latest AKF" : "Analysis AKF") + (forum.secondAid ? " — " + forum.secondAid : "")
                     elide: Text.ElideRight
                     font.bold: true
                 }

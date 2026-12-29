@@ -2,12 +2,14 @@
 
 import logging
 from pathlib import Path
+from threading import Event
 
 from PySide6.QtCore import QObject, Property, QTimer, Signal, Slot
 import yaml
 
 from akf import create_task, inspect_relation, inspect_result
 from background_operation import BackgroundOperation
+from forum_run import run_forum
 from orchestrator import Orchestrator
 
 logger = logging.getLogger(__name__)
@@ -16,8 +18,9 @@ logger = logging.getLogger(__name__)
 class ForumController(QObject):
     stateChanged = Signal()
     logChanged = Signal()
+    _progress = Signal(str, str)
 
-    def __init__(self, execution: Orchestrator, participants: list[dict], log_path: Path, registry_error: str = "", local_trial: bool = True, chrome_handoff: QObject | None = None):
+    def __init__(self, execution: Orchestrator, participants: list[dict], log_path: Path, registry_error: str = "", local_trial: bool = True, chrome_handoff: QObject | None = None, cycle_settings=None):
         super().__init__()
         self._execution = execution
         self._local_trial = local_trial
@@ -34,6 +37,9 @@ class ForumController(QObject):
             "Select a registered address." if self._aids
             else "No activation endpoints configured. See settings.yaml."
         )
+        self._cycle_settings = cycle_settings
+        self._stop = None
+        self._progress.connect(self._show_progress)
         self._busy = False
         self._first = ""
         self._first_aid = ""
@@ -95,6 +101,54 @@ class ForumController(QObject):
     def secondAid(self):
         return self._second_aid
 
+    @Property("QVariantList", constant=True)
+    def cycleParticipants(self):
+        if self._local_trial or not self._cycle_settings or not self._chrome_handoff:
+            return []
+        labels = {item["aid"]: item["label"] for item in self._participants}
+        return [{"aid": aid, "label": labels[aid]}
+                for aid, binding in self._cycle_settings["forum"]["bindings"].items()
+                if binding.get("adapter") == "chrome" and aid in self._aids]
+
+    @Property(bool, notify=stateChanged)
+    def cycleOutput(self):
+        return self.cycling or bool(self._second and not self._second_aid)
+
+    @Property(bool, notify=stateChanged)
+    def cycling(self):
+        return self._stop is not None
+
+    @Slot("QVariantList", str, int, int)
+    def startCycle(self, aids, topic, rounds, kd):
+        registered = {p["aid"] for p in self.cycleParticipants}
+        if self._busy or not topic.strip() or not aids or not set(aids) <= registered:
+            return
+        self._stop = Event()
+        self._busy = True
+        self._first = self._second = self._first_aid = self._second_aid = ""
+        self._status = "Starting Forum…"
+        self.stateChanged.emit()
+        self._worker.start("cycle", lambda: run_forum(
+            self._cycle_settings, self._chrome_handoff.send, aids, topic, rounds, kd,
+            self._stop, self._progress.emit))
+
+    @Slot()
+    def stopCycle(self):
+        if self._stop:
+            self._stop.set()
+            self._status = "Stopping after current I/O…"
+            self.stateChanged.emit()
+
+    @Slot(str, str)
+    def _show_progress(self, status, payload):
+        if not self._stop or self._stop.is_set():
+            return
+        self._status = status
+        logger.info("Forum: %s", status)
+        if payload:
+            self._first, self._second = self._second, payload
+        self.stateChanged.emit()
+
     @Slot(str, str, result=bool)
     def submitTask(self, aid, content):
         if self._busy or aid not in self._aids or not content.strip():
@@ -106,7 +160,7 @@ class ForumController(QObject):
 
     @Slot(str, result=bool)
     def sendForAnalysis(self, aid):
-        if self._busy or aid not in self._aids or aid == self._first_aid or not self._first:
+        if self._busy or self.cycleOutput or aid not in self._aids or aid == self._first_aid or not self._first:
             return False
         self._second = self._second_aid = ""
         self._start("analysis", aid, self._first)
@@ -122,7 +176,12 @@ class ForumController(QObject):
 
     def _receive_result(self, operation, result, error):
         self._busy = False
-        if error is not None:
+        if operation == "cycle":
+            stopped = self._stop.is_set()
+            self._stop = None
+            self._status = ("Forum stopped" if stopped else error or "Forum rounds completed")
+            logger.info("Forum: %s", self._status)
+        elif error is not None:
             self._status = error
             logger.error("Forum operation failed: %s: %s", operation, error)
         else:
