@@ -44,6 +44,9 @@ class ChromeHandoff(QObject):
         self._claimed.connect(self._mark_claimed)
         self._finished.connect(self._dismiss)
 
+    def send(self, aid: str, url: str, payload: str, stop: Event) -> bool:
+        return serve_request(aid, url, payload, self._token, self._timeout, self._port, stop=stop)
+
     def exchange(self, aid: str, url: str, akf: str | None) -> str:
         """Called on the existing activation worker; no permanent server."""
         payload = self._kd_prompt if akf is None else akf
@@ -54,8 +57,7 @@ class ChromeHandoff(QObject):
                     self._port, len(payload.encode("utf-8")),
                     sha256(payload.encode("utf-8")).hexdigest())
         try:
-            claimed = serve_request(aid, url, payload, self._token,
-                                    self._timeout, self._port, stop=request.cancelled)
+            claimed = self.send(aid, url, payload, request.cancelled)
             if request.cancelled.is_set():
                 raise RuntimeError("Chrome activation cancelled by operator.")
             if not claimed:
