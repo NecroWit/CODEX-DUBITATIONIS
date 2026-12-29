@@ -10,16 +10,20 @@ function render(state) {
   stop.disabled = !state.enabled;
   interval.value = state.interval;
   port.value = state.port;
-  status.textContent = state.reason;
+  const time = state.checkedAt ? new Date(state.checkedAt).toLocaleTimeString() + " · " : "";
+  status.textContent = time + state.reason;
 }
 
+let sequence = 0;
 async function call(request) {
+  const current = ++sequence;
   try {
     const result = await chrome.runtime.sendMessage(request);
+    if (current !== sequence) return;
     if (!result?.ok) { status.textContent = result?.reason ?? "No response."; return; }
     render(result.state);
   } catch (error) {
-    status.textContent = String(error);
+    if (current === sequence) status.textContent = String(error);
   }
 }
 
@@ -31,4 +35,10 @@ start.addEventListener("click", async () => {
   if (!token.disabled) start.disabled = false;
 });
 stop.addEventListener("click", () => call({ action: "stop" }));
+// Observe completed polls without starting additional deliveries.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "session" && (changes.hermesProbeStatus || changes.hermesProbe)) {
+    void call({ action: "status" });
+  }
+});
 void call({ action: "status" });

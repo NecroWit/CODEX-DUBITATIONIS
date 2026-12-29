@@ -25,7 +25,7 @@ export async function getStatus() {
   const { token: _secret, ...publicState } = await readState();
   const status = (await chrome.storage.session.get(STATUS_KEY))[STATUS_KEY];
   if (publicState.enabled && status?.session === publicState.session) {
-    return { ...publicState, reason: status.reason, lastState: status.state };
+    return { ...publicState, reason: status.reason, lastState: status.state, checkedAt: status.checkedAt };
   }
   return publicState;
 }
@@ -74,7 +74,7 @@ export async function poll() {
       return;
     }
     // Keep status separate so a completed poll cannot re-enable a stopped listener.
-    await chrome.storage.session.set({ [STATUS_KEY]: { session: state.session, ...result } });
+    await chrome.storage.session.set({ [STATUS_KEY]: { session: state.session, checkedAt: Date.now(), ...result } });
     if (!await isEnabled()) return;
     if (result.state === "submitted") {
       await badge("SEND", result.reason, "#15803d");
