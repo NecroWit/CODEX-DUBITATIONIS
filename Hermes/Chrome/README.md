@@ -45,8 +45,9 @@ The standalone probe below is only for diagnostics.
 
 The probe serves one authenticated AKF on loopback and exits after receipt or
 `forum.chrome_timeout_seconds`. The extension selects the exact target URL,
-checks the SHA-256 and attempts one visible composer submission. Duplicate or
-missing target tabs leave the request unconsumed; an ambiguous submission
+checks the SHA-256 and attempts one visible composer submission. Among exact URL matches,
+it prefers an active ready tab, then the first ready tab in Chrome query order.
+With no ready match the request stays available. An ambiguous submission
 stops the listener rather than retrying. No generated response is extracted,
 and no repository writes occur. An HTTP receipt is not proof that the model
 received the message. The `SEND` badge means the visible Send button was clicked,

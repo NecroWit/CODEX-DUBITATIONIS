@@ -51,7 +51,8 @@ forum:
 Install the unpacked extension from [Chrome/extension](Chrome/README.md).
 Run `main.py` and open **Forum**. Copy the pairing code from Forum, paste it
 in the Chrome extension, use the displayed port and click **Start** once.
-Open each configured conversation in exactly one tab of the same Chrome profile.
+Open each configured conversation in the same Chrome profile. If several tabs
+match the exact URL, Hermes prefers an active ready tab, then the first ready match.
 
 Select the AID, enter a task and click **Send task**. The existing activation
 worker starts the local one-shot transport; the extension claims the request

@@ -9,15 +9,26 @@ const tab = { id: 77, windowId: 4, index: 5, url, status: "complete", active: fa
 const akf = "schema_version: '0.2'\ncontent: |\n  Привет Ω";
 const hash = createHash("sha256").update(akf).digest("hex");
 
-test("selects inactive tab by URL and rejects missing or duplicate targets", () => {
+test("selects inactive tab by URL and rejects missing or loading targets", () => {
   const tabs = [{ id: 1, url: "https://chatgpt.com/c/0000" }, tab];
   assert.equal(selectTarget(tabs, url).id, 77);
   assert.throws(() => selectTarget([], url), /not open/);
-  assert.throws(() => selectTarget([tab, { ...tab, id: 88 }], url), /multiple/);
+
   assert.throws(() => selectTarget([{ ...tab, status: "loading" }], url), /loading/);
 });
 
-test("local polling, exact routing, stop and one-shot probe", async () => {
+test("duplicate conversations prefer an active ready match then the first ready match", () => {
+  const second = { ...tab, id: 88, windowId: 7 };
+  const active = { ...second, active: true };
+  assert.equal(selectTarget([tab, active], url), active);
+  assert.equal(selectTarget([tab, second], url), tab);
+  assert.equal(selectTarget([{ ...tab, active: true, status: "loading" }, second], url), second);
+  assert.equal(selectTarget([{ ...tab, discarded: true }, second], url), second);
+  assert.equal(selectTarget([{ ...active, url: url + "0" }, tab], url), tab);
+  assert.equal(selectTarget([{ ...tab, active: true }, active], url).id, tab.id);
+});
+
+test("polling with duplicate tabs claims and submits the payload only once", async () => {
   const storage = {};
   const sent = [];
   const calls = [];
@@ -35,7 +46,7 @@ test("local polling, exact routing, stop and one-shot probe", async () => {
     },
     action: { setBadgeText: async () => {}, setBadgeBackgroundColor: async () => {}, setTitle: async () => {} },
     tabs: {
-      query: async q => { assert.deepEqual(q, { url: "https://chatgpt.com/*" }); return [tab]; },
+      query: async q => { assert.deepEqual(q, { url: "https://chatgpt.com/*" }); return [{ ...tab, id: 88 }, { ...tab, active: true }]; },
       get: async id => { assert.equal(id, tab.id); return tab; },
       update: async id => { assert.equal(id, tab.id); }
     },
@@ -72,6 +83,7 @@ test("local polling, exact routing, stop and one-shot probe", async () => {
   assert.deepEqual(sent[0].args, [url, akf]);
   await poll();
   assert.equal(sent.length, 1);
+  assert.equal(calls.filter(path => path.endsWith("/probe")).length, 1);
   await stop();
   const count = calls.length;
   await poll();

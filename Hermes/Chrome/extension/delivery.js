@@ -14,9 +14,9 @@ export function selectTarget(tabs, url) {
   if (!isConversation(url)) throw new Error("Invalid target conversation URL.");
   const matches = tabs.filter(tab => Number.isInteger(tab.id) && tab.url === url);
   if (!matches.length) throw new Error("Target chat is not open. Open the configured URL in Chrome.");
-  if (matches.length > 1) throw new Error("The target chat is open in multiple tabs. Close duplicates.");
-  if (matches[0].status === "loading") throw new Error("Target chat is still loading. Try again after loading.");
-  return matches[0];
+  const ready = matches.filter(tab => tab.status !== "loading" && !tab.discarded);
+  if (!ready.length) throw new Error("Target chat is loading or discarded. Open it and wait for loading.");
+  return ready.find(tab => tab.active) ?? ready[0];
 }
 
 async function digestUtf8(text) {
