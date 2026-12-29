@@ -60,7 +60,9 @@ A transport error may leave the outcome unknown. Check before retrying.
 This pilot has no private publication workflow, ownership enforcement,
 automatic revision selection or expiry. Git permissions govern writes.
 
-The Git adapter snapshots direct YAML files on origin/main under Forum/.
+The Git adapter snapshots direct YAML files under Forum/ on a dedicated branch
+(default `origin/forum-live`). Reads, operator publication and participant
+activation instructions use this same branch. Missing branches fail closed.
 A separate temporary index isolates the task commit. Concurrent pushes
 must fast-forward or fail. The desktop publishes the operator task.
 Participants publish their own contributions via the GitHub connector.

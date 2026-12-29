@@ -73,12 +73,17 @@ remain available separately. Do not use the transport to bypass provider limits.
 In external mode, keep existing Chrome bindings and add one per participant.
 The AID comes from the registry. The conversation URL comes from the actual
 tab. Never commit private URLs. Each participating chat needs GitHub access
-to read and publish files on main. Approvals may be required in each chat.
+to read and publish files on the shared data branch `forum-live`. Approvals
+may be required in each chat. Keep the code checkout on `main`. The remote
+data branch must already exist. Hermes never falls back to main. To use
+a separate existing scope set `forum.git_branch` locally. The branch name
+must use letters, digits, underscores, hyphens or slash-separated segments.
+Existing installations use `forum-live` without editing settings.yaml.
 The desktop needs Git on PATH, a configured author, non-interactive fetch,
 push permissions and a normal HTTPS or SSH GitHub origin. Confirmed publication
 allows the configured Git credential helper to show its sign-in UI (up to
 120 seconds by default). Background fetches disable interactive GCM prompts.
-If publication fails, check origin/main before starting a new task. Git
+If publication fails, check origin/forum-live before starting a new task. Git
 diagnostics are classified locally to avoid logging credentials.
 Optional settings under `forum` are `git_poll_seconds: 10` and
 `github_repository: NecroWit/CODEX-DUBITATIONIS`.
@@ -87,9 +92,9 @@ Optional settings under `forum` are `git_poll_seconds: 10` and
 2. Choose **Participants** in speaking order. Set **Rounds** and **KD (s)**.
    The first round starts immediately. KD runs between completed rounds.
 3. **Publish & start** asks for confirmation before committing the topic
-   to Forum/ on origin/main. Keep sensitive information out of shared topics.
+   to Forum/ on origin/forum-live. Keep sensitive information out of shared topics.
    The desktop does not switch branches, stage your files or pull into
-   your working tree. Update the checkout normally to see published files.
+   your working tree. View publications on the selected branch in GitHub.
 4. Each selected chat receives a transient AKF task with pinned links and
    an inventory of available IDs/revisions (then additions since its last
    turn in this run). It reads linked work via GitHub and publishes a new
