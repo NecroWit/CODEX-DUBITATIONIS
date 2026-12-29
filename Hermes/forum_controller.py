@@ -9,6 +9,7 @@ import yaml
 
 from akf import create_task, inspect_relation, inspect_result
 from background_operation import BackgroundOperation
+from forum_messages import ForumMessages
 from forum_run import forum_branch, run_forum
 from orchestrator import Orchestrator
 
@@ -38,6 +39,8 @@ class ForumController(QObject):
             else "No activation endpoints configured. See settings.yaml."
         )
         self._cycle_settings = cycle_settings
+        self._messages = ForumMessages(participants, cycle_settings, self)
+        self._messages.historyReady.connect(self._history_selected)
         self._stop = None
         self._progress.connect(self._show_progress)
         self._busy = False
@@ -52,6 +55,15 @@ class ForumController(QObject):
         self._log_timer.timeout.connect(self._refresh_log)
         self._log_timer.start()
         self._refresh_log()
+
+    @Property(QObject, constant=True)
+    def messages(self):
+        return self._messages
+
+    def _history_selected(self):
+        self._first = self._second = self._first_aid = self._second_aid = ""
+        self._status = "Viewing saved discussion"
+        self.stateChanged.emit()
 
     @Property(QObject, constant=True)
     def chromeHandoff(self):
@@ -127,6 +139,7 @@ class ForumController(QObject):
         registered = {p["aid"] for p in self.cycleParticipants}
         if self._busy or not topic.strip() or not aids or not set(aids) <= registered:
             return
+        self._messages.reset()
         self._stop = Event()
         self._busy = True
         self._first = self._second = self._first_aid = self._second_aid = ""
@@ -150,6 +163,7 @@ class ForumController(QObject):
         self._status = status
         logger.info("Forum: %s", status)
         if payload:
+            self._messages.append(payload)
             self._first, self._second = self._second, payload
         self.stateChanged.emit()
 
@@ -159,7 +173,9 @@ class ForumController(QObject):
             return False
         self._first = self._second = ""
         self._first_aid = self._second_aid = ""
-        self._start("task", aid, create_task(content))
+        task = create_task(content)
+        self._messages.reset(task)
+        self._start("task", aid, task)
         return True
 
     @Slot(str, result=bool)
@@ -194,6 +210,7 @@ class ForumController(QObject):
                 self._first_aid, self._first = aid, payload
             else:
                 self._second_aid, self._second = aid, payload
+            unit = None
             try:
                 unit = inspect_result(payload, aid)
                 if operation == "analysis":
@@ -203,6 +220,7 @@ class ForumController(QObject):
             except (ValueError, TypeError, yaml.YAMLError) as exc:
                 self._status = f"Response received. AKF warning: {exc}"
                 logger.warning("Raw response retained: AID=%s AKF warning=%s", aid, exc)
+            self._messages.append(payload, unit)
         self.stateChanged.emit()
         self._refresh_log()
 
