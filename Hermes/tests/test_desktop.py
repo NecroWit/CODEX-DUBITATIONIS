@@ -25,6 +25,7 @@ os.environ.setdefault("QT_QUICK_BACKEND", "software")
 try:
     from PySide6.QtCore import QCoreApplication, QEvent, QMetaObject, QObject, QUrl
     from PySide6.QtGui import QGuiApplication
+    from PySide6.QtQuick import QQuickItem
     from PySide6.QtQml import QQmlApplicationEngine
     from main import HermesController
     from composition import create_external_orchestrator, create_local_orchestrator
@@ -93,7 +94,7 @@ class DesktopTests(unittest.TestCase):
         def response(aid, record_id, target=None):
             content = yaml.safe_dump({
                 "schema_version": "0.2", "id": record_id, "revision": 1,
-                "type": "contribution", "content": "Reasoned contribution",
+                "type": "contribution", "content": "Reasoned contribution", "summary": "Short",
                 "contributors": [{"type": "aletheon", "aid": aid}],
                 "relations": ([{"type": "related_to", "target": target,
                                 "revision": 1}] if target else []),
@@ -151,7 +152,7 @@ class DesktopTests(unittest.TestCase):
                 self.assertTrue(QMetaObject.invokeMethod(task_button, "clicked"))
                 wait_for(lambda: bool(forum.firstAkf))
                 self.assertEqual(forum.firstAid, aid_a)
-                self.assertEqual(window.findChild(QObject, "firstAkfOutput").property("text"), first)
+                self.assertEqual(forum.messages.rows[1]["raw"], first)
                 self.assertEqual(yaml.safe_load(server.payload["messages"][-1]["content"])["content"],
                                  "Исследовать различия.")
 
@@ -160,7 +161,7 @@ class DesktopTests(unittest.TestCase):
                 self.assertTrue(QMetaObject.invokeMethod(analysis_button, "clicked"))
                 wait_for(lambda: bool(forum.secondAkf))
                 self.assertEqual(forum.secondAid, aid_b)
-                self.assertEqual(window.findChild(QObject, "secondAkfOutput").property("text"), second)
+                self.assertEqual(forum.messages.rows[2]["raw"], second)
                 self.assertEqual(len(server.payload["messages"]), 2)
                 self.assertEqual(server.payload["messages"][-1]["content"], first)
                 self.assertIn(aid_b, server.payload["messages"][0]["content"])
@@ -172,6 +173,25 @@ class DesktopTests(unittest.TestCase):
                 self.assertIn(second, log)
                 self.assertIn("input_tokens=10 output_tokens=5", log)
                 self.assertIn("sha256=", log)
+
+                def visual_items(item):
+                    yield item
+                    for child in item.childItems():
+                        yield from visual_items(child)
+
+                graph = window.findChild(QQuickItem, "forumGraph")
+                body = next(item for item in visual_items(graph)
+                            if item.objectName() == "messageBody2")
+                graph.setProperty("selected", 1)
+                with patch("message_graph.yaml.safe_load") as parse, patch("forum_messages.read_discussions") as load:
+                    for mode, expected in enumerate(("Short", "Reasoned contribution",
+                                                     "Short\n\nReasoned contribution", first)):
+                        graph.setProperty("mode", mode)
+                        app.processEvents()
+                        self.assertEqual(body.property("text"), expected)
+                        self.assertEqual(graph.property("selected"), 1)
+                    parse.assert_not_called()
+                    load.assert_not_called()
                 self.assertEqual(warnings, [])
             finally:
                 del engine

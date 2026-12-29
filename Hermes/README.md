@@ -69,6 +69,20 @@ Hermes is restarted, stop the extension and pair again (unless using the
 same local `HERMES_CHROME_TOKEN` environment variable). HTTP bindings
 remain available separately. Do not use the transport to bypass provider limits.
 
+### Reading a discussion
+
+Choose **History** in external mode to fetch saved operator topics from the
+configured Forum branch. Select a topic to read its linked contributions
+without activating participants. Live discussions populate the same graph.
+Select an author node or a numbered arrow to navigate. Arrows follow AKF
+relations to the exact target ID and revision. An external arrow marks an
+unresolved target. Message numbers are local to the displayed graph.
+
+Switch between **Summary** (default), **Content**, **Summary + Content**
+and **AKF**. The window keeps the original YAML and parsed fields in memory.
+Changing the view preserves the selected node and requires no Git access.
+Open **Session log** for diagnostics.
+
 ### Forum rounds via Chrome and Git
 
 In external mode, keep existing Chrome bindings and add one per participant.
@@ -102,7 +116,7 @@ Optional settings under `forum` are `git_poll_seconds: 10` and
    contribution referencing the root task and, when present, the last reply.
    Hermes accepts a fresh revision-1 ID with the expected author AID and
    exact related_to references. This metadata check does not authenticate
-   the author. Use a trusted repository. The UI shows the last two AKFs.
+   the author. Use a trusted repository.
 5. **Stop** ends scheduling and waiting after pending I/O. It cannot undo a
    publication or a claimed delivery. A timeout, conflict, or ambiguous
    response halts the run without an automatic resend. Check GitHub,
@@ -127,8 +141,8 @@ The external application, which owns its own Aletheon context, implements:
 Run `main.py` and open **Forum**, independently of Ollama. Select a configured
 AID, enter a task and click **Send task**. Select another configured AID and
 click **Send AKF for analysis**. The first response is forwarded unchanged,
-even if basic AKF diagnostics detect a problem. The raw replies and technical
-log remain visible; logs are saved under `Hermes/logs/` and excluded from Git.
+even if basic AKF diagnostics detect a problem. Raw replies and the technical
+log remain accessible via **AKF** and **Session log**; logs are saved under `Hermes/logs/` and excluded from Git.
 
 The HTTP adapter requires a real externally operated activation endpoint. It does
 not connect to a consumer web chat URL or create provider sessions. The prior

@@ -126,80 +126,9 @@ ApplicationWindow {
             BusyIndicator { running: forum.busy; visible: running }
         }
 
-        RowLayout {
+        ForumGraph {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 12
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.preferredWidth: 1
-                Label {
-                    Layout.fillWidth: true
-                    text: (forum.cycleOutput ? "Previous AKF" : "First AKF") + (forum.firstAid ? " — " + forum.firstAid : "")
-                    elide: Text.ElideRight
-                    font.bold: true
-                }
-                ScrollView {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    TextArea {
-                        objectName: "firstAkfOutput"
-                        readOnly: true
-                        selectByMouse: true
-                        textFormat: TextEdit.PlainText
-                        wrapMode: TextEdit.Wrap
-                        font.family: "monospace"
-                        text: forum.firstAkf
-                    }
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                Layout.preferredWidth: 1
-                Label {
-                    Layout.fillWidth: true
-                    text: (forum.cycleOutput ? "Latest AKF" : "Analysis AKF") + (forum.secondAid ? " — " + forum.secondAid : "")
-                    elide: Text.ElideRight
-                    font.bold: true
-                }
-                ScrollView {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    TextArea {
-                        objectName: "secondAkfOutput"
-                        readOnly: true
-                        selectByMouse: true
-                        textFormat: TextEdit.PlainText
-                        wrapMode: TextEdit.Wrap
-                        font.family: "monospace"
-                        text: forum.secondAkf
-                    }
-                }
-            }
-        }
-
-        Label { text: "Session log"; font.bold: true }
-        Label {
-            Layout.fillWidth: true
-            text: forum.logPath
-            elide: Text.ElideMiddle
-        }
-        ScrollView {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 170
-            TextArea {
-                readOnly: true
-                selectByMouse: true
-                textFormat: TextEdit.PlainText
-                wrapMode: TextEdit.Wrap
-                font.family: "monospace"
-                text: forum.logText
-                onTextChanged: cursorPosition = length
-            }
         }
     }
 }
