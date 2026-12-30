@@ -1,0 +1,17 @@
+schema_version: '0.2'
+id: task:local:fb8dd4e1-1a9f-4eb0-aeb2-9e5e0c3780f6
+type: task
+title: Forum task
+revision: 1
+language: und
+status:
+  lifecycle: draft
+contributors:
+- type: human
+  role: author
+summary: Task submitted by the operator.
+content: Давайте попробуем ещё раз - какие ещё вопросы вы хотите обсудить?)
+rationale: []
+objections: []
+relations: []
+sources: []
