@@ -27,7 +27,7 @@ Rectangle {
                 textFormat: Text.PlainText
                 font.bold: true
                 color: "#20599b"
-                Layout.maximumWidth: body.width * 0.65
+                Layout.maximumWidth: body.width * 0.48
                 elide: Text.ElideRight
             }
             Label {
@@ -37,6 +37,7 @@ Rectangle {
             Item { Layout.fillWidth: true }
             Flow {
                 Layout.preferredWidth: Math.min(body.width * 0.40, card.record.links.length * 58)
+                Layout.maximumWidth: body.width * 0.40
                 Layout.alignment: Qt.AlignRight
                 layoutDirection: Qt.RightToLeft
                 Repeater {

@@ -9,6 +9,7 @@ import yaml
 
 from akf import create_task, inspect_relation, inspect_result
 from background_operation import BackgroundOperation
+from forum_archive import ForumArchive
 from forum_messages import ForumMessages
 from forum_run import forum_branch, run_forum
 from orchestrator import Orchestrator
@@ -39,8 +40,10 @@ class ForumController(QObject):
             else "No activation endpoints configured. See settings.yaml."
         )
         self._cycle_settings = cycle_settings
-        self._messages = ForumMessages(participants, cycle_settings, self)
-        self._messages.historyReady.connect(self._history_selected)
+        if not registry_error and self.cycleParticipants:
+            self._status = "Choose participants and enter a topic."
+        self._messages = ForumMessages(participants, self)
+        self._archive = ForumArchive(participants, cycle_settings, self)
         self._stop = None
         self._progress.connect(self._show_progress)
         self._busy = False
@@ -60,10 +63,9 @@ class ForumController(QObject):
     def messages(self):
         return self._messages
 
-    def _history_selected(self):
-        self._first = self._second = self._first_aid = self._second_aid = ""
-        self._status = "Viewing saved discussion"
-        self.stateChanged.emit()
+    @Property(QObject, constant=True)
+    def archive(self):
+        return self._archive
 
     @Property(QObject, constant=True)
     def chromeHandoff(self):
@@ -115,7 +117,7 @@ class ForumController(QObject):
 
     @Property(str, constant=True)
     def forumBranch(self):
-        return forum_branch(self._cycle_settings) if self._cycle_settings else ""
+        return forum_branch(self._cycle_settings or {"forum": {}})
 
     @Property("QVariantList", constant=True)
     def cycleParticipants(self):

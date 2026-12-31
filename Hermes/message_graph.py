@@ -1,6 +1,5 @@
 """In-memory presentation of AKF documents. No storage or routing decisions."""
 
-from collections import defaultdict, deque
 from dataclasses import dataclass
 
 import yaml
@@ -71,43 +70,3 @@ class MessageGraph:
                 content=str(msg.unit.get("content") or ""),
             ))
         return rows
-
-
-def discussions(payloads):
-    """Follow incoming links from each operator task, retaining cross-links and cycles."""
-    tasks, incoming = [], defaultdict(list)
-    for raw in payloads:
-        msg = Message.read(raw)
-        if not msg.key:
-            continue
-        if msg.unit.get("type") == "task" and msg.key[0].startswith("task:local:"):
-            tasks.append(msg)
-        elif msg.unit.get("type") == "contribution":
-            for target, revision, _ in msg.links():
-                if type(revision) is int:
-                    incoming[target, revision].append(msg)
-
-    threads = []
-    for root in tasks:
-        found = {}
-        queue = deque([root])
-        while queue:
-            msg = queue.popleft()
-            if msg.key in found:
-                continue
-            found[msg.key] = msg
-            queue.extend(incoming[msg.key])
-        # Prefer prerequisites before replies even when every reply also references the root.
-        ordered, seen = [root], {root.key}
-        pending = list(found.values())[1:]
-        while pending:
-            ready = [msg for msg in pending if all(
-                (target, rev) not in found or (target, rev) in seen
-                for target, rev, _ in msg.links() if type(rev) is int)]
-            if not ready:
-                ready = pending[:1]
-            ordered.extend(ready)
-            seen.update(msg.key for msg in ready)
-            pending = [msg for msg in pending if msg.key not in seen]
-        threads.append(ordered)
-    return sorted(threads, key=len, reverse=True)

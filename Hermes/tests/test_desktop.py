@@ -183,7 +183,7 @@ class DesktopTests(unittest.TestCase):
                 body = next(item for item in visual_items(graph)
                             if item.objectName() == "messageBody2")
                 graph.setProperty("selected", 1)
-                with patch("message_graph.yaml.safe_load") as parse, patch("forum_messages.read_discussions") as load:
+                with patch("message_graph.yaml.safe_load") as parse, patch("forum_archive.open_forum") as load:
                     for mode, expected in enumerate(("Short", "Reasoned contribution",
                                                      "Short\n\nReasoned contribution", first)):
                         graph.setProperty("mode", mode)
@@ -192,6 +192,30 @@ class DesktopTests(unittest.TestCase):
                         self.assertEqual(graph.property("selected"), 1)
                     parse.assert_not_called()
                     load.assert_not_called()
+                tabs = window.findChild(QObject, "forumTabs")
+                archive_graph = window.findChild(QQuickItem, "archiveGraph")
+                self.assertEqual(tabs.property("currentIndex"), 0)
+                with patch("forum_archive.open_forum") as source:
+                    repo = unittest.mock.Mock()
+                    source.return_value.__enter__.return_value = (repo, None)
+                    repo.index_snapshot.return_value = ("head", {b"a.yaml": "oid"}, None)
+                    repo.read_blobs.side_effect = lambda ids: [first.encode() for _ in ids]
+                    tabs.setProperty("currentIndex", 1)
+                    wait_for(lambda: bool(forum.archive.records))
+                    forum.archive.select(0)
+                    wait_for(lambda: forum.archive.selected == 0)
+                    self.assertEqual(forum.archive.messages.rows[0]["raw"], first)
+                    self.assertEqual(archive_graph.property("mode"), 0)
+                    archive_graph.setProperty("mode", 1)
+                    tabs.setProperty("currentIndex", 0)
+                    self.assertEqual(graph.property("mode"), 3)
+                    self.assertEqual(graph.property("selected"), 1)
+                    self.assertEqual(forum.messages.rows[2]["raw"], second)
+                    self.assertEqual(forum.secondAkf, second)
+                    tabs.setProperty("currentIndex", 1)
+                    app.processEvents()
+                    self.assertEqual(archive_graph.property("mode"), 1)
+                    self.assertEqual(repo.index_snapshot.call_count, 1)
                 self.assertEqual(warnings, [])
             finally:
                 del engine
@@ -322,6 +346,7 @@ class DesktopTests(unittest.TestCase):
                 self.assertEqual([p["aid"] for p in forum.cycleParticipants], [AID_A])
                 self.assertTrue(window.findChild(QObject, "chooseParticipants").property("visible"))
                 self.assertFalse(window.findChild(QObject, "publishForum").property("enabled"))
+                window.findChild(QObject, "directButton").setProperty("checked", True)
                 task_input.setProperty("text", "Chrome test")
                 self.assertTrue(QMetaObject.invokeMethod(task_button, "clicked"))
                 wait_for(lambda: handoff.pending)

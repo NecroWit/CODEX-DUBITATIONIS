@@ -9,8 +9,6 @@ from composition import create_external_orchestrator
 from forum_cycle import ForumExchange, run_cycle
 from forum_thread import ForumThread
 from git_forum import DEFAULT_FORUM_BRANCH, GitForum
-from knowledge_repository import KnowledgeQuery
-from message_graph import discussions
 
 
 def forum_branch(settings):
@@ -47,9 +45,3 @@ def open_forum(settings):
         destination = settings["forum"].get("github_repository", "NecroWit/CODEX-DUBITATIONIS")
         repository.check_origin(destination)
         yield repository, destination
-
-
-def read_discussions(settings):
-    with open_forum(settings) as (repository, _):
-        repository.refresh()
-        return discussions(repository.find(KnowledgeQuery()))
