@@ -4,7 +4,8 @@ import unittest
 
 import yaml
 
-from message_graph import MessageGraph, discussions
+from forum_catalog import linked_order
+from message_graph import MessageGraph
 
 
 def record(key, *targets, revision=1):
@@ -32,11 +33,9 @@ class MessageGraphTests(unittest.TestCase):
 
     def test_history_keeps_branches_and_cycles_once(self):
         root = "task:local:1"
-        threads = discussions([record("b", root, "a"), record("a", root),
-                               record(root), record("c", "a", "d"), record("d", "c"),
-                               record("unrelated"), record("task:local:2")])
-        self.assertEqual([[m.key[0] for m in thread] for thread in threads],
-                         [[root, "a", "b", "c", "d"], ["task:local:2"]])
+        targets = {root: [], "b": [root, "a"], "a": [root], "c": ["a", "d"], "d": ["c"]}
+        incoming = {root: ["b", "a"], "a": ["b", "c"], "c": ["d"], "d": ["c"]}
+        self.assertEqual(linked_order(root, incoming, targets), [root, "a", "b", "c", "d"])
 
     def test_invalid_manual_reply_is_still_readable(self):
         graph = MessageGraph({})
