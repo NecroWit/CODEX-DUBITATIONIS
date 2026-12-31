@@ -14,6 +14,7 @@ from yaml_knowledge_repository import YamlKnowledgeRepository
 
 
 DEFAULT_FORUM_BRANCH = "forum-live"
+INDEX_PATH = "Forum.index.yaml"
 
 
 def _git_reason(stderr: bytes) -> str:
@@ -87,25 +88,67 @@ class GitForum:
             if len(urls) != 1 or urls[0].lower().rstrip("/").removesuffix(".git") not in allowed:
                 raise ValueError("Git origin must match the configured GitHub Forum repository")
 
-    def refresh(self):
+    def _fetch_head(self):
         self._git("fetch", "--no-tags", "--no-write-fetch-head", "origin",
                   f"{self._remote_ref}:{self._tracking_ref}")
-        head = self._git("rev-parse", self._tracking_ref).decode().strip()
+        return self._git("rev-parse", self._tracking_ref).decode().strip()
+
+    def index_snapshot(self):
+        head = self._fetch_head()
+        entry = self._git("ls-tree", "-z", head, INDEX_PATH)
+        raw = None
+        if entry:
+            mode, kind, oid = entry.split(b"\t", 1)[0].decode().split()
+            if mode != "100644" or kind != "blob":
+                raise ValueError("Unexpected Forum index entry")
+            raw = self._git("cat-file", "blob", oid)
+        return head, self._entries(head), raw
+
+    def publish_index(self, expected, raw):
+        if self._fetch_head() != expected:
+            raise RuntimeError("Forum changed. Refresh before updating the index.")
+        self._commit_file(expected, INDEX_PATH, raw, "Forum: update knowledge index")
+
+    def _entries(self, head):
+        tree = self._git("ls-tree", "-z", head, "Forum/")
+        entries = {}
+        for entry in tree.split(b"\0"):
+            if not entry:
+                continue
+            meta, name = entry.split(b"\t", 1)
+            if not name.lower().endswith((b".yaml", b".yml")):
+                continue
+            mode, kind, oid = meta.decode().split()
+            if kind != "blob" or mode not in {"100644", "100755"}:
+                raise ValueError("Unexpected non-file Forum entry")
+            entries[name] = oid
+        return entries
+
+    def read_blobs(self, ids):
+        """Bound transient memory and process count when building the catalogue."""
+        for start in range(0, len(ids), 32):
+            batch = ids[start:start + 32]
+            data = "".join(oid + "\n" for oid in batch).encode("ascii")
+            raw = self._git("cat-file", "--batch", data=data)
+            pos = 0
+            for oid in batch:
+                end = raw.index(b"\n", pos)
+                header = raw[pos:end].decode().split()
+                if len(header) != 3 or header[:2] != [oid, "blob"]:
+                    raise ValueError("Forum record unavailable. Refresh the catalogue.")
+                pos = end + 1 + int(header[2])
+                yield raw[end + 1:pos]
+                pos += 1
+
+    def refresh(self):
+        head = self._fetch_head()
         if head == self._head:
             return
-        tree = self._git("ls-tree", "-z", head, "Forum/")
+        entries = self._entries(head)
         with TemporaryDirectory(dir=self.cache) as folder:
-            for entry in tree.split(b"\0"):
-                if not entry:
-                    continue
-                meta, name = entry.split(b"\t", 1)
-                if not name.lower().endswith((b".yaml", b".yml")):
-                    continue
-                mode, kind, oid = meta.decode().split()
-                if kind != "blob" or mode not in {"100644", "100755"}:
-                    raise ValueError("Unexpected non-file Forum entry")
+            for name, raw in zip(entries, self.read_blobs(list(entries.values())), strict=True):
                 path = Path(folder) / (sha256(name).hexdigest() + ".yaml")
-                path.write_bytes(self._git("cat-file", "blob", oid))
+                path.write_bytes(raw)
             snapshot = YamlKnowledgeRepository(Path(folder)).snapshot()
         self._snapshot, self._head = snapshot, head
 
@@ -127,15 +170,18 @@ class GitForum:
         path = f"Forum/{sha256(raw).hexdigest()}.yaml"
         if self._git("ls-tree", self._head, path):
             raise ValueError("Forum path already occupied")
-        with TemporaryDirectory(dir=self.cache) as folder:
-            index = Path(folder) / "index"
-            self._git("read-tree", self._head, index=index)
-            blob = self._git("hash-object", "-w", "--stdin", data=raw).decode().strip()
-            self._git("update-index", "--add", "--cacheinfo", "100644", blob, path, index=index)
-            tree = self._git("write-tree", index=index).decode().strip()
-            commit = self._git("commit-tree", tree, "-p", self._head,
-                               "-m", "Forum: publish AKF " + blob[:12]).decode().strip()
-        self._git("push", "--no-follow-tags", "origin", f"{commit}:{self._remote_ref}")
+        self._commit_file(self._head, path, raw, "Forum: publish AKF")
         self.refresh()
         if self.find(KnowledgeQuery(record_id=key[0], revision=key[1])) != [payload]:
             raise RuntimeError("Forum write could not be confirmed")
+
+    def _commit_file(self, head, path, raw, message):
+        with TemporaryDirectory(dir=self.cache) as folder:
+            index = Path(folder) / "index"
+            self._git("read-tree", head, index=index)
+            blob = self._git("hash-object", "-w", "--stdin", data=raw).decode().strip()
+            self._git("update-index", "--add", "--cacheinfo", "100644", blob, path, index=index)
+            tree = self._git("write-tree", index=index).decode().strip()
+            commit = self._git("commit-tree", tree, "-p", head,
+                               "-m", message + " " + blob[:12]).decode().strip()
+        self._git("push", "--no-follow-tags", "origin", f"{commit}:{self._remote_ref}")
