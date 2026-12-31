@@ -68,3 +68,44 @@ must fast-forward or fail. The desktop publishes the operator task.
 Participants publish their own contributions via the GitHub connector.
 The latter path still depends on GitHub. Replacing it will require a
 participant-side adapter in addition to changing the desktop repository.
+
+## Forum graph index
+
+The shared branch carries a derived YAML projection at its root,
+`Forum.index.yaml`. Only records in `Forum/` supply knowledge. Rebuilding the
+index must be possible from those records alone. The projection uses existing
+AKF fields and has no independent publication identity, lifecycle or revision.
+It cannot be returned as an AKF by `find`.
+
+### Graph
+
+- Each vertex represents exactly one `(id, revision)`. Revisions of the same
+  knowledge share an ID. Paths and Git object IDs may change independently.
+- The text is a YAML sequence of vertices. Each retains schema version, ID,
+  revision, type, title, contributors and outgoing `relations`. Operator tasks
+  may carry up to 180 characters of content for display. Git supplies the
+  locator path and blob ID for loading the complete original.
+- Each relation keeps its type, target, revision selector and any annotations.
+  Incoming adjacency is derived on read. Multiple edges, disconnected records,
+  cycles and missing targets are valid. Only exact revision references form
+  navigable edges in this pilot. Keep literal selectors such as `latest`
+  unresolved until a resolution policy exists.
+- Discussion order, publication order, citations and activation sequence do
+  not create extra semantic edges. The index reflects what authors recorded,
+  including any links imposed by earlier activation protocols.
+
+### Snapshot and replacement
+
+Read the index and Forum tree at the same branch head. Match unchanged
+records by blob ID, project new or changed records, update renamed locators
+and discard vanished entries from the new snapshot. Reject duplicate
+identities. On failure keep the last usable view and report the error.
+A refresh computes the projection in memory. Only an explicit index update
+writes the derived file, with a branch-head check and a fast-forward push.
+
+The reader selects a root, follows incoming links with cycle detection and
+includes the root's directly referenced revisions. Only this selection needs
+complete AKFs. An indexed graph backend can replace the adjacency lookup and
+object retrieval while retaining the same record keys, relation semantics,
+snapshot boundaries and original AKF bytes. The current catalogue materializes
+all vertex metadata and edges in memory. It makes no scalability claim.

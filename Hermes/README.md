@@ -54,7 +54,7 @@ in the Chrome extension, use the displayed port and click **Start** once.
 Open each configured conversation in the same Chrome profile. If several tabs
 match the exact URL, Hermes prefers an active ready tab, then the first ready match.
 
-Select the AID, enter a task and click **Send task**. The existing activation
+In **Live**, open **Direct AID** if the round controls are visible. Select the AID, enter a task and click **Send task**. The existing activation
 worker starts the local one-shot transport; the extension claims the request
 and attempts visible submission in the exact configured chat. The dialog
 displays the outgoing AKF and reports when the payload is claimed. This is
@@ -71,17 +71,23 @@ remain available separately. Do not use the transport to bypass provider limits.
 
 ### Reading a discussion
 
-Choose **History** in external mode to fetch saved operator topics from the
-configured Forum branch. Select a topic to read its linked contributions
-without activating participants. Live discussions populate the same graph.
-Select an author node or a numbered arrow to navigate. Arrows follow AKF
-relations to the exact target ID and revision. An external arrow marks an
-unresolved target. Message numbers are local to the displayed graph.
+**Live** displays only the current run. Enter a topic and choose participants.
+Use **Direct AID** for a manual exchange and **Session log** for diagnostics.
+If round delivery is unavailable, the manual controls appear directly.
 
-Switch between **Summary** (default), **Content**, **Summary + Content**
-and **AKF**. The window keeps the original YAML and parsed fields in memory.
-Changing the view preserves the selected node and requires no Git access.
-Open **Session log** for diagnostics.
+**View** opens a read-only catalogue from the configured Forum branch.
+Search titles, operator topic previews, authors, types or IDs. Select any
+revision to open its incoming discussion and direct references. Toggle
+**Catalogue** for more reading space. **Refresh** checks the shared snapshot.
+When changes are detected, **Update index…** offers to commit the regenerated
+[Forum.index.yaml](../specifications/contracts/KNOWLEDGE_REPOSITORY.md#forum-graph-index)
+after confirmation. Reading and refreshing never commit anything.
+
+Both tabs use the same AKF reader and keep independent selections and display
+modes. Choose **Summary**, **Content**, **Summary + Content** or **AKF**.
+Select a node or numbered arrow to navigate. An external arrow indicates a
+target outside the loaded graph or an unresolved revision. Numbers are local
+to the displayed graph. Switching modes uses the original messages in memory.
 
 ### Forum rounds via Chrome and Git
 
